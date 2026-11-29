@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EK · Finansøkonom (online) 1. semester — Vox Explainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-XOA6NR9k.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9M9BSGh.css">
+  </head>
+  <body>
+    <div id="stage-shell">
+      <div id="stage-16x9">
+        <!-- Tilstand 1 (Standard): Ægte Vox-style Explainer Film -->
+        <div id="vox-layer" class="stage-layer active"></div>
+
+        <!-- Tilstand 2: Autentisk Moodle F27 med 3D-zoom & Mickey-pegefinger -->
+        <div id="moodle-layer" class="stage-layer"></div>
+
+        <!-- Tilstand 3: 3D-tidslinje i Three.js -->
+        <div id="three-layer" class="stage-layer">
+          <canvas id="gl-canvas"></canvas>
+          <canvas id="hud-canvas"></canvas>
+        </div>
+
+        <!-- Diskrete mini-knapper i topbaren i stedet for bund-slider (giver 100% ren filmflade!) -->
+        <div class="vox-mini-controls" id="vox-mini-controls">
+          <button id="vp-play" class="vm-btn" title="Afspil / Pause (Space)" aria-label="Afspil eller pause">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+              <polygon points="3,2 14,8 3,14" />
+            </svg>
+          </button>
+          <button id="vp-mute" class="vm-btn" title="Lyd til/fra" aria-label="Lyd til eller fra">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <polygon points="2,6 5.5,6 9.5,2.5 9.5,13.5 5.5,10 2,10" fill="currentColor" stroke="none" />
+              <path d="M11.5 5.2a3.8 3.8 0 0 1 0 5.6M13.5 3.3a6.5 6.5 0 0 1 0 9.4" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lærerkontrolpanel (skjult som standard — tryk 'H' for at vise optage-/lærerknapper) -->
+      <div id="controls" class="controls-bar hidden">
+        <div class="controls-left">
+          <button id="btn-mode" class="ctrl-btn ctrl-btn-mode" title="Skift mellem Vox Explainer, Moodle og 3D (M)">
+            Vox → Moodle
+          </button>
+          <button id="btn-prev" class="ctrl-btn" title="Forrige (Pil venstre)">◀ Forrige</button>
+          <button id="btn-next" class="ctrl-btn ctrl-btn-primary" title="Næste (Space / Pil højre)">Næste ▶</button>
+          <button id="btn-play" class="ctrl-btn" title="Auto-afspilning (A)">▶ Auto</button>
+          <span id="step-counter" class="step-badge">1 / 8</span>
+        </div>
+
+        <div class="controls-center">
+          <select id="step-select" class="step-select" aria-label="Hop til scene"></select>
+        </div>
+
+        <div class="controls-right">
+          <select id="mic-select" class="mic-select" title="Vælg mikrofon (fx Rode på Mac Mini)" aria-label="Vælg mikrofon">
+            <option value="default">🎤 Standard mikrofon</option>
+          </select>
+          <button id="btn-mic" class="ctrl-btn active" title="Slå mikrofon til/fra i optagelsen">🎤 TIL</button>
+          <button id="btn-demo-voice" class="ctrl-btn" title="Afspil hele filmen med dansk stemme">
+            🔊 Afspil med stemme
+          </button>
+          <button id="btn-rec-4k" class="ctrl-btn ctrl-btn-rec" title="Optag video + din stemme direkte (R)">
+            ● Optag 4K + Lyd
+          </button>
+          <button id="btn-hide" class="ctrl-btn" title="Skjul kontroller (H)">Skjul (H)</button>
+        </div>
+      </div>
+
+      <div id="rec-indicator" class="rec-indicator hidden">
+        <span class="rec-dot"></span>
+        <span id="rec-label">OPTAGER + LYD · 00:00</span>
+        <button id="btn-stop-rec" class="ctrl-btn ctrl-btn-stop">■ Stop & Gem</button>
+      </div>
+    </div>
+
+  </body>
+</html>
