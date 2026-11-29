@@ -215,6 +215,80 @@
     .btn-link.primary { background: var(--strong); color: #ffffff; }
     .btn-link.primary:hover { background: #163a5f; }
 
+    /* CRISP SCREENSHOT FIGURES & LIGHTBOX */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .shot-grid.single { grid-template-columns: 1fr; }
+
+    .shot-fig {
+      margin: 0;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+    }
+
+    .shot-fig:hover {
+      border-color: var(--strong);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(10, 37, 64, 0.1);
+    }
+
+    .shot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .shot-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .shot-fig figcaption {
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #fafafa;
+    }
+
+    .shot-fig figcaption strong { color: var(--strong); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 37, 64, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox img {
+      max-width: min(1240px, 95vw);
+      max-height: 88vh;
+      border: 2px solid #ffffff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
+    }
+
     /* VIDEO GRID */
     .vid-grid {
       display: grid;
@@ -308,7 +382,7 @@
     .btn-nav:hover { background: #f8fafc; }
 
     @media (max-width: 760px) {
-      .vid-grid, .tips-grid, .support-bar { grid-template-columns: 1fr; }
+      .shot-grid, .vid-grid, .tips-grid, .support-bar { grid-template-columns: 1fr; }
       .hero, .card { padding: 18px 16px; }
     }
   </style>
@@ -356,6 +430,18 @@
         <a class="btn-link primary" href="https://ek-dk.zoom.us/" target="_blank" rel="noopener">Åbn ek-dk.zoom.us →</a>
         <a class="btn-link" href="https://zoom.us/download" target="_blank" rel="noopener">Hent Zoom-app →</a>
       </div>
+      <div class="shot-grid">
+        <figure class="shot-fig" data-full="img/ek-zoom-portal.png">
+          <div class="shot-bar"><span>ek-dk.zoom.us</span><span>Klik for fuld størrelse</span></div>
+          <img src="img/ek-zoom-portal.png" alt="EK Zoom-portalen på ek-dk.zoom.us" loading="lazy" />
+          <figcaption><strong>Trin 1:</strong> Klik <em>Sign in</em> på <code>ek-dk.zoom.us</code> og log ind med din EK-konto.</figcaption>
+        </figure>
+        <figure class="shot-fig" data-full="img/zoom-download.png">
+          <div class="shot-bar"><span>zoom.us/download</span><span>Klik for fuld størrelse</span></div>
+          <img src="img/zoom-download.png" alt="Download Zoom Workplace til Mac eller Windows" loading="lazy" />
+          <figcaption><strong>Trin 2:</strong> Hent Zoom Workplace-appen og vælg <em>Sign in with SSO</em> (<code>ek-dk</code>).</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="card">
@@ -376,11 +462,39 @@
         <a class="btn-link" href="https://support.microsoft.com/da-dk/teams/" target="_blank" rel="noopener">Hjælp til Teams →</a>
         <a class="btn-link" href="https://support.microsoft.com/da-dk/sharepoint/" target="_blank" rel="noopener">Hjælp til SharePoint →</a>
       </div>
+      <div class="shot-grid single">
+        <figure class="shot-fig" data-full="img/office-m365.png">
+          <div class="shot-bar"><span>m365.cloud.microsoft/apps</span><span>Klik for fuld størrelse</span></div>
+          <img src="img/office-m365.png" alt="Microsoft 365 login og download af gratis Office-apps" loading="lazy" />
+          <figcaption><strong>Sådan gør du:</strong> Klik <em>Log på</em> med dit EK-login (<code>@stud.ek.dk</code>) og vælg <em>Installér apps</em> for at hente Word, Excel og PowerPoint gratis.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>3. Officielt fagkatalog &amp; eksamensplan</h2>
+        <span class="pill">DIREKTE OPSLAG</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:14.5px; color:var(--muted);">
+        Her finder du de officielle fag- og eksamensbeskrivelser for <strong>Finansøkonom (online), 1. semester</strong> (forudfiltreret direkte til dit hold) samt eksamenskontorets officielle eksamensplan:
+      </p>
+      <div class="btn-row">
+        <a class="btn-link primary" href="https://fag.cphbusiness.dk/search?SearchTerm=&amp;Programme=FinancialEconomistOnline_Hiller%C3%B8d&amp;Term=Term_1&amp;ProgrammeLevel=&amp;Location=" target="_blank" rel="noopener">Åbn Fagkatalog (1. semester) →</a>
+        <a class="btn-link" href="https://eksamensplan.cphbusiness.dk/education" target="_blank" rel="noopener">Åbn Eksamensplan (EK-login) →</a>
+      </div>
+      <div class="shot-grid single">
+        <figure class="shot-fig" data-full="img/fagkatalog-fin.png">
+          <div class="shot-bar"><span>fag.cphbusiness.dk · Finansøkonom - Online, 1. Semester</span><span>Klik for fuld størrelse</span></div>
+          <img src="img/fagkatalog-fin.png" alt="Fagkatalog for Finansøkonom - Online, 1. Semester" loading="lazy" />
+          <figcaption><strong>Fagkataloget (forudfiltreret):</strong> Viser automatisk fag og læringsmål for <em>Finansøkonom - Online, 1. Semester</em>. I <em>Eksamensplanen</em> (<code>eksamensplan.cphbusiness.dk/education</code>) logger du ind med dit EK-login og vælger <em>Finansøkonom online</em>.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="card" id="videoer">
       <div class="card-head">
-        <h2>3. De 5 korte intro-videoer</h2>
+        <h2>4. De 5 korte intro-videoer</h2>
         <span class="pill">SE FØR QUIZZERNE</span>
       </div>
       <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">
@@ -432,7 +546,7 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>4. Gode studievaner, teamsamarbejde, AI &amp; hjælp</h2>
+        <h2>5. Gode studievaner, teamsamarbejde, AI &amp; hjælp</h2>
         <span class="pill">KORT &amp; KONKRET</span>
       </div>
       <div class="tips-grid">
@@ -469,5 +583,25 @@
       <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--strong); font-weight:700;">Næste skridt i Moodle: Tag Quiz 1, Quiz 2 og besvar spørgeskemaet om mødetider ✓</span>
     </div>
   </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="Forstørret skærmbillede" />
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.shot-fig[data-full]').forEach((fig) => {
+      fig.addEventListener('click', () => {
+        lbImg.src = fig.dataset.full;
+        lbImg.alt = fig.querySelector('img')?.alt || '';
+        lb.classList.add('is-open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('is-open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lb.classList.remove('is-open');
+    });
+  </script>
 </body>
 </html>
