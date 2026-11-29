@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EK · 4 semestre, fag, uge-rytme & eksamen — Finansøkonom (online) F27</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a2540'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23facc15'%3EEK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --paper: #ffffff;
+      --ink: #1e293b;
+      --strong: #0a2540;
+      --muted: #526071;
+      --line: #e5e7eb;
+      --ek-yellow: #facc15;
+      --ek-blue: #1d4ed8;
+      --thu: #dc2626;
+      --tue: #1d4ed8;
+      --ok: #0f766e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: linear-gradient(135deg, #fffdf8 0%, #faf5e8 55%, #fffdf8 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      width: 92vw;
+      height: 92vw;
+      max-width: 1100px;
+      max-height: 1100px;
+      right: -34vw;
+      bottom: -36vw;
+      background: url("vandmaerke.svg?v=9") center / 100% 100% no-repeat;
+      opacity: 0.42;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .ek-badge {
+      background: var(--strong);
+      color: var(--ek-yellow);
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+    }
+    .brand-txt {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .step-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .step-nav a {
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+    }
+    .step-nav a:hover { border-color: var(--strong); color: var(--strong); }
+    .step-nav a.is-current { background: var(--strong); color: #ffffff; border-color: var(--strong); }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--strong);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 24px rgba(10, 37, 64, 0.04);
+    }
+
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ek-blue);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(25px, 3vw, 36px);
+      line-height: 1.12;
+      color: var(--strong);
+      letter-spacing: -0.025em;
+    }
+
+    h1 mark { background: var(--ek-yellow); color: var(--strong); padding: 0 6px; }
+
+    .lead { margin: 0 0 18px; font-size: 15px; color: var(--muted); max-width: 780px; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--strong);
+      background: var(--strong);
+      color: #ffffff;
+    }
+
+    .kpi { padding: 11px 13px; border-right: 1px solid rgba(255,255,255,0.18); }
+    .kpi:last-child { border-right: none; }
+    .kpi-n { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--ek-yellow); }
+    .kpi-l { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: rgba(255,255,255,0.85); text-transform: uppercase; margin-top: 2px; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(10, 37, 64, 0.03);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 11px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      color: var(--strong);
+    }
+
+    .pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      background: var(--strong);
+      color: var(--ek-yellow);
+    }
+
+    /* INTERACTIVE 4-SEMESTER TABS */
+    .sem-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sem-tab {
+      appearance: none;
+      text-align: left;
+      background: #fafafa;
+      border: 1px solid #d4d4d8;
+      border-top: 3px solid transparent;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .sem-tab:hover { border-color: var(--strong); background: #ffffff; }
+    .sem-tab.is-active {
+      background: var(--strong);
+      color: #ffffff;
+      border-color: var(--strong);
+      border-top-color: var(--ek-yellow);
+    }
+
+    .sem-tab-k { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; opacity: 0.78; text-transform: uppercase; }
+    .sem-tab-t { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .sem-tab.is-active .sem-tab-k { color: var(--ek-yellow); opacity: 1; }
+
+    .sem-panel {
+      border: 1px solid var(--line);
+      background: #fafafa;
+      padding: 18px 20px;
+    }
+
+    .sem-panel h3 {
+      margin: 0 0 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      color: var(--strong);
+    }
+
+    .sem-panel p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+
+    .subj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .subj-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--strong);
+      padding: 11px 13px;
+    }
+
+    .subj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .subj-name { font-weight: 700; font-size: 14px; color: var(--strong); }
+    .subj-ects {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      background: #f1f5f9;
+      color: var(--strong);
+      white-space: nowrap;
+    }
+    .subj-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .elective-note {
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-left: 4px solid var(--strong);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* 65 / 35 SPLIT BAR */
+    .split-bar {
+      display: flex;
+      height: 36px;
+      border: 1px solid var(--strong);
+      margin: 12px 0 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .split-65 {
+      width: 65%;
+      background: #fef2f2;
+      color: #991b1b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 2px solid var(--strong);
+    }
+
+    .split-35 {
+      width: 35%;
+      background: #eff6ff;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .info-box {
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      background: #ffffff;
+    }
+
+    .info-box.thu { border-top: 3px solid var(--thu); }
+    .info-box.tue { border-top: 3px solid var(--tue); }
+    .info-box h3 { margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; color: var(--strong); }
+    .info-box p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* EXAM TIMELINE TABLE */
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    .exam-table th, .exam-table td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exam-table th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: #fafafa;
+      color: var(--muted);
+    }
+
+    .exam-table td:first-child {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--strong);
+      white-space: nowrap;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border: 1px solid var(--strong);
+    }
+
+    .btn-prev { background: #ffffff; color: var(--strong); }
+    .btn-next { background: var(--strong); color: #ffffff; }
+    .btn-prev:hover { background: #f8fafc; }
+    .btn-next:hover { background: #163a5f; }
+
+    @media (max-width: 760px) {
+      .kpi-row, .sem-tabs, .subj-grid, .two-col { grid-template-columns: 1fr; }
+      .kpi { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.18); }
+      .hero, .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="ek-badge">EK</span>
+        <span class="brand-txt">Finansøkonom (online) · Introprogram F27</span>
+      </div>
+      <nav class="step-nav" aria-label="Introprogram navigation">
+        <a href="intro-start.html">1. Opstart &amp; Tjekliste</a>
+        <a href="intro-forloeb.html" class="is-current">2. 4 semestre &amp; Eksamen</a>
+        <a href="intro-vaerktoejer.html">3. Værktøjer &amp; Videoer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">TRIN 2 AF 3 · UDDANNELSEN, UGE-RYTMEN &amp; EKSAMEN</div>
+      <h1>Fra studiestart i feb. 2027 til <mark>færdig finansøkonom i jan. 2029</mark></h1>
+      <p class="lead">
+        Finansøkonom online er en <strong>2-årig fuldtidsuddannelse på 120 ECTS</strong> (4 semestre à 30 ECTS). Her får du det fulde overblik over fag, valgfag, praktik, den faste uge-rytme og kravene til din 1. interne eksamen.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-n">4 semestre</div><div class="kpi-l">120 ECTS · 2 år</div></div>
+        <div class="kpi"><div class="kpi-n">40 t/uge</div><div class="kpi-l">Min. 30 t obligatorisk</div></div>
+        <div class="kpi"><div class="kpi-n">7 + 4 t</div><div class="kpi-l">LiveLearning + 1-til-1</div></div>
+        <div class="kpi"><div class="kpi-n">12 uger</div><div class="kpi-l">Praktik på 4. semester</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>De 4 semestre — klik og se fag og indhold</h2>
+        <span class="pill">FEB 2027 → JAN 2029</span>
+      </div>
+
+      <div class="sem-tabs" role="tablist">
+        <button class="sem-tab is-active" data-sem="1" type="button">
+          <div class="sem-tab-k">30 ECTS · Forår 2027</div>
+          <div class="sem-tab-t">1. semester</div>
+        </button>
+        <button class="sem-tab" data-sem="2" type="button">
+          <div class="sem-tab-k">30 ECTS · Efterår 2027</div>
+          <div class="sem-tab-t">2. semester</div>
+        </button>
+        <button class="sem-tab" data-sem="3" type="button">
+          <div class="sem-tab-k">30 ECTS · Forår 2028</div>
+          <div class="sem-tab-t">3. semester</div>
+        </button>
+        <button class="sem-tab" data-sem="4" type="button">
+          <div class="sem-tab-k">30 ECTS · Efterår 2028</div>
+          <div class="sem-tab-t">4. semester</div>
+        </button>
+      </div>
+
+      <div class="sem-panel" id="sem-panel"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Den faste uge-rytme &amp; LiveLearning</h2>
+        <span class="pill">SAMME STRUKTUR HVER UGE</span>
+      </div>
+      <p style="margin:0 0 8px; font-size:14.5px; color:var(--muted);">
+        Studiet er <strong>100 % online og asynkront</strong> — du vælger selv, hvornår du læser, men hver uge har to faste obligatoriske deadlines og møder i din studiegruppe (typisk <strong>4 studerende</strong>, sammensat ud fra hvornår I kan mødes man–fre kl. 08.00–17.00).
+      </p>
+
+      <div class="split-bar">
+        <div class="split-65">65 % Individuelt · Torsdag kl. 08.00</div>
+        <div class="split-35">35 % Team · Tirsdag kl. 08.00</div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-box thu">
+          <h3>Torsdag kl. 08.00 — Aktiviteter &amp; ny tile</h3>
+          <p>Du afleverer ugens individuelle aktiviteter på Moodle. Præcis samtidig åbner <strong>næste uges tile</strong> automatisk, så du kan overskue den kommende uge før den starter.</p>
+        </div>
+        <div class="info-box tue">
+          <h3>Tirsdag kl. 08.00 — Temaprojekt i team</h3>
+          <p>Studiegruppen afleverer ugens fælles temaprojekt tirsdag i den efterfølgende uge. Undervejs har I adgang til <strong>7 timers LiveLearning-vejledning</strong> og <strong>4 timers 1-til-1 kontakt</strong> hver uge.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>OLA-hæfter &amp; 1. interne eksamen (Forår 2027)</h2>
+        <span class="pill">ALLE 30 ECTS</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:14.5px; color:var(--muted);">
+        Undervejs samler I jeres rettede temaprojekter i <strong>3 obligatoriske OLA-hæfter</strong>. <strong>Alle 3 OLA-hæfter skal være godkendt</strong>, for at du kan indstilles til den ordinære eksamen (ugentlige quizzer er derimod til øvelse — ikke et adgangskrav til eksamen).
+      </p>
+
+      <table class="exam-table">
+        <thead>
+          <tr><th>Dato (F27)</th><th>Milepæl</th><th>Det vigtigste at vide</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>9. mar · 08.00</td><td>OLA-hæfte 1</td><td>Rettede temaprojekter fra uge 5–8 (4 uger).</td></tr>
+          <tr><td>4. maj · 08.00</td><td>OLA-hæfte 2</td><td>Rettede temaprojekter fra uge 9–11 og 13–16 (7 uger; påske uge 12 er fri).</td></tr>
+          <tr><td>18. maj · 08.00</td><td>Udlevering</td><td>Eksamensopgaven til 1. interne eksamen udleveres kl. 08.00.</td></tr>
+          <tr><td>25. maj · 08.00</td><td>OLA-hæfte 3</td><td>Rettede temaprojekter fra uge 17–19 (3 uger). OLA-opsamling fredag 28. maj kl. 08.00.</td></tr>
+          <tr><td>14. &amp; 16. jun · 09.00</td><td>Kick-off &amp; Briefing</td><td>Fælles Zoom-møder om formalia og det mundtlige eksamensformat.</td></tr>
+          <tr><td>17. jun · 09.00</td><td>WISEflow-aflevering</td><td>Aflevering af skriftligt eksamensprojekt i WISEflow.</td></tr>
+          <tr><td>21.–22. jun (23. res.)</td><td>Mundtlig eksamen</td><td>Individuel <strong>30 min. prøve</strong> på Zoom (maks. 5 min. præsentation med nye elementer + 18–20 min. samtale + votering/karakter). <strong>Husk gyldigt foto-ID og EK Zoom-konto.</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">
+        Se alle datoer og hent dem til Outlook/Gmail i <a href="semesteroversigt/" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Semesterkalender 2027</a> · Fuld eksamensbeskrivelse i <a href="0_eksamen.html" style="color:var(--ek-blue); font-weight:600;">Den mundtlige prøve</a>.
+      </p>
+    </section>
+
+    <div class="bottom-nav">
+      <a class="btn-nav btn-prev" href="intro-start.html">← Tilbage: Opstart &amp; Tjekliste</a>
+      <a class="btn-nav btn-next" href="intro-vaerktoejer.html">Næste: Værktøjer, EK Zoom &amp; Videoer →</a>
+    </div>
+  </div>
+
+  <script>
+    const SEMESTERS = {
+      1: {
+        title: '1. semester — Den finansielle sektor: produkter & forretningsforståelse (30 ECTS)',
+        desc: 'Afsluttes med 1. interne eksamen (skriftligt gruppeprojekt + 30 min. individuel mundtlig prøve), som dækker samtlige 30 ECTS.',
+        subjects: [
+          { name: 'Erhvervsøkonomi', ects: '10 ECTS', desc: 'Rentesregning i Excel, investering & NPV, annuitets-/serielån, kreditter, priselasticitet, knap kapacitet og kalkulation (bidrags-, fordelingskalkulation & ABC).' },
+          { name: 'Branchekendskab', ects: '5 ECTS', desc: 'Bank, realkredit, forsikring, pension, ejendomshandel, revision og Finanstilsynet samt Excel-pivottabeller.' },
+          { name: 'Metode', ects: '5 ECTS', desc: 'Videnskabsteori, undersøgelsesdesign, dataindsamling, spørgeskemaer samt kildekritik og referencer.' },
+          { name: 'Statistik', ects: '5 ECTS', desc: 'Deskriptiv statistik, normalfordeling, stikprøvefordeling, konfidensintervaller, hypotesetest, korrelation, regression og Chi²-test.' },
+          { name: 'Mikroøkonomi', ects: '5 ECTS', desc: 'Ressourceanvendelse, udbud og efterspørgsel, markedsligevægt, markedsformer (konkurrence, monopol, oligopol) og offentlig mikropolitik.' }
+        ]
+      },
+      2: {
+        title: '2. semester — Privatkunderådgivning (30 ECTS)',
+        desc: 'Bygger oven på 1. semester og træner helhedsrådgivning til privatkunder. Afsluttes med 2. interne eksamen.',
+        subjects: [
+          { name: 'Privatøkonomisk rådgivning', ects: '10 ECTS', desc: 'Budget, rådighedsbeløb, boligkøb, boligfinansiering, skat, forsikring, pension og investering for privatkunder.' },
+          { name: 'Erhvervs- og finansjura', ects: '10 ECTS', desc: 'Aftaleret, kreditaftaler, købelov, panteret, tinglysning og centrale juridiske regler i den finansielle sektor.' },
+          { name: 'Makroøkonomi', ects: '5 ECTS', desc: 'Konjunkturer, inflation, penge- og finanspolitik, renter, valutakurser og samfundsøkonomiske sammenhænge.' },
+          { name: 'Salg & Rådgivning', ects: '5 ECTS', desc: 'Kundemødet, behovsafdækning, rådgivningsteknik, kommunikation og opbygning af kunderelationer.' }
+        ]
+      },
+      3: {
+        title: '3. semester — Den komplekse kunde / erhvervskunde, valgfag & brancheretning (30 ECTS)',
+        desc: 'Specialisering mod din ønskede branche inden praktikken på 4. semester. Afsluttes med 3. interne eksamen.',
+        subjects: [
+          { name: 'Brancheretning', ects: '10 ECTS', desc: 'Fordybelse i den branche, du sigter mod i praktikken (fx bank/finans, ejendomshandel, ejendomsadministration, forsikring eller revision).' },
+          { name: 'Erhvervsøkonomi', ects: '5 ECTS', desc: 'Videregående regnskabsanalyse, erhvervskundens økonomi og finansielle nøgletal.' },
+          { name: 'Strategisk markedsføring', ects: '5 ECTS', desc: 'Markedsanalyse, positionering, forretningsmodeller og strategisk kundetilgang.' },
+          { name: 'Organisation og ledelse', ects: '5 ECTS', desc: 'Organisationsstruktur, forandringsledelse, kultur og samarbejde i finansielle virksomheder.' },
+          { name: 'Valgfag', ects: '5 ECTS', desc: 'Et specialiseret valgfag, hvor du toner din profil — se eksempler på populære valgfag nedenfor.' }
+        ],
+        electiveNote: '<strong>Om valgfag på 3. semester:</strong> Blandt de populære og planlagte valgfag findes bl.a. <strong>AI / Kunstig intelligens</strong>, <strong>Udvidet Excel</strong>, <strong>Ejendomshandel</strong> og <strong>Ejendomsadministration</strong>. Bemærk, at udbuddet af valgfag løbende tilpasses efter søgning og de studerendes interesse — der kan derfor komme ændringer, når I når til 3. semester.'
+      },
+      4: {
+        title: '4. semester — Praktik & Afsluttende hovedopgave (30 ECTS)',
+        desc: 'Sidste semester før du er færdiguddannet finansøkonom i januar 2029.',
+        subjects: [
+          { name: 'Praktik + Praktikrapport', ects: '15 ECTS', desc: '12 ugers (3 måneders) ulønnet fuldtidspraktik (37 timer/uge) i en relevant virksomhed. Du skaffer selv praktikplads — fjernpraktik er tilladt, men kan være svært at få. Afsluttes med praktikrapport og praktikprøve.' },
+          { name: 'Afsluttende hovedopgave (HOP)', ects: '15 ECTS', desc: 'Selvstændigt afsluttende eksamensprojekt med udgangspunkt i en praksisnær problemstilling fra branchen/praktikken samt afsluttende mundtlig eksamen.' }
+        ]
+      }
+    };
+
+    const panel = document.getElementById('sem-panel');
+    const tabs = Array.from(document.querySelectorAll('.sem-tab'));
+
+    function showSem(id) {
+      const s = SEMESTERS[id];
+      tabs.forEach((b) => b.classList.toggle('is-active', b.dataset.sem === String(id)));
+      panel.innerHTML = `
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <div class="subj-grid">
+          ${s.subjects.map((sub) => `
+            <div class="subj-card">
+              <div class="subj-top">
+                <span class="subj-name">${sub.name}</span>
+                <span class="subj-ects">${sub.ects}</span>
+              </div>
+              <div class="subj-desc">${sub.desc}</div>
+            </div>
+          `).join('')}
+        </div>
+        ${s.electiveNote ? `<div class="elective-note">${s.electiveNote}</div>` : ''}
+      `;
+    }
+
+    tabs.forEach((b) => b.addEventListener('click', () => showSem(b.dataset.sem)));
+    showSem(1);
+  </script>
+</body>
+</html>

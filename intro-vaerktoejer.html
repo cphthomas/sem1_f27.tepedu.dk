@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EK · Værktøjer, EK Zoom, Office 365 & Intro-videoer — F27</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a2540'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23facc15'%3EEK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --paper: #ffffff;
+      --ink: #1e293b;
+      --strong: #0a2540;
+      --muted: #526071;
+      --line: #e5e7eb;
+      --ek-yellow: #facc15;
+      --ek-blue: #1d4ed8;
+      --warn-bg: #fefce8;
+      --ok: #0f766e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: linear-gradient(135deg, #fffdf8 0%, #faf5e8 55%, #fffdf8 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      width: 92vw;
+      height: 92vw;
+      max-width: 1100px;
+      max-height: 1100px;
+      right: -34vw;
+      bottom: -36vw;
+      background: url("vandmaerke.svg?v=9") center / 100% 100% no-repeat;
+      opacity: 0.42;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .ek-badge {
+      background: var(--strong);
+      color: var(--ek-yellow);
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+    }
+    .brand-txt {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .step-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .step-nav a {
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+    }
+    .step-nav a:hover { border-color: var(--strong); color: var(--strong); }
+    .step-nav a.is-current { background: var(--strong); color: #ffffff; border-color: var(--strong); }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--strong);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 24px rgba(10, 37, 64, 0.04);
+    }
+
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ek-blue);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(25px, 3vw, 35px);
+      line-height: 1.12;
+      color: var(--strong);
+      letter-spacing: -0.025em;
+    }
+
+    h1 mark { background: var(--ek-yellow); color: var(--strong); padding: 0 6px; }
+
+    .lead { margin: 0; font-size: 15px; color: var(--muted); max-width: 780px; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(10, 37, 64, 0.03);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 11px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: var(--strong);
+    }
+
+    .pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      background: var(--strong);
+      color: var(--ek-yellow);
+    }
+
+    .pill.req { background: #dc2626; color: #ffffff; }
+    .pill.rec { background: var(--ok); color: #ffffff; }
+
+    .steps {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      font-size: 14.5px;
+    }
+
+    .steps li { margin-bottom: 7px; }
+
+    .callout {
+      padding: 12px 15px;
+      background: var(--warn-bg);
+      border: 1px solid #fde047;
+      border-left: 4px solid var(--strong);
+      font-size: 13.5px;
+      margin: 12px 0 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border: 1px solid var(--strong);
+      background: #ffffff;
+      color: var(--strong);
+      transition: all 0.14s ease;
+    }
+
+    .btn-link:hover { background: var(--strong); color: #ffffff; }
+    .btn-link.primary { background: var(--strong); color: #ffffff; }
+    .btn-link.primary:hover { background: #163a5f; }
+
+    /* VIDEO GRID */
+    .vid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .vid-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--strong);
+      padding: 14px 15px;
+      background: #fafafa;
+      color: var(--ink);
+      transition: all 0.14s ease;
+    }
+
+    .vid-card:hover {
+      background: #ffffff;
+      border-color: var(--strong);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 37, 64, 0.08);
+    }
+
+    .vid-num { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--ek-blue); }
+    .vid-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--strong); }
+    .vid-desc { font-size: 13px; color: var(--muted); }
+    .vid-go { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 700; color: var(--strong); }
+
+    /* TIPS GRID */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .tip {
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--strong);
+      padding: 14px 15px;
+      background: #ffffff;
+    }
+
+    .tip h3 { margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; color: var(--strong); }
+    .tip p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .support-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .support-box {
+      border: 1px solid var(--line);
+      background: #fafafa;
+      padding: 13px 15px;
+      font-size: 13.5px;
+    }
+
+    .support-box strong { color: var(--strong); }
+    .support-box a { color: var(--ek-blue); font-weight: 600; }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border: 1px solid var(--strong);
+      background: #ffffff;
+      color: var(--strong);
+    }
+
+    .btn-nav:hover { background: #f8fafc; }
+
+    @media (max-width: 760px) {
+      .vid-grid, .tips-grid, .support-bar { grid-template-columns: 1fr; }
+      .hero, .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="ek-badge">EK</span>
+        <span class="brand-txt">Finansøkonom (online) · Introprogram F27</span>
+      </div>
+      <nav class="step-nav" aria-label="Introprogram navigation">
+        <a href="intro-start.html">1. Opstart &amp; Tjekliste</a>
+        <a href="intro-forloeb.html">2. 4 semestre &amp; Eksamen</a>
+        <a href="intro-vaerktoejer.html" class="is-current">3. Værktøjer &amp; Videoer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">TRIN 3 AF 3 · PRAKTISK OPSÆTNING &amp; INTRO-VIDEOER</div>
+      <h1>Dine værktøjer, <mark>EK Zoom</mark> &amp; intro-videoer</h1>
+      <p class="lead">
+        Alt det praktiske samlet ét sted: oprettelse af din EK Zoom-konto på det nye domæne, gratis Microsoft Office 365/Teams, de 5 korte intro-videoer, gode studievaner og hurtig IT-hjælp.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>1. EK Zoom-konto (nyt domæne: ek-dk.zoom.us)</h2>
+        <span class="pill req">SKAL OPRETTES</span>
+      </div>
+      <p style="margin:0 0 10px; font-size:14.5px; color:var(--muted);">
+        Al faglig <strong>LiveLearning-vejledning</strong> og din <strong>mundtlige eksamen</strong> foregår i Zoom. Brug 10–15 minutter på at få din EK Zoom-konto klar inden studiestart:
+      </p>
+      <ol class="steps">
+        <li>Gå til EK's Zoom-portal på <strong><a href="https://ek-dk.zoom.us/" target="_blank" rel="noopener">ek-dk.zoom.us</a></strong> og klik på <strong>Sign in</strong>.</li>
+        <li>Log ind med dit <strong>EK studielogin</strong> (din studentermail og kode via Microsoft-login).</li>
+        <li>Hent og installér Zoom-programmet til Mac eller Windows fra <strong><a href="https://zoom.us/download" target="_blank" rel="noopener">zoom.us/download</a></strong>, og vælg <em>Sign in with SSO</em> med domænet <code>ek-dk</code>.</li>
+        <li>Sørg for at dit fulde navn står korrekt på din profil, og test kamera og mikrofon.</li>
+      </ol>
+      <div class="callout">
+        <strong>Vigtigt:</strong> En privat Zoom-konto må <strong>ikke</strong> bruges til LiveLearning eller mundtlig eksamen — du skal altid være logget ind med din EK Zoom-konto.
+      </div>
+      <div class="btn-row">
+        <a class="btn-link primary" href="https://ek-dk.zoom.us/" target="_blank" rel="noopener">Åbn ek-dk.zoom.us →</a>
+        <a class="btn-link" href="https://zoom.us/download" target="_blank" rel="noopener">Hent Zoom-app →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Microsoft Office 365, Teams &amp; SharePoint</h2>
+        <span class="pill rec">GRATIS · KRAFTIGT ANBEFALET</span>
+      </div>
+      <p style="margin:0 0 10px; font-size:14.5px; color:var(--muted);">
+        Det er <strong>ikke obligatorisk</strong> at bruge Microsoft Office 365, Teams eller SharePoint — men vi <strong>opfordrer kraftigt til det</strong>. Alle studerende på EK har <strong>gratis adgang</strong> til hele pakken (Word, Excel, PowerPoint, Teams og SharePoint), og det er langt nemmere at dele filer, skrive temaprojekter og holde møder, når hele studiegruppen bruger samme platform.
+      </p>
+      <ol class="steps">
+        <li>Gå til <strong><a href="https://m365.cloud.microsoft/apps" target="_blank" rel="noopener">m365.cloud.microsoft/apps</a></strong> og log ind med din EK studiekonto.</li>
+        <li>Klik på <strong>Installér apps</strong> (øverst til højre) for at hente Word, Excel og PowerPoint direkte ned på din computer (især Excel er uundværligt i statistik og erhvervsøkonomi).</li>
+        <li>Brug gerne <strong>Microsoft Teams</strong> til jeres 3+ ugentlige gruppemøder og <strong>SharePoint</strong> til fælles dokumenter og OLA-hæfter.</li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn-link primary" href="https://m365.cloud.microsoft/apps" target="_blank" rel="noopener">Hent gratis Office 365 →</a>
+        <a class="btn-link" href="https://support.microsoft.com/da-dk/teams/" target="_blank" rel="noopener">Hjælp til Teams →</a>
+        <a class="btn-link" href="https://support.microsoft.com/da-dk/sharepoint/" target="_blank" rel="noopener">Hjælp til SharePoint →</a>
+      </div>
+    </section>
+
+    <section class="card" id="videoer">
+      <div class="card-head">
+        <h2>3. De 5 korte intro-videoer</h2>
+        <span class="pill">SE FØR QUIZZERNE</span>
+      </div>
+      <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">
+        Se videoerne i dit eget tempo (kræver EK-login i Panopto). Brug dem sammen med side 1 og 2, før du tager de to Moodle-quizzer.
+      </p>
+      <div class="vid-grid">
+        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=4e6f8af0-a7f7-4810-8ff9-b336007ffca8" target="_blank" rel="noopener">
+          <div>
+            <div class="vid-num">VIDEO 01</div>
+            <div class="vid-title">Strukturen på studiet</div>
+            <div class="vid-desc">Asynkron undervisning, ugestruktur, aktiviteter, temaprojekt og faste deadlines.</div>
+          </div>
+          <span class="vid-go">▶ Se video 1 →</span>
+        </a>
+        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=f1e3802f-cb54-449b-b581-b33300911e7e" target="_blank" rel="noopener">
+          <div>
+            <div class="vid-num">VIDEO 02</div>
+            <div class="vid-title">Kontakten med underviserne</div>
+            <div class="vid-desc">LiveLearning i Zoom, kamera, vejledning, feedback og 1-til-1 kontakt.</div>
+          </div>
+          <span class="vid-go">▶ Se video 2 →</span>
+        </a>
+        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=79cf788c-fd0c-482b-bfa5-b336008ce707" target="_blank" rel="noopener">
+          <div>
+            <div class="vid-num">VIDEO 03</div>
+            <div class="vid-title">Strukturen på Moodle</div>
+            <div class="vid-desc">Sådan finder du rundt i tiles, afleveringsmapper, Information og OLA.</div>
+          </div>
+          <span class="vid-go">▶ Se video 3 →</span>
+        </a>
+        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?tid=3bb498a2-5798-402b-b132-b46a00a39f09" target="_blank" rel="noopener">
+          <div>
+            <div class="vid-num">VIDEO 04</div>
+            <div class="vid-title">Team og teamsamarbejde</div>
+            <div class="vid-desc">Hvorfor studiegruppen er nøglen til et godt online-studie, møder og trivsel.</div>
+          </div>
+          <span class="vid-go">▶ Se video 4 →</span>
+        </a>
+        <a class="vid-card" href="https://sem1.tepedu.dk/video/video5" target="_blank" rel="noopener">
+          <div>
+            <div class="vid-num">VIDEO 05</div>
+            <div class="vid-title">Formalia, OLA og eksamen</div>
+            <div class="vid-desc">Studieintensitet, OLA-hæfter og indstilling til 1. interne eksamen.</div>
+          </div>
+          <span class="vid-go">▶ Se video 5 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>4. Gode studievaner, teamsamarbejde, AI &amp; hjælp</h2>
+        <span class="pill">KORT &amp; KONKRET</span>
+      </div>
+      <div class="tips-grid">
+        <div class="tip">
+          <h3>Planlæg din uge fast</h3>
+          <p>På et online-studie er der intet fast skema. Læg dine egne faste blokke i kalenderen, så individuelle aktiviteter er klar før <strong>torsdag kl. 08.00</strong>.</p>
+        </div>
+        <div class="tip">
+          <h3>Teamet som arbejdsplads</h3>
+          <p>Aftal faste mødetider i studiegruppen (man–fre kl. 8–17), mød forberedt op, og giv besked i god tid hvis noget driller. Temaprojektet bygger oven på jeres individuelle arbejde.</p>
+        </div>
+        <div class="tip">
+          <h3>Klog brug af AI</h3>
+          <p>AI må bruges som sparringspartner til forståelse og struktur — men du skal selv kunne forklare og forsvare alle beregninger og pointer til den mundtlige eksamen. <a href="0_ai.html" style="color:var(--ek-blue); font-weight:600;">Læs AI-notat</a>.</p>
+        </div>
+      </div>
+
+      <div class="support-bar">
+        <div class="support-box">
+          <strong>Brug for IT-hjælp?</strong><br />
+          Problemer med EK-login, Zoom eller Office 365: skriv til <a href="mailto:servicedesk@ek.dk">servicedesk@ek.dk</a>.
+        </div>
+        <div class="support-box">
+          <strong>Studievejledning</strong><br />
+          Studievejleder på Finansøkonom online er <strong>Charlotte Hald Pratt</strong>.
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-nav">
+      <a class="btn-nav" href="intro-forloeb.html">← Tilbage: 4 semestre &amp; eksamen</a>
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--strong); font-weight:700;">Næste skridt i Moodle: Tag Quiz 1, Quiz 2 og besvar spørgeskemaet om mødetider ✓</span>
+    </div>
+  </div>
+</body>
+</html>
