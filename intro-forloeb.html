@@ -302,6 +302,25 @@
       justify-content: center;
     }
 
+    .split-50-a {
+      width: 50%;
+      background: #fefce8;
+      color: var(--strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 2px solid var(--strong);
+    }
+
+    .split-50-b {
+      width: 50%;
+      background: #eff6ff;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .two-col {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -401,7 +420,7 @@
       <div class="kicker">TRIN 2 AF 3 · UDDANNELSEN, UGE-RYTMEN &amp; EKSAMEN</div>
       <h1>Fra studiestart i feb. 2027 til <mark>færdig finansøkonom i jan. 2029</mark></h1>
       <p class="lead">
-        Finansøkonom online er en <strong>2-årig fuldtidsuddannelse på 120 ECTS</strong> (4 semestre à 30 ECTS). Her får du det fulde overblik over fag, valgfag, praktik, den faste uge-rytme og kravene til din 1. interne eksamen.
+        Finansøkonom online er en <strong>2-årig fuldtidsuddannelse på 120 ECTS</strong> (4 semestre à 30 ECTS). Her får du det fulde overblik over fag, valgfag, praktik, uge-rytme og eksamensforløb for hvert af de fire semestre.
       </p>
       <div class="kpi-row">
         <div class="kpi"><div class="kpi-n">4 semestre</div><div class="kpi-l">120 ECTS · 2 år</div></div>
@@ -439,59 +458,9 @@
       <div class="sem-panel" id="sem-panel"></div>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Den faste uge-rytme &amp; LiveLearning</h2>
-        <span class="pill">SAMME STRUKTUR HVER UGE</span>
-      </div>
-      <p style="margin:0 0 8px; font-size:14.5px; color:var(--muted);">
-        Studiet er <strong>100 % online og asynkront</strong> — du vælger selv, hvornår du læser, men hver uge har to faste obligatoriske deadlines og møder i din studiegruppe (typisk <strong>4 studerende</strong>, sammensat ud fra hvornår I kan mødes man–fre kl. 08.00–17.00).
-      </p>
+    <section class="card" id="sem-rhythm-card"></section>
 
-      <div class="split-bar">
-        <div class="split-65">65 % Individuelt · Torsdag kl. 08.00</div>
-        <div class="split-35">35 % Team · Tirsdag kl. 08.00</div>
-      </div>
-
-      <div class="two-col">
-        <div class="info-box thu">
-          <h3>Torsdag kl. 08.00 — Aktiviteter &amp; ny tile</h3>
-          <p>Du afleverer ugens individuelle aktiviteter på Moodle. Præcis samtidig åbner <strong>næste uges tile</strong> automatisk, så du kan overskue den kommende uge før den starter.</p>
-        </div>
-        <div class="info-box tue">
-          <h3>Tirsdag kl. 08.00 — Temaprojekt i team</h3>
-          <p>Studiegruppen afleverer ugens fælles temaprojekt tirsdag i den efterfølgende uge. Undervejs har I adgang til <strong>7 timers LiveLearning-vejledning</strong> og <strong>4 timers 1-til-1 kontakt</strong> hver uge.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>OLA-hæfter &amp; 1. interne eksamen (Forår 2027)</h2>
-        <span class="pill">ALLE 30 ECTS</span>
-      </div>
-      <p style="margin:0 0 12px; font-size:14.5px; color:var(--muted);">
-        Alle ugentlige aktiviteter og quizzer gennemføres løbende, og undervejs samler I jeres rettede temaprojekter i <strong>3 obligatoriske OLA-hæfter</strong>. <strong>Alle 3 OLA-hæfter skal være godkendt</strong>, for at du kan indstilles til den ordinære eksamen.
-      </p>
-
-      <table class="exam-table">
-        <thead>
-          <tr><th>Dato (F27)</th><th>Milepæl</th><th>Det vigtigste at vide</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>9. mar · 08.00</td><td>OLA-hæfte 1</td><td>Rettede temaprojekter fra uge 5–8 (4 uger).</td></tr>
-          <tr><td>4. maj · 08.00</td><td>OLA-hæfte 2</td><td>Rettede temaprojekter fra uge 9–11 og 13–16 (7 uger; påske uge 12 er fri).</td></tr>
-          <tr><td>18. maj · 08.00</td><td>Udlevering</td><td>Eksamensopgaven til 1. interne eksamen udleveres kl. 08.00.</td></tr>
-          <tr><td>25. maj · 08.00</td><td>OLA-hæfte 3</td><td>Rettede temaprojekter fra uge 17–19 (3 uger). OLA-opsamling fredag 28. maj kl. 08.00.</td></tr>
-          <tr><td>14. &amp; 16. jun · 09.00</td><td>Kick-off &amp; Briefing</td><td>Fælles Zoom-møder om formalia og det mundtlige eksamensformat.</td></tr>
-          <tr><td>17. jun · 09.00</td><td>WISEflow-aflevering</td><td>Aflevering af skriftligt eksamensprojekt i WISEflow.</td></tr>
-          <tr><td>21.–22. jun (23. res.)</td><td>Mundtlig eksamen</td><td>Individuel <strong>30 min. prøve</strong> på Zoom (maks. 5 min. præsentation med nye elementer + 18–20 min. samtale + votering/karakter). <strong>Husk gyldigt foto-ID og EK Zoom-konto.</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">
-        Se alle datoer og hent dem til Outlook/Gmail i <a href="semesteroversigt/" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Semesterkalender 2027</a> · Fuld eksamensbeskrivelse i <a href="0_eksamen.html" style="color:var(--ek-blue); font-weight:600;">Den mundtlige prøve</a> · Officiel <a href="https://eksamensplan.cphbusiness.dk/education" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Eksamensplan</a> &amp; <a href="https://fag.cphbusiness.dk/search?SearchTerm=&amp;Programme=FinancialEconomistOnline_Hiller%C3%B8d&amp;Term=Term_1&amp;ProgrammeLevel=&amp;Location=" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Fagkatalog (1. semester)</a>.
-      </p>
-    </section>
+    <section class="card" id="sem-exam-card"></section>
 
     <div class="bottom-nav">
       <a class="btn-nav btn-prev" href="intro-start.html">← Tilbage: Opstart &amp; Tjekliste</a>
@@ -510,17 +479,65 @@
           { name: 'Metode', ects: '5 ECTS', desc: 'Videnskabsteori, undersøgelsesdesign, dataindsamling, spørgeskemaer samt kildekritik og referencer.' },
           { name: 'Statistik', ects: '5 ECTS', desc: 'Deskriptiv statistik, normalfordeling, stikprøvefordeling, konfidensintervaller, hypotesetest, korrelation, regression og Chi²-test.' },
           { name: 'Mikroøkonomi', ects: '5 ECTS', desc: 'Ressourceanvendelse, udbud og efterspørgsel, markedsligevægt, markedsformer (konkurrence, monopol, oligopol) og offentlig mikropolitik.' }
-        ]
+        ],
+        rhythm: {
+          heading: 'Den faste uge-rytme &amp; LiveLearning (1. semester)',
+          pill: 'SAMME STRUKTUR HVER UGE',
+          intro: 'Studiet er <strong>100 % online og asynkront</strong> — du vælger selv, hvornår du læser, men hver uge har to faste obligatoriske deadlines og møder i din studiegruppe (typisk <strong>4 studerende</strong>, sammensat ud fra hvornår I kan mødes man–fre kl. 08.00–17.00).',
+          splitBar: '<div class="split-65">65 % Individuelt · Torsdag kl. 08.00</div><div class="split-35">35 % Team · Tirsdag kl. 08.00</div>',
+          boxes: [
+            { cls: 'thu', title: 'Torsdag kl. 08.00 — Aktiviteter &amp; ny tile', text: 'Du afleverer ugens individuelle aktiviteter på Moodle. Præcis samtidig åbner <strong>næste uges tile</strong> automatisk, så du kan overskue den kommende uge før den starter.' },
+            { cls: 'tue', title: 'Tirsdag kl. 08.00 — Temaprojekt i team', text: 'Studiegruppen afleverer ugens fælles temaprojekt tirsdag i den efterfølgende uge. Undervejs har I adgang til <strong>7 timers LiveLearning-vejledning</strong> og <strong>4 timers 1-til-1 kontakt</strong> hver uge.' }
+          ]
+        },
+        exam: {
+          heading: 'OLA-hæfter &amp; 1. interne eksamen (Forår 2027)',
+          pill: 'ALLE 30 ECTS',
+          intro: 'Alle ugentlige aktiviteter og quizzer gennemføres løbende, og undervejs samler I jeres rettede temaprojekter i <strong>3 obligatoriske OLA-hæfter</strong>. <strong>Alle 3 OLA-hæfter skal være godkendt</strong>, for at du kan indstilles til den ordinære eksamen.',
+          dateCol: 'Dato (F27)',
+          rows: [
+            ['9. mar · 08.00', 'OLA-hæfte 1', 'Rettede temaprojekter fra uge 5–8 (4 uger).'],
+            ['4. maj · 08.00', 'OLA-hæfte 2', 'Rettede temaprojekter fra uge 9–11 og 13–16 (7 uger; påske uge 12 er fri).'],
+            ['18. maj · 08.00', 'Udlevering', 'Eksamensopgaven til 1. interne eksamen udleveres kl. 08.00.'],
+            ['25. maj · 08.00', 'OLA-hæfte 3', 'Rettede temaprojekter fra uge 17–19 (3 uger). OLA-opsamling fredag 28. maj kl. 08.00.'],
+            ['14. &amp; 16. jun · 09.00', 'Kick-off &amp; Briefing', 'Fælles Zoom-møder om formalia og det mundtlige eksamensformat.'],
+            ['17. jun · 09.00', 'WISEflow-aflevering', 'Aflevering af skriftligt eksamensprojekt i WISEflow.'],
+            ['21.–22. jun (23. res.)', 'Mundtlig eksamen', 'Individuel <strong>30 min. prøve</strong> på Zoom (maks. 5 min. præsentation med nye elementer + 18–20 min. samtale + votering/karakter). <strong>Husk gyldigt foto-ID og EK Zoom-konto.</strong>']
+          ],
+          footer: 'Se alle datoer og hent dem til Outlook/Gmail i <a href="semesteroversigt/" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Semesterkalender 2027</a> · Fuld eksamensbeskrivelse i <a href="0_eksamen.html" style="color:var(--ek-blue); font-weight:600;">Den mundtlige prøve</a> · Officiel <a href="https://eksamensplan.cphbusiness.dk/education" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Eksamensplan</a> &amp; <a href="https://fag.cphbusiness.dk/search?SearchTerm=&amp;Programme=FinancialEconomistOnline_Hiller%C3%B8d&amp;Term=Term_1&amp;ProgrammeLevel=&amp;Location=" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Fagkatalog (1. semester)</a>.'
+        }
       },
       2: {
         title: '2. semester — Privatkunderådgivning (30 ECTS)',
-        desc: 'Bygger oven på 1. semester og træner helhedsrådgivning til privatkunder. Afsluttes med 2. interne eksamen.',
+        desc: 'Træner helhedsrådgivning til privatkunder med fokus på privatøkonomi, jura, makroøkonomi og salg & rådgivning. Afsluttes med 2. interne eksamen.',
         subjects: [
           { name: 'Privatøkonomisk rådgivning', ects: '10 ECTS', desc: 'Budget, rådighedsbeløb, boligkøb, boligfinansiering, skat, forsikring, pension og investering for privatkunder.' },
           { name: 'Erhvervs- og finansjura', ects: '10 ECTS', desc: 'Aftaleret, kreditaftaler, købelov, panteret, tinglysning og centrale juridiske regler i den finansielle sektor.' },
           { name: 'Makroøkonomi', ects: '5 ECTS', desc: 'Konjunkturer, inflation, penge- og finanspolitik, renter, valutakurser og samfundsøkonomiske sammenhænge.' },
           { name: 'Salg & Rådgivning', ects: '5 ECTS', desc: 'Kundemødet, behovsafdækning, rådgivningsteknik, kommunikation og opbygning af kunderelationer.' }
-        ]
+        ],
+        rhythm: {
+          heading: 'Studieform &amp; LiveLearning (2. semester)',
+          pill: 'EFTERÅR 2027 · ONLINE',
+          intro: 'På 2. semester fortsætter den <strong>100 % online og asynkrone</strong> studieform med faste ugentlige afleveringer, samarbejde i studiegruppe og online vejledning — nu med privatkunden og helhedsrådgivning i centrum.',
+          splitBar: '<div class="split-65">65 % Individuelt arbejde</div><div class="split-35">35 % Studiegruppe &amp; cases</div>',
+          boxes: [
+            { cls: 'thu', title: 'Individuelle opgaver &amp; faglig fordybelse', text: 'Du arbejder løbende med privatøkonomiske beregninger, juridiske problemstillinger og makroøkonomiske analyser på Moodle.' },
+            { cls: 'tue', title: 'Teamarbejde, kundecases &amp; vejledning', text: 'I din studiegruppe træner I helhedsrådgivning og kundemøder på realistiske privatkundecases med løbende LiveLearning-vejledning.' }
+          ]
+        },
+        exam: {
+          heading: 'Forløb &amp; 2. interne eksamen (Efterår 2027)',
+          pill: '30 ECTS · EFTERÅR 2027',
+          intro: 'På 2. semester gennemføres løbende <strong>obligatoriske læringsaktiviteter (OLA)</strong> som forudsætning for eksamen. Semesteret afsluttes med <strong>2. interne eksamen</strong>, som samtidig afslutter første studieår (førsteårsprøven).',
+          dateCol: 'Fase (E27)',
+          rows: [
+            ['Efterår 2027', 'Undervisning &amp; OLA', 'Løbende individuelle aktiviteter, kundecases i team og obligatoriske læringsaktiviteter (OLA) på Moodle. Godkendte OLA er krav for indstilling til eksamen.'],
+            ['Slut E27 / Jan 2028', '2. interne eksamen', 'Afslutter 2. semester (30 ECTS) på tværs af privatøkonomisk rådgivning, erhvervs- og finansjura, makroøkonomi samt salg &amp; rådgivning.'],
+            ['Første studieår', 'Førsteårsprøven', 'De interne prøver på første studieår udgør førsteårsprøven og skal være bestået for at fortsætte på 3. semester.']
+          ],
+          footer: 'Præcise frister og eksamensdatoer for Efterår 2027 offentliggøres på Moodle og i den officielle <a href="https://eksamensplan.cphbusiness.dk/education" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Eksamensplan</a> · Se fagbeskrivelser i <a href="https://fag.cphbusiness.dk/search?SearchTerm=&amp;Programme=FinancialEconomistOnline_Hiller%C3%B8d&amp;Term=Term_2&amp;ProgrammeLevel=&amp;Location=" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Fagkatalog (2. semester)</a>.'
+        }
       },
       3: {
         title: '3. semester — Den komplekse kunde / erhvervskunde, valgfag & brancheretning (30 ECTS)',
@@ -532,7 +549,30 @@
           { name: 'Organisation og ledelse', ects: '5 ECTS', desc: 'Organisationsstruktur, forandringsledelse, kultur og samarbejde i finansielle virksomheder.' },
           { name: 'Valgfag', ects: '5 ECTS', desc: 'Et specialiseret valgfag, hvor du toner din profil — se eksempler på populære valgfag nedenfor.' }
         ],
-        electiveNote: '<strong>Om valgfag på 3. semester:</strong> Blandt de populære og planlagte valgfag findes bl.a. <strong>AI / Kunstig intelligens</strong>, <strong>Udvidet Excel</strong>, <strong>Ejendomshandel</strong> og <strong>Ejendomsadministration</strong>. Bemærk, at udbuddet af valgfag løbende tilpasses efter søgning og de studerendes interesse — der kan derfor komme ændringer, når I når til 3. semester.'
+        electiveNote: '<strong>Om valgfag på 3. semester:</strong> Blandt de populære og planlagte valgfag findes bl.a. <strong>AI / Kunstig intelligens</strong>, <strong>Udvidet Excel</strong>, <strong>Ejendomshandel</strong> og <strong>Ejendomsadministration</strong>. Bemærk, at udbuddet af valgfag løbende tilpasses efter søgning og de studerendes interesse — der kan derfor komme ændringer, når I når til 3. semester.',
+        rhythm: {
+          heading: 'Studieform, specialisering &amp; praktiksøgning (3. semester)',
+          pill: 'FORÅR 2028 · SPECIALISERING',
+          intro: 'På 3. semester fortsætter den <strong>100 % online og asynkrone</strong> studieform med ugentlige opgaver, teamarbejde og vejledning — kombineret med specialisering i din brancheretning og aktiv søgning efter praktikplads.',
+          splitBar: '<div class="split-65">65 % Individuelt &amp; valgfag</div><div class="split-35">35 % Team &amp; brancheretning</div>',
+          boxes: [
+            { cls: 'thu', title: 'Brancheretning &amp; valgfag (15 ECTS)', text: 'Halvdelen af semesteret er målrettet din valgte branche og dit valgfag, så du opbygger specialiseret profil inden praktikken.' },
+            { cls: 'tue', title: 'Søg praktikplads i god tid', text: 'Du skal selv skaffe din praktikplads til 4. semester. Begynd ansøgningerne tidligt på 3. semester, så praktikaftalen er på plads inden sommer.' }
+          ]
+        },
+        exam: {
+          heading: 'Forløb, praktiksøgning &amp; 3. interne eksamen (Forår 2028)',
+          pill: '30 ECTS · FORÅR 2028',
+          intro: '3. semester samler erhvervskundefag, <strong>brancheretning (10 ECTS)</strong> og <strong>valgfag (5 ECTS)</strong>, gennemføres med løbende obligatoriske læringsaktiviteter (OLA) og afsluttes med <strong>3. interne eksamen</strong>.',
+          dateCol: 'Fase (F28)',
+          rows: [
+            ['Inden/ved start', 'Valg af retning &amp; valgfag', 'Du vælger brancheretning (matcher din ønskede praktikbranche) samt ét valgfag på 5 ECTS.'],
+            ['Løbende i F28', 'Undervisning &amp; OLA', 'Obligatoriske læringsaktiviteter (OLA) i både fællesfag, brancheretning og valgfag skal være godkendt for indstilling til eksamen.'],
+            ['Løbende i F28', 'Praktikaftale', 'Søg og få godkendt din praktikplads til 4. semester — vent ikke til semesteret er slut.'],
+            ['Slut F28 / Jun 2028', '3. interne eksamen', 'Afslutter 3. semester (30 ECTS) på tværs af erhvervskundefag, brancheretning og valgfag.']
+          ],
+          footer: 'Præcise frister og eksamensdatoer for Forår 2028 offentliggøres på Moodle og i den officielle <a href="https://eksamensplan.cphbusiness.dk/education" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Eksamensplan</a> · Se fag og valgfag i <a href="https://fag.cphbusiness.dk/search?SearchTerm=&amp;Programme=FinancialEconomistOnline_Hiller%C3%B8d&amp;Term=Term_3&amp;ProgrammeLevel=&amp;Location=" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Fagkatalog (3. semester)</a>.'
+        }
       },
       4: {
         title: '4. semester — Praktik & Afsluttende hovedopgave (30 ECTS)',
@@ -540,16 +580,47 @@
         subjects: [
           { name: 'Praktik + Praktikrapport', ects: '15 ECTS', desc: '12 ugers (3 måneders) ulønnet fuldtidspraktik (37 timer/uge) i en relevant virksomhed. Du skaffer selv praktikplads — fjernpraktik er tilladt, men kan være svært at få. Afsluttes med praktikrapport og praktikprøve.' },
           { name: 'Afsluttende hovedopgave (HOP)', ects: '15 ECTS', desc: 'Selvstændigt afsluttende eksamensprojekt med udgangspunkt i en praksisnær problemstilling fra branchen/praktikken samt afsluttende mundtlig eksamen.' }
-        ]
+        ],
+        rhythm: {
+          heading: 'Hverdagen på 4. semester — Praktik &amp; Hovedopgave',
+          pill: 'EFTERÅR 2028 → JAN 2029',
+          intro: 'På 4. semester er der ikke længere den faste uge-rytme med ugentlige temaprojekter. Semesteret er delt ligeligt mellem <strong>fuldtidspraktik i en virksomhed</strong> og din <strong>afsluttende hovedopgave (HOP)</strong> med tilknyttet vejleder.',
+          splitBar: '<div class="split-50-a">15 ECTS · 12 ugers fuldtidspraktik (37 t/uge)</div><div class="split-50-b">15 ECTS · Afsluttende hovedopgave (HOP)</div>',
+          boxes: [
+            { cls: 'thu', title: '12 ugers ulønnet praktik (37 t/uge)', text: 'Du indgår i hverdagen i en relevant virksomhed i din branche. Du skaffer selv praktikpladsen — fjernpraktik er tilladt, men er erfaringsmæssigt svært at få.' },
+            { cls: 'tue', title: 'Afsluttende hovedopgave (HOP)', text: 'Efter praktikken arbejder du selvstændigt (eller i mindre gruppe) med en praksisnær problemstilling, typisk i samarbejde med din praktikvirksomhed.' }
+          ]
+        },
+        exam: {
+          heading: 'Praktikprøve &amp; Afsluttende eksamen (Efterår 2028 → Jan. 2029)',
+          pill: '30 ECTS · AFSLUTNING',
+          intro: '4. semester afsluttes med to store prøver á <strong>15 ECTS</strong>: <strong>praktikprøven</strong> (baseret på din praktikrapport) og forsvaret af din <strong>afsluttende hovedopgave (HOP)</strong>.',
+          dateCol: 'Fase (E28/Jan 29)',
+          rows: [
+            ['12 uger (E28)', 'Fuldtidspraktik', '37 timer/uge i en relevant finansiel virksomhed med fokus på at omsætte teori til praksis.'],
+            ['Efter praktikken', 'Praktikrapport &amp; praktikprøve', '<strong>15 ECTS.</strong> Du dokumenterer dine læringsmål, opgaver og refleksioner fra praktikforløbet og går til praktikprøve.'],
+            ['Slut E28 / Jan 2029', 'Afsluttende hovedopgave (HOP)', '<strong>15 ECTS.</strong> Skriftligt afsluttende eksamensprojekt om en praksisnær problemstilling fra praktikken/branchen efterfulgt af mundtlig eksamen.'],
+            ['Januar 2029', 'Færdig finansøkonom', 'Når begge prøver på 4. semester er bestået, har du gennemført alle 120 ECTS og er færdiguddannet finansøkonom.']
+          ],
+          footer: 'Præcise afleverings- og eksamensdatoer for 4. semester offentliggøres på Moodle og i den officielle <a href="https://eksamensplan.cphbusiness.dk/education" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Eksamensplan</a> · Se krav og læringsmål i <a href="https://fag.cphbusiness.dk/search?SearchTerm=&amp;Programme=FinancialEconomistOnline_Hiller%C3%B8d&amp;Term=Term_4&amp;ProgrammeLevel=&amp;Location=" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Fagkatalog (4. semester)</a>.'
+        }
       }
     };
 
     const panel = document.getElementById('sem-panel');
+    const rhythmCard = document.getElementById('sem-rhythm-card');
+    const examCard = document.getElementById('sem-exam-card');
     const tabs = Array.from(document.querySelectorAll('.sem-tab'));
 
     function showSem(id) {
       const s = SEMESTERS[id];
-      tabs.forEach((b) => b.classList.toggle('is-active', b.dataset.sem === String(id)));
+      if (!s) return;
+      tabs.forEach((b) => {
+        const active = b.dataset.sem === String(id);
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
       panel.innerHTML = `
         <h3>${s.title}</h3>
         <p>${s.desc}</p>
@@ -565,6 +636,44 @@
           `).join('')}
         </div>
         ${s.electiveNote ? `<div class="elective-note">${s.electiveNote}</div>` : ''}
+      `;
+
+      const r = s.rhythm;
+      rhythmCard.innerHTML = `
+        <div class="card-head">
+          <h2>${r.heading}</h2>
+          <span class="pill">${r.pill}</span>
+        </div>
+        <p style="margin:0 0 8px; font-size:14.5px; color:var(--muted);">${r.intro}</p>
+        <div class="split-bar">${r.splitBar}</div>
+        <div class="two-col">
+          ${r.boxes.map((box) => `
+            <div class="info-box ${box.cls}">
+              <h3>${box.title}</h3>
+              <p>${box.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const e = s.exam;
+      examCard.innerHTML = `
+        <div class="card-head">
+          <h2>${e.heading}</h2>
+          <span class="pill">${e.pill}</span>
+        </div>
+        <p style="margin:0 0 12px; font-size:14.5px; color:var(--muted);">${e.intro}</p>
+        <table class="exam-table">
+          <thead>
+            <tr><th>${e.dateCol}</th><th>Milepæl</th><th>Det vigtigste at vide</th></tr>
+          </thead>
+          <tbody>
+            ${e.rows.map(([when, title, desc]) => `
+              <tr><td>${when}</td><td>${title}</td><td>${desc}</td></tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">${e.footer}</p>
       `;
     }
 
