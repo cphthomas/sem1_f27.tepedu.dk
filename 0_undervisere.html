@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mød os</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        .meet-sheet,
+        .meet-frame,
+        .meet-frame video,
+        .meet-frame iframe,
+        .meet-mail {
+            border-radius: 0;
+        }
+
+        .meet-sheet {
+            padding: 1.75rem 1.5rem 1.6rem;
+        }
+
+        .meet-kicker {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #3d4a7a;
+            margin: 0 0 0.45rem;
+        }
+
+        .meet-sheet h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 2rem;
+            letter-spacing: -0.03em;
+            margin: 0 0 0.45rem;
+        }
+
+        .meet-lead {
+            max-width: 38rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .meet-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.15rem;
+            margin: 0;
+        }
+
+        .meet-person {
+            margin: 0;
+            min-width: 0;
+            border-top: 3px solid #3d4a7a;
+            padding-top: 0.7rem;
+        }
+
+        .meet-frame {
+            position: relative;
+            background: #15171a;
+            line-height: 0;
+        }
+
+        .meet-full {
+            position: absolute;
+            top: 0.4rem;
+            right: 0.4rem;
+            z-index: 2;
+            border: 0;
+            border-radius: 0;
+            background: #15171a;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.03em;
+            padding: 0.28rem 0.45rem;
+            cursor: pointer;
+        }
+
+        .meet-full:hover {
+            background: #3d4a7a;
+        }
+
+        .meet-frame video,
+        .meet-frame iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: 0;
+            display: block;
+            background: #15171a;
+        }
+
+        .meet-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 1.02rem;
+            margin: 0.7rem 0 0.1rem;
+        }
+
+        .meet-role {
+            margin: 0;
+            font-size: 0.86rem;
+            color: #5c5648;
+        }
+
+        .meet-mail {
+            display: inline-block;
+            margin-top: 0.35rem;
+            color: #15171a;
+            font-size: 0.86rem;
+            border-bottom: 1px solid rgba(21, 23, 26, 0.35);
+            text-decoration: none;
+        }
+
+        .meet-mail:hover {
+            color: #3d4a7a;
+            border-bottom-color: #3d4a7a;
+        }
+
+        .meet-back {
+            max-width: 16rem;
+            margin-top: 1.25rem;
+        }
+
+        @media (max-width: 860px) {
+            .meet-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="ek-bg" data-page-id="cbs2">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-11 mx-auto">
+                <article class="bg-white shadow meet-sheet">
+                    <p class="meet-kicker">Finansøkonom online · forår 2027</p>
+                    <h1>Mød os</h1>
+                    <p class="meet-lead">Thomas og Theis underviser på 1. semester. Charlotte Hald Pratt er studievejleder. Videoerne er korte.</p>
+                    <div class="meet-row">
+                        <figure class="meet-person">
+                            <div class="meet-frame">
+                                <iframe
+                                    id="film-thomas"
+                                    src="https://player.vimeo.com/video/1108385190?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+                                    allow="autoplay; fullscreen; picture-in-picture"
+                                    allowfullscreen
+                                    webkitallowfullscreen
+                                    mozallowfullscreen
+                                    title="Thomas Petersen"></iframe>
+                                <button type="button" class="meet-full" data-full="vimeo">Fuldskærm</button>
+                            </div>
+                            <figcaption>
+                                <p class="meet-name">Thomas Petersen</p>
+                                <p class="meet-role">Underviser</p>
+                                <a class="meet-mail" href="mailto:tpet@ek.dk">tpet@ek.dk</a>
+                            </figcaption>
+                        </figure>
+                        <figure class="meet-person">
+                            <div class="meet-frame">
+                                <video
+                                    id="film-theis"
+                                    controls
+                                    playsinline
+                                    preload="metadata"
+                                    poster="video/undervisere/theis.jpg">
+                                    <source src="video/undervisere/theis.mp4" type="video/mp4">
+                                </video>
+                                <button type="button" class="meet-full" data-full="video">Fuldskærm</button>
+                            </div>
+                            <figcaption>
+                                <p class="meet-name">Theis Bjerkén</p>
+                                <p class="meet-role">Underviser</p>
+                                <a class="meet-mail" href="mailto:tb@ek.dk">tb@ek.dk</a>
+                            </figcaption>
+                        </figure>
+                        <figure class="meet-person">
+                            <div class="meet-frame">
+                                <video
+                                    id="film-charlotte"
+                                    controls
+                                    playsinline
+                                    preload="metadata"
+                                    poster="video/undervisere/charlotte.jpg">
+                                    <source src="video/undervisere/charlotte.mp4" type="video/mp4">
+                                </video>
+                                <button type="button" class="meet-full" data-full="video">Fuldskærm</button>
+                            </div>
+                            <figcaption>
+                                <p class="meet-name">Charlotte Hald Pratt</p>
+                                <p class="meet-role">Studievejleder</p>
+                                <a class="meet-mail" href="mailto:chpr@ek.dk">chpr@ek.dk</a>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </article>
+                <div class="meet-back">
+                    <a href="0_intro.html" class="effectLinks" data-replace="Tilbage til intro"><span>Tilbage til intro</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script>
+        (function () {
+            var locals = Array.prototype.slice.call(document.querySelectorAll('.meet-row video'));
+            var frame = document.getElementById('film-thomas');
+            var vimeo = (window.Vimeo && frame) ? new Vimeo.Player(frame) : null;
+
+            function pauseLocals(except) {
+                locals.forEach(function (video) {
+                    if (video !== except) video.pause();
+                });
+            }
+
+            locals.forEach(function (video) {
+                video.addEventListener('play', function () {
+                    pauseLocals(video);
+                    if (vimeo) vimeo.pause().catch(function () {});
+                });
+            });
+
+            if (vimeo) {
+                vimeo.on('play', function () {
+                    pauseLocals(null);
+                });
+            }
+
+            function enterFull(el) {
+                var req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen;
+                if (req) req.call(el);
+            }
+
+            document.querySelectorAll('.meet-full').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var box = btn.parentNode;
+                    var video = box.querySelector('video');
+                    if (video) {
+                        enterFull(video);
+                        return;
+                    }
+                    if (vimeo && vimeo.requestFullscreen) {
+                        vimeo.requestFullscreen().catch(function () {
+                            enterFull(box.querySelector('iframe'));
+                        });
+                        return;
+                    }
+                    enterFull(box.querySelector('iframe'));
+                });
+            });
+        })();
+    </script>
+    <script src="global.js"></script>
+</body>
+</html>
