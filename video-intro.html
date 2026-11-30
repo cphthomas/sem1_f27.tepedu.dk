@@ -167,7 +167,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: var(--cinema);
+      background: #0b1417 url("./netflix/poster-ek.jpg") center / cover no-repeat;
       overflow: hidden;
     }
 
@@ -179,7 +179,29 @@
       height: 100%;
       border: 0;
       display: block;
-      background: var(--cinema);
+      background: transparent;
+    }
+
+    .still-play {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .still-play img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .still-play[hidden] {
+      display: none;
     }
 
     .video-footer {
@@ -399,13 +421,16 @@
           <video
             id="intro-video"
             controls
-            preload="metadata"
+            preload="none"
             playsinline
             poster="./netflix/poster-ek.jpg"
           >
             <source src="./netflix/ek-intro-explainer.mp4?v=ek" type="video/mp4" />
             Din browser understøtter ikke HTML5-video.
           </video>
+          <button type="button" class="still-play" id="still-play" aria-label="Afspil introfilmen">
+            <img src="./netflix/poster-ek.jpg" alt="EK Søerne">
+          </button>
         </div>
       </div>
 
@@ -506,9 +531,19 @@
       });
     } else {
       const video = document.getElementById('intro-video');
+      const still = document.getElementById('still-play');
+      const reveal = () => { if (still) still.hidden = true; };
+      if (still) {
+        still.addEventListener('click', () => {
+          reveal();
+          video.play().catch(() => {});
+        });
+      }
+      video.addEventListener('play', reveal);
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const t = Number(btn.dataset.time) || 0;
+          reveal();
           video.currentTime = t;
           video.play().catch(() => {});
           buttons.forEach((b) => b.classList.remove('active'));
