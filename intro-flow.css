@@ -502,10 +502,12 @@ body.ekf-enter-fade {
   box-shadow: var(--ekf-shadow-sm);
 }
 
-.ekf-explainer-stage video {
+.ekf-explainer-stage video,
+.ekf-explainer-stage iframe {
   width: 100%;
   height: 100%;
   display: block;
+  border: 0;
   object-fit: cover;
 }
 
