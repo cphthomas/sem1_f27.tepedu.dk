@@ -7,7 +7,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a2540'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23facc15'%3EEK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="intro-flow.css?v=1" />
+  <script src="intro-flow.js?v=1" defer></script>
   <style>
     :root {
       --bg: #fffdf8;
@@ -31,7 +33,7 @@
       background-color: var(--bg);
       background-image: linear-gradient(135deg, #fffdf8 0%, #faf5e8 55%, #fffdf8 100%);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -356,8 +358,8 @@
       padding: 12px 15px;
       background: var(--ok);
       color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12.5px;
+      font-size: 15px;
+      line-height: 1.45;
       font-weight: 600;
     }
 
@@ -444,8 +446,8 @@
     .btn-next:hover { background: #163a5f; transform: translateY(-1px); }
 
     .foot-note {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
+      font-size: 14px;
+      line-height: 1.45;
       color: var(--muted);
     }
 
@@ -465,28 +467,19 @@
       <nav class="step-nav" aria-label="Introprogram navigation">
         <a href="intro-start.html" class="is-current">1. Opstart &amp; Tjekliste</a>
         <a href="intro-forloeb.html">2. 4 semestre &amp; Eksamen</a>
-        <a href="intro-vaerktoejer.html">3. Værktøjer &amp; Videoer</a>
+        <a href="intro-vaerktoejer.html">3. Værktøjer, Filnavne &amp; Trivsel</a>
       </nav>
     </header>
 
     <section class="hero">
-      <div class="kicker">TRIN 1 AF 3 · VELKOMMEN TIL DIT ONLINE-STUDIE</div>
+      <div class="kicker">TRIN 2 AF 5 · OPSTARTSGUIDE, TJEKLISTE &amp; FAQ</div>
       <h1>Kom godt fra start inden <mark>1. februar 2027</mark></h1>
       <p class="lead">
         Introprogrammet åbner <strong>onsdag 20. januar 2027</strong> og giver dig et roligt, samlet overblik over uge-rytmen, de 4 semestre, dine værktøjer og teamopdelingen — så du er helt klar, når første undervisningsuge starter mandag 1. februar.
       </p>
 
       <div class="quick-grid">
-        <a class="q-card is-accent" href="explainer/?student=1" target="_blank" rel="noopener">
-          <div>
-            <div class="q-tag">INTERAKTIV FILM · 1 MINUT</div>
-            <div class="q-title">Dit 1. semester på ét minut</div>
-            <p class="q-desc">Hør og se hele semestrets opbygning, torsdags- og tirsdagsfrister, OLA-hæfter og 30 min. mundtlig eksamen.</p>
-          </div>
-          <span class="q-cta">▶ Start gennemgangen →</span>
-        </a>
-
-        <a class="q-card" href="semesteroversigt/" target="_blank" rel="noopener">
+        <a class="q-card is-accent" href="semesteroversigt/" target="_blank" rel="noopener">
           <div>
             <div class="q-tag">HELE FORÅRET · JANUAR–JUNI 2027</div>
             <div class="q-title">Semesterkalender 2027 (.ics)</div>
@@ -494,60 +487,76 @@
           </div>
           <span class="q-cta">Åbn kalender &amp; hent .ics →</span>
         </a>
+
+        <a class="q-card" href="0_undervisere.html">
+          <div>
+            <div class="q-tag">DINE KONTAKTPERSONER · EK</div>
+            <div class="q-title">Mød dine undervisere &amp; studievejleder</div>
+            <p class="q-desc">Se korte hilsevideoer fra Thomas Petersen, Theis Bjerkén og studievejleder Charlotte Hald Pratt.</p>
+          </div>
+          <span class="q-cta">Se videoerne på Mød os →</span>
+        </a>
       </div>
     </section>
 
     <section class="card">
       <div class="card-head">
         <h2>Din tjekliste før studiestart</h2>
-        <span class="pill" id="chk-counter">0 / 6 KLAR</span>
+        <span class="pill" id="chk-counter">0 / 7 KLAR</span>
       </div>
       <div class="prog-track"><div class="prog-fill" id="chk-fill"></div></div>
       <ul class="checklist" id="checklist">
         <li class="chk-item" data-id="c1">
           <span class="chk-box"></span>
           <div>
-            <div class="chk-title">1. Se 1-minuts gennemgangen og hent 2027-kalenderen</div>
-            <div class="chk-sub">Start med <a href="explainer/?student=1" target="_blank" rel="noopener">Explaineren</a> og hent <a href="semesteroversigt/" target="_blank" rel="noopener">.ics-filen til Outlook eller Google Kalender</a>.</div>
+            <div class="chk-title">1. Hent Semesterkalender 2027 ind i din kalender</div>
+            <div class="chk-sub">Åbn <a href="semesteroversigt/" target="_blank" rel="noopener">Semesterkalender 2027</a> og hent <code>.ics</code>-filen til Outlook eller Google Kalender, så alle frister ligger klar.</div>
           </div>
         </li>
         <li class="chk-item" data-id="c2">
           <span class="chk-box"></span>
           <div>
-            <div class="chk-title">2. Læs om de 4 semestre, uge-rytmen og 1. interne eksamen</div>
-            <div class="chk-sub">Gennemgå <a href="intro-forloeb.html">side 2: 4 semestre, fag, OLA og eksamen</a>, så du kender både 1. semester og hele 2-års forløbet.</div>
+            <div class="chk-title">2. Læs om de 4 semestre, uge-rytmen, filnavne og 1. interne eksamen</div>
+            <div class="chk-sub">Gennemgå <a href="intro-forloeb.html">side 2: 4 semestre, fag, valgfag, OLA og eksamen</a>, så du kender både 1. semester og hele 2-års forløbet.</div>
           </div>
         </li>
         <li class="chk-item" data-id="c3">
           <span class="chk-box"></span>
           <div>
             <div class="chk-title">3. Opret din EK Zoom-konto og hent gratis Microsoft Office 365</div>
-            <div class="chk-sub">Følg den korte vejledning på <a href="intro-vaerktoejer.html">side 3: Værktøjer &amp; Videoer</a> (EK Zoom på <code>ek-dk.zoom.us</code> + gratis Office/Teams).</div>
+            <div class="chk-sub">Følg den korte vejledning på <a href="intro-vaerktoejer.html">side 3: Værktøjer, filnavne &amp; trivsel</a> (EK Zoom på <code>ek-dk.zoom.us</code> + gratis Office/Teams).</div>
+          </div>
+        </li>
+        <li class="chk-item" data-id="c7">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">4. Sæt dit profilbillede ind på både Outlook og Moodle</div>
+            <div class="chk-sub">Upload et tydeligt profilbillede i din EK Microsoft 365/Outlook-profil (slår også igennem i Teams) og under din profil på Moodle, så holdet og underviserne kan sætte ansigt på dig.</div>
           </div>
         </li>
         <li class="chk-item" data-id="c4">
           <span class="chk-box"></span>
           <div>
-            <div class="chk-title">4. Se de 5 korte intro-videoer</div>
-            <div class="chk-sub">Ligger samlet på <a href="intro-vaerktoejer.html#videoer">side 3</a> — se dem i dit eget tempo, inden du tager quizzerne.</div>
+            <div class="chk-title">5. Præsentér dig selv i Moodle-forummet</div>
+            <div class="chk-sub">Skriv et kort opslag om dig selv i forummet <em>Præsenter dig selv for dine medstuderende</em> i Introprogrammet — og svar gerne på 3–4 andre indlæg.</div>
           </div>
         </li>
         <li class="chk-item" data-id="c5">
           <span class="chk-box"></span>
           <div>
-            <div class="chk-title">5. Tag de to Moodle-quizzer i Introprogrammet</div>
-            <div class="chk-sub">Quiz 1 (1. semester, OLA, fag &amp; eksamen) og Quiz 2 (alle 4 semestre &amp; værktøjer) — med øjeblikkelig feedback og ubegrænsede forsøg.</div>
+            <div class="chk-title">6. Tag de 3 Moodle-quizzer i Introprogrammet</div>
+            <div class="chk-sub">Quiz 1 (1. semester, frister, filnavne &amp; OLA), Quiz 2 (2.–4. semester, brancheretning, valgfag &amp; praktik) og Quiz 3 (værktøjer, LiveLearning, AI, trivsel &amp; kontakt) — ubegrænsede forsøg.</div>
           </div>
         </li>
         <li class="chk-item" data-id="c6">
           <span class="chk-box"></span>
           <div>
-            <div class="chk-title">6. Besvar spørgeskemaet om mødetider i Moodle</div>
+            <div class="chk-title">7. Besvar spørgeskemaet om mødetider i Moodle</div>
             <div class="chk-sub">Vigtigt! Vi bruger dine svar til at sammensætte studiegrupper (typisk 4 studerende), der kan mødes på de samme tidspunkter man–fre kl. 08.00–17.00.</div>
           </div>
         </li>
       </ul>
-      <div class="done-banner" id="done-banner">✓ Alle 6 punkter er vinget af — du er helt klar til første undervisningsuge mandag 1. februar 2027!</div>
+      <div class="done-banner" id="done-banner">✓ Alle 7 punkter er vinget af — du er helt klar til første undervisningsuge mandag 1. februar 2027!</div>
     </section>
 
     <section class="card">
@@ -559,7 +568,21 @@
         <details class="faq" open>
           <summary>Skal jeg gennemføre de ugentlige aktiviteter og quizzer samt OLA-hæfter for at gå til eksamen?</summary>
           <div class="faq-body">
-            <strong>Ja.</strong> Alle ugentlige aktiviteter og quizzer skal gennemføres løbende som grundlag for at få dine <strong>3 OLA-hæfter (OLA 1, 2 og 3)</strong> godkendt, så du kan blive indstillet til den ordinære 1. interne eksamen.
+            <strong>Ja.</strong> Alle ugentlige aktiviteter og quizzer skal gennemføres løbende som grundlag for at få dine <strong>3 OLA-hæfter (OLA 1, 2 og 3)</strong> godkendt, så du kan blive indstillet til den ordinære 1. interne eksamen. Alle afleveringer — også temaprojekter og OLA-hæfter — uploades individuelt på Moodle af hvert medlem i teamet.
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Hvad skal jeg kalde mine filer, når jeg afleverer på Moodle?</summary>
+          <div class="faq-body">
+            Hold det helt enkelt:<br />
+            • <strong>Tirsdag (temaprojekt i team):</strong> Skriv bare dit teamnummer som filnavn — fx <code>team1.docx</code>, <code>team2.docx</code> osv.<br />
+            • <strong>Torsdag (personlig aflevering):</strong> Skriv bare dit <strong>EK studie-id</strong> — det der står før <code>@stud.ek.dk</code> / <code>@ek.dk</code> (fx <code>abce1234.docx</code>).
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Hvad er Studiestartsprøven — og hvornår ligger den?</summary>
+          <div class="faq-body">
+            Studiestartsprøven er en online multiple choice-test i <strong>WISEflow</strong> (1 time, 25 spørgsmål, 22 rigtige for at bestå). <strong>1. forsøg: onsdag 17. februar 2027 kl. 09.00–10.00</strong> (pensum: uge 5 og 6). <strong>2. forsøg: tirsdag 23. februar kl. 09.00–10.00</strong> (pensum: uge 5, 6 og 7). Prøven skal bestås for at fortsætte på studiet.
           </div>
         </details>
         <details class="faq">
@@ -577,19 +600,19 @@
         <details class="faq">
           <summary>Må jeg bruge min private Zoom-konto til LiveLearning og eksamen?</summary>
           <div class="faq-body">
-            <strong>Nej.</strong> Både LiveLearning-vejledning og den mundtlige eksamen kræver din <strong>EK Zoom-konto</strong>, som du opretter/logger ind på via <a href="https://ek-dk.zoom.us/" target="_blank" rel="noopener">ek-dk.zoom.us</a>.
+            <strong>Nej.</strong> Både LiveLearning-vejledning og den mundtlige eksamen kræver din <strong>EK Zoom-konto</strong>, som du opretter/logger ind på via <a href="https://ek-dk.zoom.us/" target="_blank" rel="noopener">ek-dk.zoom.us</a>. Kameraet skal være tændt under LiveLearning.
           </div>
         </details>
         <details class="faq">
           <summary>Hvordan fungerer LiveLearning og kontakten til underviserne?</summary>
           <div class="faq-body">
-            Der er ingen traditionel tavleundervisning. I stedet er underviserne tilgængelige for online faglig vejledning (<strong>LiveLearning</strong>) <strong>7 timer om ugen</strong> på faste tidspunkter samt <strong>4 timer om ugen</strong> til 1-til-1 kontakt. Du finder altid de aktuelle Zoom-links i LiveLearning-ugeplanen i <em>Information om semester</em>.
+            Der er ingen traditionel tavleundervisning. I stedet får du faglig vejledning i <strong>LiveLearning</strong> på Zoom (<strong>7 timer om ugen</strong> på faste tidspunkter — ikke pr. mail eller telefon). Ved særlige personlige eller studiemæssige forhold har Thomas desuden 2 timers kontortid om ugen. Du finder altid de aktuelle Zoom-links i LiveLearning-ugeplanen i <em>Information om semester</em>.
           </div>
         </details>
         <details class="faq">
           <summary>Hvem kontakter jeg ved IT-problemer eller brug for studievejledning?</summary>
           <div class="faq-body">
-            Ved tekniske problemer (login, Zoom, Office 365) skriver du til EK's IT-support på <a href="mailto:servicedesk@ek.dk">servicedesk@ek.dk</a>. Ved spørgsmål om studieforløb, dispensation eller studievejledning kontakter du studievejleder <strong>Charlotte Hald Pratt</strong>.
+            Ved tekniske problemer (login, Zoom, Office 365) skriver du til EK's IT-support på <a href="mailto:servicedesk@ek.dk">servicedesk@ek.dk</a>. Ved spørgsmål om studieforløb, trivsel, dispensation eller studievejledning kontakter du studievejleder <strong>Charlotte Hald Pratt</strong> (<a href="mailto:chpr@ek.dk">chpr@ek.dk</a>).
           </div>
         </details>
       </div>

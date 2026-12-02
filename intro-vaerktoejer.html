@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EK · Værktøjer, EK Zoom, Office 365 & Intro-videoer — F27</title>
+  <title>EK · Værktøjer, EK Zoom, Filnavne & Trivsel — F27</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a2540'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23facc15'%3EEK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="intro-flow.css?v=1" />
+  <script src="intro-flow.js?v=1" defer></script>
   <style>
     :root {
       --bg: #fffdf8;
@@ -31,7 +33,7 @@
       background-color: var(--bg);
       background-image: linear-gradient(135deg, #fffdf8 0%, #faf5e8 55%, #fffdf8 100%);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -381,6 +383,14 @@
 
     .btn-nav:hover { background: #f8fafc; }
 
+    .next-step {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--strong);
+      font-weight: 600;
+      max-width: 36rem;
+    }
+
     @media (max-width: 760px) {
       .shot-grid, .vid-grid, .tips-grid, .support-bar { grid-template-columns: 1fr; }
       .hero, .card { padding: 18px 16px; }
@@ -397,16 +407,33 @@
       <nav class="step-nav" aria-label="Introprogram navigation">
         <a href="intro-start.html">1. Opstart &amp; Tjekliste</a>
         <a href="intro-forloeb.html">2. 4 semestre &amp; Eksamen</a>
-        <a href="intro-vaerktoejer.html" class="is-current">3. Værktøjer &amp; Videoer</a>
+        <a href="intro-vaerktoejer.html" class="is-current">3. Værktøjer, Filnavne &amp; Trivsel</a>
       </nav>
     </header>
 
     <section class="hero">
-      <div class="kicker">TRIN 3 AF 3 · PRAKTISK OPSÆTNING &amp; INTRO-VIDEOER</div>
-      <h1>Dine værktøjer, <mark>EK Zoom</mark> &amp; intro-videoer</h1>
+      <div class="kicker">TRIN 4 AF 5 · PRAKTISK OPSÆTNING, FILNAVNE &amp; TRIVSEL</div>
+      <h1>Dine værktøjer, <mark>EK Zoom</mark>, filnavne &amp; trivsel</h1>
       <p class="lead">
-        Alt det praktiske samlet ét sted: oprettelse af din EK Zoom-konto på det nye domæne, gratis Microsoft Office 365/Teams, de 5 korte intro-videoer, gode studievaner og hurtig IT-hjælp.
+        Alt det praktiske samlet ét sted: oprettelse af din EK Zoom-konto på det nye domæne, gratis Microsoft Office 365/Teams, enkel filnavngivning ved aflevering, gode studievaner, trivsel og hurtig IT-hjælp.
       </p>
+    </section>
+
+    <section class="ekf-explainer-card" aria-label="Explainer om LiveLearning og teamsamarbejde">
+      <div class="ekf-explainer-head">
+        <div>
+          <div class="ekf-explainer-kicker">EXPLAINER · LIVELEARNING &amp; TEAMSAMARBEJDE</div>
+          <h2 class="ekf-explainer-title">Sådan fungerer LiveLearning i Zoom &amp; arbejdet i dit team</h2>
+        </div>
+      </div>
+      <p class="ekf-explainer-desc">
+        Se hvordan du får mest ud af de 7 ugentlige LiveLearning-timer med underviserne, og hvordan I samarbejder effektivt i teamet.
+      </p>
+      <div class="ekf-explainer-stage">
+        <video controls playsinline preload="metadata" poster="./netflix/poster-livelearning.jpg">
+          <source src="./netflix/ek-livelearning-explainer.mp4" type="video/mp4" />
+        </video>
+      </div>
     </section>
 
     <section class="card">
@@ -424,7 +451,7 @@
         <li>Sørg for at dit fulde navn står korrekt på din profil, og test kamera og mikrofon.</li>
       </ol>
       <div class="callout">
-        <strong>Vigtigt:</strong> En privat Zoom-konto må <strong>ikke</strong> bruges til LiveLearning eller mundtlig eksamen — du skal altid være logget ind med din EK Zoom-konto.
+        <strong>Vigtigt:</strong> En privat Zoom-konto må <strong>ikke</strong> bruges til LiveLearning eller mundtlig eksamen — du skal altid være logget ind med din EK Zoom-konto (og må ikke ændre dit navn). <strong>Kameraet skal være tændt</strong> under LiveLearning.
       </div>
       <div class="btn-row">
         <a class="btn-link primary" href="https://ek-dk.zoom.us/" target="_blank" rel="noopener">Åbn ek-dk.zoom.us →</a>
@@ -492,95 +519,74 @@
       </div>
     </section>
 
-    <section class="card" id="videoer">
+    <section class="card" id="filnavne">
       <div class="card-head">
-        <h2>4. De 5 korte intro-videoer</h2>
-        <span class="pill">SE FØR QUIZZERNE</span>
+        <h2>4. Enkel navngivning af filer ved aflevering</h2>
+        <span class="pill">HOLD DET SIMPELT</span>
       </div>
-      <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">
-        Se videoerne i dit eget tempo (kræver EK-login i Panopto). Brug dem sammen med side 1 og 2, før du tager de to Moodle-quizzer.
+      <p style="margin:0 0 14px; font-size:14.5px; color:var(--muted);">
+        Når du uploader dine besvarelser på Moodle (gerne i Word, og Excel vedlagt når det er relevant), skal filnavnet være helt enkelt og ens for alle:
       </p>
       <div class="vid-grid">
-        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=4e6f8af0-a7f7-4810-8ff9-b336007ffca8" target="_blank" rel="noopener">
+        <div class="vid-card" style="cursor:default;">
           <div>
-            <div class="vid-num">VIDEO 01</div>
-            <div class="vid-title">Strukturen på studiet</div>
-            <div class="vid-desc">Asynkron undervisning, ugestruktur, aktiviteter, temaprojekt og faste deadlines.</div>
+            <div class="vid-num">TORSDAG KL. 08.00 · PERSONLIG AFLEVERING</div>
+            <div class="vid-title">Dit EK studie-id</div>
+            <div class="vid-desc">Brug kun det, der står <strong>før <code>@stud.ek.dk</code> / <code>@ek.dk</code></strong> i din EK-mail (4 bogstaver + 4 tal).<br /><strong>Eksempel:</strong> <code>abce1234.docx</code></div>
           </div>
-          <span class="vid-go">▶ Se video 1 →</span>
-        </a>
-        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=f1e3802f-cb54-449b-b581-b33300911e7e" target="_blank" rel="noopener">
+        </div>
+        <div class="vid-card" style="cursor:default;">
           <div>
-            <div class="vid-num">VIDEO 02</div>
-            <div class="vid-title">Kontakten med underviserne</div>
-            <div class="vid-desc">LiveLearning i Zoom, kamera, vejledning, feedback og 1-til-1 kontakt.</div>
+            <div class="vid-num">TIRSDAG KL. 08.00 · TEMAPROJEKT I TEAM</div>
+            <div class="vid-title">Bare team1, team2 osv.</div>
+            <div class="vid-desc">Skriv bare jeres teamnummer som filnavn — intet andet.<br /><strong>Eksempel:</strong> <code>team1.docx</code>, <code>team2.docx</code>, <code>team3.docx</code>. Alle i teamet uploader filen individuelt på Moodle.</div>
           </div>
-          <span class="vid-go">▶ Se video 2 →</span>
-        </a>
-        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=79cf788c-fd0c-482b-bfa5-b336008ce707" target="_blank" rel="noopener">
-          <div>
-            <div class="vid-num">VIDEO 03</div>
-            <div class="vid-title">Strukturen på Moodle</div>
-            <div class="vid-desc">Sådan finder du rundt i tiles, afleveringsmapper, Information og OLA.</div>
-          </div>
-          <span class="vid-go">▶ Se video 3 →</span>
-        </a>
-        <a class="vid-card" href="https://cphbusiness.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?tid=3bb498a2-5798-402b-b132-b46a00a39f09" target="_blank" rel="noopener">
-          <div>
-            <div class="vid-num">VIDEO 04</div>
-            <div class="vid-title">Team og teamsamarbejde</div>
-            <div class="vid-desc">Hvorfor studiegruppen er nøglen til et godt online-studie, møder og trivsel.</div>
-          </div>
-          <span class="vid-go">▶ Se video 4 →</span>
-        </a>
-        <a class="vid-card" href="https://sem1.tepedu.dk/video/video5" target="_blank" rel="noopener">
-          <div>
-            <div class="vid-num">VIDEO 05</div>
-            <div class="vid-title">Formalia, OLA og eksamen</div>
-            <div class="vid-desc">Studieintensitet, OLA-hæfter og indstilling til 1. interne eksamen.</div>
-          </div>
-          <span class="vid-go">▶ Se video 5 →</span>
-        </a>
+        </div>
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="trivsel">
       <div class="card-head">
-        <h2>5. Gode studievaner, teamsamarbejde, AI &amp; hjælp</h2>
+        <h2>5. Gode studievaner, trivsel, AI &amp; hjælp</h2>
         <span class="pill">KORT &amp; KONKRET</span>
       </div>
       <div class="tips-grid">
         <div class="tip">
           <h3>Planlæg din uge fast</h3>
-          <p>På et online-studie er der intet fast skema. Læg dine egne faste blokke i kalenderen, så individuelle aktiviteter er klar før <strong>torsdag kl. 08.00</strong>.</p>
+          <p>Der er intet fast skema. Læg dine egne blokke i kalenderen (normeret ca. 40 t/uge, min. 30 t til obligatoriske opgaver), så individuelle aktiviteter er klar før <strong>torsdag kl. 08.00</strong>.</p>
         </div>
         <div class="tip">
           <h3>Teamet som arbejdsplads</h3>
-          <p>Aftal faste mødetider i studiegruppen (man–fre kl. 8–17), mød forberedt op, og giv besked i god tid hvis noget driller. Temaprojektet bygger oven på jeres individuelle arbejde.</p>
+          <p>Hold faste møder i teamet (man–fre kl. 8–17), mød forberedt op, og brug 5 minutter hver 2.–3. uge på et hurtigt <strong>trivselstjek i teamet</strong> (passer tiderne og arbejdsfordelingen stadig?).</p>
         </div>
         <div class="tip">
           <h3>Klog brug af AI</h3>
-          <p>AI må bruges som sparringspartner til forståelse og struktur — men du skal selv kunne forklare og forsvare alle beregninger og pointer til den mundtlige eksamen. <a href="0_ai.html" style="color:var(--ek-blue); font-weight:600;">Læs AI-notat</a>.</p>
+          <p>AI må bruges som sparringspartner til forståelse og struktur — men du skal selv kunne regne, forklare og forsvare dine tal til den mundtlige eksamen. <a href="0_ai.html" style="color:var(--ek-blue); font-weight:600;">Læs AI-notat</a>.</p>
         </div>
+      </div>
+
+      <div class="callout" style="margin-top:16px;">
+        <strong>Trivsel &amp; frivillig studiesamtale:</strong> På et online-studie sidder du fysisk alene, men du er en del af holdet. Præsentér dig selv i Moodle-forummet, sæt profilbillede på Outlook og Moodle, og hav kameraet tændt i LiveLearning og teammøder. Senere på semestret får du desuden en invitation i <strong>Outlook</strong> til en <strong>frivillig studiesamtale</strong>. Ved studievejledning kan du kontakte <strong>Charlotte Hald Pratt</strong>, og mod eksamensnervøsitet finder du hjælp på EK's <a href="https://mit.ek.dk/studieviden/eksamensklar" target="_blank" rel="noopener" style="color:var(--ek-blue); font-weight:600;">Eksamensklar</a>.
       </div>
 
       <div class="support-bar">
         <div class="support-box">
           <strong>Dine undervisere på 1. semester</strong><br />
           <strong>Thomas Petersen</strong> (<a href="mailto:tpet@ek.dk">tpet@ek.dk</a>) og <strong>Theis Bjerkén</strong> (<a href="mailto:tb@ek.dk">tb@ek.dk</a>).<br />
-          <span style="font-size:12.5px; color:var(--muted);">Du er altid velkommen til at skrive til den af os, du ønsker — også hvis du vil vende et spørgsmål eller få en anden undervisers øjne på din feedback.</span>
+          <span style="font-size:12.5px; color:var(--muted);">Faglig vejledning gives i <strong>LiveLearning</strong> (7 t/uge — ikke pr. mail/telefon). Ved særlige personlige eller studiemæssige forhold har Thomas desuden 2 timers kontortid om ugen. Svartid på mail: 48 timer (man–fre); send kun til én modtager.</span>
         </div>
         <div class="support-box">
           <strong>IT-hjælp &amp; Studievejledning</strong><br />
           IT-problemer (login, EK Zoom, Office 365): <a href="mailto:servicedesk@ek.dk">servicedesk@ek.dk</a>.<br />
-          Studievejleder på Finansøkonom online: <strong>Charlotte Hald Pratt</strong>.
+          Studievejleder på Finansøkonom online: <strong>Charlotte Hald Pratt</strong> (<a href="mailto:chpr@ek.dk">chpr@ek.dk</a>).<br />
+          <span style="font-size:12.5px; color:var(--muted);">Eksamensnervøsitet &amp; trivsel: <a href="https://mit.ek.dk/studieviden/eksamensklar" target="_blank" rel="noopener">mit.ek.dk/studieviden/eksamensklar</a></span>
         </div>
       </div>
     </section>
 
     <div class="bottom-nav">
       <a class="btn-nav" href="intro-forloeb.html">← Tilbage: 4 semestre &amp; eksamen</a>
-      <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--strong); font-weight:700;">Næste skridt i Moodle: Tag Quiz 1, Quiz 2 og besvar spørgeskemaet om mødetider ✓</span>
+      <span class="next-step">Næste skridt i Moodle: Præsentér dig selv i forummet, tag Quiz 1, Quiz 2 og Quiz 3, og besvar spørgeskemaet om mødetider ✓</span>
     </div>
   </div>
 

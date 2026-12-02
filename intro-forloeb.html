@@ -7,7 +7,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a2540'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23facc15'%3EEK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="intro-flow.css?v=1" />
+  <script src="intro-flow.js?v=1" defer></script>
   <style>
     :root {
       --bg: #fffdf8;
@@ -32,7 +34,7 @@
       background-color: var(--bg);
       background-image: linear-gradient(135deg, #fffdf8 0%, #faf5e8 55%, #fffdf8 100%);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -412,12 +414,12 @@
       <nav class="step-nav" aria-label="Introprogram navigation">
         <a href="intro-start.html">1. Opstart &amp; Tjekliste</a>
         <a href="intro-forloeb.html" class="is-current">2. 4 semestre &amp; Eksamen</a>
-        <a href="intro-vaerktoejer.html">3. Værktøjer &amp; Videoer</a>
+        <a href="intro-vaerktoejer.html">3. Værktøjer, Filnavne &amp; Trivsel</a>
       </nav>
     </header>
 
     <section class="hero">
-      <div class="kicker">TRIN 2 AF 3 · UDDANNELSEN, UGE-RYTMEN &amp; EKSAMEN</div>
+      <div class="kicker">TRIN 3 AF 5 · UDDANNELSEN, UGE-RYTMEN &amp; EKSAMEN</div>
       <h1>Fra studiestart i feb. 2027 til <mark>færdig finansøkonom i jan. 2029</mark></h1>
       <p class="lead">
         Finansøkonom online er en <strong>2-årig fuldtidsuddannelse på 120 ECTS</strong> (4 semestre à 30 ECTS). Her får du det fulde overblik over fag, valgfag, praktik, uge-rytme og eksamensforløb for hvert af de fire semestre.
@@ -425,8 +427,25 @@
       <div class="kpi-row">
         <div class="kpi"><div class="kpi-n">4 semestre</div><div class="kpi-l">120 ECTS · 2 år</div></div>
         <div class="kpi"><div class="kpi-n">40 t/uge</div><div class="kpi-l">Min. 30 t obligatorisk</div></div>
-        <div class="kpi"><div class="kpi-n">7 + 4 t</div><div class="kpi-l">LiveLearning + 1-til-1</div></div>
+        <div class="kpi"><div class="kpi-n">7 t/uge</div><div class="kpi-l">LiveLearning i Zoom</div></div>
         <div class="kpi"><div class="kpi-n">12 uger</div><div class="kpi-l">Praktik på 4. semester</div></div>
+      </div>
+    </section>
+
+    <section class="ekf-explainer-card" aria-label="Explainer om formalia, OLA og eksamen">
+      <div class="ekf-explainer-head">
+        <div>
+          <div class="ekf-explainer-kicker">EXPLAINER · OLA, FORMALIA &amp; EKSAMEN</div>
+          <h2 class="ekf-explainer-title">Se overblikket: OLA-hæfter, afleveringer &amp; eksamen</h2>
+        </div>
+      </div>
+      <p class="ekf-explainer-desc">
+        Få hurtigt styr på, hvordan ugens aktiviteter og temaprojekter samles til de 3 OLA-hæfter, og hvad der gælder ved den mundtlige eksamen.
+      </p>
+      <div class="ekf-explainer-stage">
+        <video controls playsinline preload="metadata" poster="./netflix/poster-formalia.jpg">
+          <source src="./netflix/ek-formalia-explainer.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
 
@@ -464,7 +483,7 @@
 
     <div class="bottom-nav">
       <a class="btn-nav btn-prev" href="intro-start.html">← Tilbage: Opstart &amp; Tjekliste</a>
-      <a class="btn-nav btn-next" href="intro-vaerktoejer.html">Næste: Værktøjer, EK Zoom &amp; Videoer →</a>
+      <a class="btn-nav btn-next" href="intro-vaerktoejer.html">Næste: Værktøjer, Filnavne &amp; Trivsel →</a>
     </div>
   </div>
 
@@ -474,20 +493,21 @@
         title: '1. semester — Den finansielle sektor: produkter & forretningsforståelse (30 ECTS)',
         desc: 'Afsluttes med 1. interne eksamen (skriftligt gruppeprojekt + 30 min. individuel mundtlig prøve), som dækker samtlige 30 ECTS.',
         subjects: [
-          { name: 'Erhvervsøkonomi', ects: '10 ECTS', desc: 'Rentesregning i Excel, investering & NPV, annuitets-/serielån, kreditter, priselasticitet, knap kapacitet og kalkulation (bidrags-, fordelingskalkulation & ABC).' },
+          { name: 'Metode', ects: '5 ECTS', desc: 'Undersøgelsesdesign, dataindsamling, spørgeskemaer og kildekritik (introduceres først i undervisningsugerne — ikke i introprogrammet).' },
           { name: 'Branchekendskab', ects: '5 ECTS', desc: 'Bank, realkredit, forsikring, pension, ejendomshandel, revision og Finanstilsynet samt Excel-pivottabeller.' },
-          { name: 'Metode', ects: '5 ECTS', desc: 'Videnskabsteori, undersøgelsesdesign, dataindsamling, spørgeskemaer samt kildekritik og referencer.' },
           { name: 'Statistik', ects: '5 ECTS', desc: 'Deskriptiv statistik, normalfordeling, stikprøvefordeling, konfidensintervaller, hypotesetest, korrelation, regression og Chi²-test.' },
-          { name: 'Mikroøkonomi', ects: '5 ECTS', desc: 'Ressourceanvendelse, udbud og efterspørgsel, markedsligevægt, markedsformer (konkurrence, monopol, oligopol) og offentlig mikropolitik.' }
+          { name: 'Finansiering (Erhvervsøkonomi)', ects: '5 ECTS', desc: 'Rentesregning i Excel, investering & kapitalværdi (NPV), annuitetslån, serielån og kreditter.' },
+          { name: 'Mikroøkonomi', ects: '5 ECTS', desc: 'Ressourceanvendelse, udbud og efterspørgsel, elasticitet, markedsligevægt, markedsformer og offentlig mikropolitik.' },
+          { name: 'Driftsøkonomi (Erhvervsøkonomi)', ects: '5 ECTS', desc: 'Knap kapacitet, markedsføringsbidrag, bidrags- og fordelingskalkulation samt Activity Based Costing (ABC).' }
         ],
         rhythm: {
-          heading: 'Den faste uge-rytme &amp; LiveLearning (1. semester)',
+          heading: 'Den faste uge-rytme, filnavne &amp; LiveLearning (1. semester)',
           pill: 'SAMME STRUKTUR HVER UGE',
-          intro: 'Studiet er <strong>100 % online og asynkront</strong> — du vælger selv, hvornår du læser, men hver uge har to faste obligatoriske deadlines og møder i din studiegruppe (typisk <strong>4 studerende</strong>, sammensat ud fra hvornår I kan mødes man–fre kl. 08.00–17.00).',
+          intro: 'Studiet er <strong>100 % online og asynkront</strong> — du vælger selv, hvornår du læser, men hver uge har to faste obligatoriske deadlines og møder i din studiegruppe (typisk <strong>4 studerende</strong>, sammensat ud fra hvornår I kan mødes man–fre kl. 08.00–17.00). Alle afleveringer uploades individuelt på Moodle.',
           splitBar: '<div class="split-65">65 % Individuelt · Torsdag kl. 08.00</div><div class="split-35">35 % Team · Tirsdag kl. 08.00</div>',
           boxes: [
-            { cls: 'thu', title: 'Torsdag kl. 08.00 — Aktiviteter &amp; ny tile', text: 'Du afleverer ugens individuelle aktiviteter på Moodle. Præcis samtidig åbner <strong>næste uges tile</strong> automatisk, så du kan overskue den kommende uge før den starter.' },
-            { cls: 'tue', title: 'Tirsdag kl. 08.00 — Temaprojekt i team', text: 'Studiegruppen afleverer ugens fælles temaprojekt tirsdag i den efterfølgende uge. Undervejs har I adgang til <strong>7 timers LiveLearning-vejledning</strong> og <strong>4 timers 1-til-1 kontakt</strong> hver uge.' }
+            { cls: 'thu', title: 'Torsdag kl. 08.00 — Aktiviteter &amp; ny tile', text: 'Du afleverer ugens individuelle aktiviteter på Moodle (filnavn = dit EK studie-id før <code>@stud.ek.dk</code>, fx <code>abce1234.docx</code>). Præcis samtidig åbner <strong>næste uges tile</strong> automatisk.' },
+            { cls: 'tue', title: 'Tirsdag kl. 08.00 — Temaprojekt i team', text: 'Studiegruppen afleverer ugens fælles temaprojekt tirsdag i den efterfølgende uge (filnavn = bare <code>team1.docx</code>, <code>team2.docx</code> osv. — alle i teamet uploader selv). Faglig vejledning får I i <strong>7 timers LiveLearning</strong> hver uge.' }
           ]
         },
         exam: {
@@ -496,6 +516,8 @@
           intro: 'Alle ugentlige aktiviteter og quizzer gennemføres løbende, og undervejs samler I jeres rettede temaprojekter i <strong>3 obligatoriske OLA-hæfter</strong>. <strong>Alle 3 OLA-hæfter skal være godkendt</strong>, for at du kan indstilles til den ordinære eksamen.',
           dateCol: 'Dato (F27)',
           rows: [
+            ['17. feb · 09.00', 'Studiestartsprøve', 'Første forsøg i WISEflow. Pensum er uge 5 og 6. 22 af 25 rigtige for at bestå.'],
+            ['23. feb · 09.00', 'Studiestartsprøve, 2. forsøg', 'Pensum er uge 5, 6 og 7. Kun hvis første forsøg ikke er bestået.'],
             ['9. mar · 08.00', 'OLA-hæfte 1', 'Rettede temaprojekter fra uge 5–8 (4 uger).'],
             ['4. maj · 08.00', 'OLA-hæfte 2', 'Rettede temaprojekter fra uge 9–11 og 13–16 (7 uger; påske uge 12 er fri).'],
             ['18. maj · 08.00', 'Udlevering', 'Eksamensopgaven til 1. interne eksamen udleveres kl. 08.00.'],
@@ -543,13 +565,13 @@
         title: '3. semester — Den komplekse kunde / erhvervskunde, valgfag & brancheretning (30 ECTS)',
         desc: 'Specialisering mod din ønskede branche inden praktikken på 4. semester. Afsluttes med 3. interne eksamen.',
         subjects: [
-          { name: 'Brancheretning', ects: '10 ECTS', desc: 'Fordybelse i den branche, du sigter mod i praktikken (fx bank/finans, ejendomshandel, ejendomsadministration, forsikring eller revision).' },
+          { name: 'Brancheretning (vælg 1 af 4)', ects: '10 ECTS', desc: 'Fordybelse i den branche, du sigter mod i praktikken: <strong>Finansiel rådgivning</strong> (bank/realkredit), <strong>Ejendomshandel</strong>, <strong>Ejendomsadministration</strong> eller <strong>Økonomistyring og revision</strong>.' },
           { name: 'Erhvervsøkonomi', ects: '5 ECTS', desc: 'Videregående regnskabsanalyse, erhvervskundens økonomi og finansielle nøgletal.' },
           { name: 'Strategisk markedsføring', ects: '5 ECTS', desc: 'Markedsanalyse, positionering, forretningsmodeller og strategisk kundetilgang.' },
           { name: 'Organisation og ledelse', ects: '5 ECTS', desc: 'Organisationsstruktur, forandringsledelse, kultur og samarbejde i finansielle virksomheder.' },
-          { name: 'Valgfag', ects: '5 ECTS', desc: 'Et specialiseret valgfag, hvor du toner din profil — se eksempler på populære valgfag nedenfor.' }
+          { name: 'Valgfag (vælg 1)', ects: '5 ECTS', desc: 'Et specialiseret valgfag, hvor du toner din profil — se de udbudte valgfag på online-uddannelsen nedenfor.' }
         ],
-        electiveNote: '<strong>Om valgfag på 3. semester:</strong> Blandt de populære og planlagte valgfag findes bl.a. <strong>AI / Kunstig intelligens</strong>, <strong>Udvidet Excel</strong>, <strong>Ejendomshandel</strong> og <strong>Ejendomsadministration</strong>. Bemærk, at udbuddet af valgfag løbende tilpasses efter søgning og de studerendes interesse — der kan derfor komme ændringer, når I når til 3. semester.',
+        electiveNote: '<strong>Om valgfag på 3. semester (5 ECTS):</strong> I EK’s fagkatalog for Finansøkonom (online) udbydes bl.a. <strong>Udvidet Excel</strong>, <strong>AI i din finansielle branche</strong> og <strong>Personligt lederskab og branding</strong> (samt evt. <strong>Digital Marketing</strong>). Bemærk, at <em>Ejendomshandel</em> og <em>Ejendomsadministration</em> er <strong>brancheretninger (10 ECTS)</strong> — ikke valgfag. Udbuddet af valgfag tilpasses løbende efter søgning og kan ændre sig, inden I når til 3. semester.',
         rhythm: {
           heading: 'Studieform, specialisering &amp; praktiksøgning (3. semester)',
           pill: 'FORÅR 2028 · SPECIALISERING',

@@ -1,0 +1,258 @@
+{
+  "title": "Finansøkonom Online · Hvor finder du alt på EK?",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalDuration": 148.391,
+  "beats": [
+    {
+      "index": 0,
+      "id": "beat_00",
+      "chapter": "PROLOG · FORÅR 2027",
+      "sceneStart": 0.0,
+      "speechStart": 1.85,
+      "speechEnd": 17.175,
+      "duration": 15.325,
+      "caption": "Nyt studie. Et helt online-semester i finans. Men før undervisningen for alvor går i gang, er der ét spørgsmål, alle stiller: Hvor finder man egentlig alle tingene?",
+      "sceneEnd": 17.175
+    },
+    {
+      "index": 1,
+      "id": "beat_01",
+      "chapter": "01 · KOMMANDOCENTERET",
+      "sceneStart": 17.175,
+      "speechStart": 18.225,
+      "speechEnd": 36.894,
+      "duration": 18.669,
+      "caption": "Dit kommandocenter er Moodle. Øverst ligger to afgørende tiles: Information om semester — med ugeplan, alle frister og eksamenskrav — og Introprogrammet, som åbner før semesterstart med alt det praktiske.",
+      "sceneEnd": 36.894
+    },
+    {
+      "index": 2,
+      "id": "beat_02",
+      "chapter": "02 · DEN FASTE UGERYTME",
+      "sceneStart": 36.894,
+      "speechStart": 37.944,
+      "speechEnd": 59.028,
+      "duration": 21.084,
+      "caption": "Hver uge har sin egen tile med præcis samme rytme. Først gennemgår du ugens aktiviteter og case — med individuel aflevering torsdag kl. 08.00. Derefter samler teamet trådene i temaprojektet, som afleveres tirsdag kl. 08.00 ugen efter.",
+      "sceneEnd": 59.028
+    },
+    {
+      "index": 3,
+      "id": "beat_03",
+      "chapter": "03 · DE SEKS FAGOMRÅDER",
+      "sceneStart": 59.028,
+      "speechStart": 60.028,
+      "speechEnd": 78.975,
+      "duration": 18.948,
+      "caption": "På 15 uger arbejder du med seks fagområder (30 ECTS): Branchekendskab, statistik, finansiering, mikroøkonomi, driftsøkonomi og metode. Alle videoer, cases og løsningsforslag ligger direkte inde i hver uges tile.",
+      "sceneEnd": 78.975
+    },
+    {
+      "index": 4,
+      "id": "beat_04",
+      "chapter": "04 · VÆRKTØJSKASSEN",
+      "sceneStart": 78.975,
+      "speechStart": 80.025,
+      "speechEnd": 100.645,
+      "duration": 20.619,
+      "caption": "Til LiveLearning — hvor du kan komme og stille spørgsmål — mødes vi på EK's eget Zoom-domæne. Og gennem EK får du gratis Microsoft 365 — vi anbefaler kraftigt Teams og SharePoint som fælles arbejdsrum i dit team, så alle filer og udkast ligger ét sted.",
+      "sceneEnd": 100.645
+    },
+    {
+      "index": 5,
+      "id": "beat_05",
+      "chapter": "05 · OLA & EKSAMEN",
+      "sceneStart": 100.645,
+      "speechStart": 101.695,
+      "speechEnd": 125.379,
+      "duration": 23.684,
+      "caption": "Undervejs samler du dit arbejde i tre obligatoriske læringsaktiviteter: OLA-hæfterne. Alle ugentlige aktiviteter skal gennemføres for at få OLA-hæfterne godkendt og blive indstillet til eksamen, hvor projektet afleveres i WISEflow før den mundtlige prøve på Zoom.",
+      "sceneEnd": 125.379
+    },
+    {
+      "index": 6,
+      "id": "beat_06",
+      "chapter": "06 · KONTAKT & START",
+      "sceneStart": 125.379,
+      "speechStart": 126.429,
+      "speechEnd": 145.191,
+      "duration": 18.762,
+      "caption": "Og sidder du fast, er hjælpen tæt på. Faglige spørgsmål går til Thomas Petersen eller Theis Bjerkén, studievejledning til Charlotte Hald Pratt og teknik til EK IT-support. Åbn Introprogrammet på Moodle — og kom godt fra start.",
+      "sceneEnd": 148.391
+    }
+  ],
+  "subtitles": [
+    {
+      "start": 1.85,
+      "end": 6.494,
+      "text": "Rigtig hjertelig velkommen til dit nye online-semester"
+    },
+    {
+      "start": 6.494,
+      "end": 11.084,
+      "text": "i finans! Inden undervisningen for alvor går i gang,"
+    },
+    {
+      "start": 11.173,
+      "end": 14.133,
+      "text": "er der ét spørgsmål, alle stiller:"
+    },
+    {
+      "start": 14.133,
+      "end": 17.175,
+      "text": "Hvor finder man egentlig alle tingene?"
+    },
+    {
+      "start": 18.225,
+      "end": 20.586,
+      "text": "Dit samlingspunkt er Moodle."
+    },
+    {
+      "start": 20.721,
+      "end": 23.349,
+      "text": "Øverst finder du to vigtige felter:"
+    },
+    {
+      "start": 23.438,
+      "end": 28.256,
+      "text": "Information om semester, hvor ugeplan, frister og"
+    },
+    {
+      "start": 28.256,
+      "end": 33.635,
+      "text": "eksamenskrav ligger, og Introprogrammet, som åbner før"
+    },
+    {
+      "start": 33.724,
+      "end": 36.894,
+      "text": "semesterstart med alt det praktiske."
+    },
+    {
+      "start": 37.944,
+      "end": 42.263,
+      "text": "Hver uge har sit eget felt med præcis samme"
+    },
+    {
+      "start": 42.263,
+      "end": 46.93,
+      "text": "rytme. Torsdag morgen afleverer du ugens individuelle"
+    },
+    {
+      "start": 46.93,
+      "end": 51.717,
+      "text": "aktiviteter, og samtidig åbner næste uge automatisk."
+    },
+    {
+      "start": 51.806,
+      "end": 56.996,
+      "text": "Tirsdag morgen ugen efter uploader alle i teamet jeres"
+    },
+    {
+      "start": 56.996,
+      "end": 59.028,
+      "text": "fælles temaprojekt."
+    },
+    {
+      "start": 60.028,
+      "end": 64.2,
+      "text": "Gennem semesteret arbejder du med seks fagområder:"
+    },
+    {
+      "start": 64.266,
+      "end": 68.84,
+      "text": "Metode, branchekendskab, statistik, finansiering,"
+    },
+    {
+      "start": 68.84,
+      "end": 74.146,
+      "text": "mikroøkonomi og driftsøkonomi. Alle videoer, cases og"
+    },
+    {
+      "start": 74.146,
+      "end": 78.975,
+      "text": "løsningsforslag ligger direkte inde under hver uge."
+    },
+    {
+      "start": 80.025,
+      "end": 82.556,
+      "text": "Til LiveLearning, hvor du kan komme og stille"
+    },
+    {
+      "start": 82.556,
+      "end": 87.575,
+      "text": "spørgsmål, mødes vi på Zoom via EK's eget domæne."
+    },
+    {
+      "start": 87.711,
+      "end": 93.26,
+      "text": "Gennem EK får du også gratis Microsoft Office, og"
+    },
+    {
+      "start": 93.26,
+      "end": 97.881,
+      "text": "vi anbefaler varmt Teams og SharePoint som fælles"
+    },
+    {
+      "start": 97.881,
+      "end": 100.644,
+      "text": "arbejdsrum i dit studieteam."
+    },
+    {
+      "start": 101.695,
+      "end": 105.793,
+      "text": "Alle afleveringer på Moodle uploades individuelt, og du"
+    },
+    {
+      "start": 105.793,
+      "end": 110.174,
+      "text": "kan altid følge din status under Karakterer i toppen."
+    },
+    {
+      "start": 110.414,
+      "end": 115.058,
+      "text": "Undervejs samler I arbejdet i tre OLA-hæfter, som alle"
+    },
+    {
+      "start": 115.058,
+      "end": 118.889,
+      "text": "skal godkendes før eksamen i WISEflow og den mundtlige"
+    },
+    {
+      "start": 118.889,
+      "end": 122.93,
+      "text": "prøve på Zoom. Kun statistikbogen med Freestat skal"
+    },
+    {
+      "start": 122.93,
+      "end": 125.379,
+      "text": "købes, resten er gratis."
+    },
+    {
+      "start": 126.429,
+      "end": 129.161,
+      "text": "Og sidder du fast, er hjælpen tæt på."
+    },
+    {
+      "start": 129.192,
+      "end": 133.244,
+      "text": "Faglige spørgsmål kan du altid tage med Thomas eller"
+    },
+    {
+      "start": 133.244,
+      "end": 138.263,
+      "text": "Theis, studievejledning med Charlotte, og teknik med EK"
+    },
+    {
+      "start": 138.399,
+      "end": 143.128,
+      "text": "IT-support. Åbn Introprogrammet på Moodle, så er du"
+    },
+    {
+      "start": 143.147,
+      "end": 145.191,
+      "text": "rigtig godt fra start."
+    }
+  ]
+}

@@ -1,0 +1,1076 @@
+/* ==========================================================================
+   EK Introprogram F27 — Samlet Forløb, Mindmap & Glidende Sideskift
+   Hvid-på-hvid æstetik med rene skygger, ingen borders, Square UI (radius: 0)
+   Skrifttyper: Space Grotesk (overskrifter), IBM Plex Mono (UI),
+                Atkinson Hyperlegible Next (brødtekst)
+   Farver: Ren hvid (#ffffff), koksgrå (#222222) + én gennemgående EK-navy (#0a2540)
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --ekf-bg: #ffffff;
+  --ekf-surface: #ffffff;
+  --ekf-subtle-bg: #fafafa;
+  --ekf-ink: #1e293b;
+  --ekf-strong: #18181b;
+  --ekf-muted: #555555;
+  --ekf-light: #888888;
+  --ekf-accent: #0a2540;
+  --ekf-accent-soft: #f1f5f9;
+  --ekf-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --ekf-shadow-md: 0 6px 24px rgba(0, 0, 0, 0.08);
+  --ekf-shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.12);
+  --ekf-rail-h: 64px;
+}
+
+/* Hard square-ui enforcement */
+.ekf-rail, .ekf-rail *,
+.ekf-edge-nav, .ekf-edge-nav *,
+.ekf-dock, .ekf-dock *,
+.ekf-map-overlay, .ekf-map-overlay *,
+.ekf-veil, .ekf-veil *,
+.ekf-explainer-card, .ekf-explainer-card * {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+/* ---------- Ensartet, roligt hvid-på-hvid tema på tværs af alle 5 sider ---------- */
+html.ekf-active,
+html.ekf-active body {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--ekf-ink);
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+}
+
+/* Dæmp vandmærke hvis det ligger på siden */
+html.ekf-active body::before {
+  opacity: 0.08 !important;
+}
+
+/* Skjul gamle 3-trins navs og gamle bund-knapper med det samme (ingen blink) */
+.step-nav,
+.bottom-nav,
+.ekf-hide-legacy,
+header.topbar {
+  display: none !important;
+}
+
+/* Harmoniser eksisterende kort på siderne til hvid-på-hvid med skygger uden borders */
+html.ekf-active .card,
+html.ekf-active .hero,
+html.ekf-active .timeline-item,
+html.ekf-active .cinema-wrap,
+html.ekf-active .chapters {
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--ekf-shadow-md) !important;
+}
+
+html.ekf-active .hero {
+  border-left: 3px solid var(--ekf-accent) !important;
+}
+
+html.ekf-active .hero h1 mark {
+  background: var(--ekf-accent-soft) !important;
+  color: var(--ekf-accent) !important;
+  padding: 0 6px !important;
+}
+
+html.ekf-active .badge,
+html.ekf-active .pill,
+html.ekf-active .chip {
+  background: var(--ekf-accent-soft) !important;
+  color: var(--ekf-accent) !important;
+  border: none !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+}
+
+html.ekf-active .sem-tab {
+  border: none !important;
+  background: #ffffff !important;
+  box-shadow: var(--ekf-shadow-sm) !important;
+}
+html.ekf-active .sem-tab.is-active {
+  background: var(--ekf-accent) !important;
+  color: #ffffff !important;
+  box-shadow: var(--ekf-shadow-md) !important;
+}
+
+/* ---------- Kinetic Page Entrance (Spatial Glide) ---------- */
+body.ekf-enter-next {
+  animation: ekfSlideInRight 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.ekf-enter-prev {
+  animation: ekfSlideInLeft 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.ekf-enter-fade {
+  animation: ekfFadeIn 0.32s ease both;
+}
+
+@keyframes ekfSlideInRight {
+  from { opacity: 0; transform: translateX(52px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ekfSlideInLeft {
+  from { opacity: 0; transform: translateX(-52px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ekfFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Sticky Top Journey Rail (Hvid med blød skygge, ingen border) ---------- */
+.ekf-rail {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ekf-strong);
+  font-family: 'IBM Plex Mono', monospace;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.ekf-rail-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 22px;
+  min-height: var(--ekf-rail-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ekf-brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+  color: var(--ekf-strong);
+  flex-shrink: 0;
+}
+
+.ekf-brand-box {
+  width: 34px;
+  height: 34px;
+  background: var(--ekf-accent);
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.02em;
+}
+
+.ekf-brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.ekf-brand-meta strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ekf-strong);
+}
+.ekf-brand-meta span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--ekf-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Connected 5-step horizontal thread */
+.ekf-thread {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  max-width: 700px;
+  padding: 8px 0;
+}
+
+.ekf-thread-track {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 50%;
+  height: 2px;
+  background: #e5e7eb;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.ekf-thread-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--ekf-accent);
+  width: 0%;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ekf-nodes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+
+.ekf-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  background: #ffffff;
+  color: var(--ekf-muted) !important;
+  text-decoration: none !important;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  position: relative;
+}
+
+.ekf-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  color: var(--ekf-strong) !important;
+}
+
+.ekf-node-num {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: var(--ekf-muted);
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ekf-node-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.ekf-node.is-done {
+  color: var(--ekf-strong) !important;
+}
+.ekf-node.is-done .ekf-node-num {
+  background: var(--ekf-accent-soft);
+  color: var(--ekf-accent);
+}
+
+.ekf-node.is-current {
+  background: var(--ekf-accent);
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(10, 37, 64, 0.22);
+}
+.ekf-node.is-current .ekf-node-num {
+  background: #ffffff;
+  color: var(--ekf-accent);
+}
+
+/* Rail Right Controls */
+.ekf-rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ekf-step-counter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ekf-muted);
+  padding: 6px 9px;
+  background: #f8fafc;
+  white-space: nowrap;
+}
+
+.ekf-btn-rail {
+  appearance: none;
+  border: none;
+  background: #ffffff;
+  color: var(--ekf-strong) !important;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.ekf-btn-rail:hover {
+  background: var(--ekf-accent);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 37, 64, 0.18);
+}
+
+.ekf-btn-rail.is-map {
+  background: var(--ekf-accent);
+  color: #ffffff !important;
+}
+.ekf-btn-rail.is-map:hover {
+  background: #18181b;
+}
+
+/* Scroll Reading Progress Strip */
+.ekf-scroll-progress {
+  height: 2px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+.ekf-scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--ekf-accent);
+  transition: width 0.08s linear;
+}
+
+/* ---------- Smart Floating Edge Arrows (Desktop, hvid med skygge) ---------- */
+.ekf-edge-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 880;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  color: var(--ekf-strong) !important;
+  text-decoration: none !important;
+  border: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ekf-edge-nav.is-prev {
+  left: 0;
+  flex-direction: row;
+}
+.ekf-edge-nav.is-next {
+  right: 0;
+  flex-direction: row-reverse;
+}
+
+.ekf-edge-icon {
+  width: 46px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  color: var(--ekf-accent);
+  background: #ffffff;
+  flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.ekf-edge-meta {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding 0.34s ease;
+}
+
+.ekf-edge-meta small {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ekf-light);
+}
+
+.ekf-edge-meta strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ekf-strong);
+  margin-top: 2px;
+}
+
+.ekf-edge-nav:hover {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+}
+.ekf-edge-nav:hover .ekf-edge-icon {
+  background: var(--ekf-accent);
+  color: #ffffff;
+}
+.ekf-edge-nav.is-next:hover .ekf-edge-icon svg {
+  transform: translateX(3px);
+}
+.ekf-edge-nav.is-prev:hover .ekf-edge-icon svg {
+  transform: translateX(-3px);
+}
+.ekf-edge-icon svg {
+  transition: transform 0.25s ease;
+}
+.ekf-edge-nav:hover .ekf-edge-meta {
+  max-width: 240px;
+  opacity: 1;
+  padding: 0 18px;
+}
+
+@media (max-width: 1180px) {
+  .ekf-edge-nav { display: none; }
+}
+
+/* ---------- Embedded Explainer Video Card (Step 3 & Step 4) ---------- */
+.ekf-explainer-card {
+  background: #ffffff;
+  box-shadow: var(--ekf-shadow-md);
+  padding: 26px 28px;
+  margin: 0 0 28px;
+  border: none;
+  border-left: 3px solid var(--ekf-accent);
+}
+
+.ekf-explainer-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ekf-explainer-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ekf-light);
+}
+
+.ekf-explainer-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  color: var(--ekf-strong);
+}
+
+.ekf-explainer-desc {
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  font-size: 14.5px;
+  color: var(--ekf-muted);
+  margin: 0 0 16px;
+}
+
+.ekf-explainer-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  overflow: hidden;
+  box-shadow: var(--ekf-shadow-sm);
+}
+
+.ekf-explainer-stage video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ---------- Bottom Journey Dock & Moodle Launchpad (Hvid-på-hvid) ---------- */
+.ekf-dock {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+  margin: 44px auto 72px;
+  padding: 0 20px;
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+}
+
+.ekf-dock-card {
+  background: #ffffff;
+  color: var(--ekf-strong);
+  border: none;
+  border-top: 3px solid var(--ekf-accent);
+  padding: 30px 32px;
+  box-shadow: var(--ekf-shadow-lg);
+}
+
+.ekf-dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.ekf-dock-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ekf-light);
+}
+
+.ekf-dock-pips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ekf-pip {
+  width: 28px;
+  height: 4px;
+  background: #e5e7eb;
+}
+.ekf-pip.is-done { background: #94a3b8; }
+.ekf-pip.is-current { background: var(--ekf-accent); }
+
+.ekf-dock-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Crisp Animated NEXT CTA */
+.ekf-next-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  background: var(--ekf-accent);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(10, 37, 64, 0.18);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.ekf-next-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+
+.ekf-next-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(10, 37, 64, 0.26);
+}
+.ekf-next-cta:hover::before {
+  transform: translateX(120%);
+}
+
+.ekf-next-text small {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+}
+.ekf-next-text strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 4px;
+  color: #ffffff;
+}
+.ekf-next-text span {
+  display: block;
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  margin-top: 4px;
+}
+
+.ekf-next-arrow {
+  width: 50px;
+  height: 50px;
+  background: #ffffff;
+  color: var(--ekf-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ekf-next-cta:hover .ekf-next-arrow {
+  transform: translateX(5px);
+}
+
+.ekf-dock-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.ekf-btn-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  background: #ffffff;
+  border: none;
+  box-shadow: var(--ekf-shadow-sm);
+  color: var(--ekf-strong) !important;
+  text-decoration: none !important;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.ekf-btn-sec:hover {
+  background: var(--ekf-accent);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: var(--ekf-shadow-md);
+}
+
+/* ---------- Step 5: Moodle Launchpad (Forum + Quiz 1-4 + Spørgeskema) ---------- */
+.ekf-launchpad-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--ekf-strong);
+}
+.ekf-launchpad-sub {
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  font-size: 14.5px;
+  color: var(--ekf-muted);
+  margin: 0 0 22px;
+  max-width: 68ch;
+}
+
+.ekf-moodle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ekf-moodle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: none;
+  box-shadow: var(--ekf-shadow-sm);
+  color: var(--ekf-strong) !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ekf-moodle-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ekf-shadow-md);
+  background: #fafafa;
+}
+
+.ekf-moodle-item.is-clicked {
+  border-left: 3px solid var(--ekf-accent);
+}
+
+.ekf-moodle-item-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ekf-moodle-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  background: var(--ekf-accent-soft);
+  color: var(--ekf-accent);
+  flex-shrink: 0;
+}
+
+.ekf-moodle-item.is-clicked .ekf-moodle-badge {
+  background: var(--ekf-accent);
+  color: #ffffff;
+}
+
+.ekf-moodle-item strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ekf-strong);
+  line-height: 1.3;
+}
+.ekf-moodle-item span {
+  display: block;
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  font-size: 12.5px;
+  color: var(--ekf-muted);
+  margin-top: 3px;
+}
+
+.ekf-moodle-ext {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--ekf-accent);
+  flex-shrink: 0;
+}
+
+.ekf-moodle-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.ekf-dock-footer-bar {
+  margin-top: 22px;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Interactive Mindmap / Forløbskort Overlay (Hvidt galleri med skygger) ---------- */
+.ekf-map-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  isolation: isolate;
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(10, 37, 64, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ekf-strong);
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.ekf-map-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ekf-map-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.ekf-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #ffffff;
+  box-shadow: var(--ekf-shadow-md);
+  margin-bottom: 28px;
+}
+
+.ekf-map-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ekf-strong);
+}
+.ekf-map-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ekf-muted);
+}
+
+.ekf-map-close {
+  appearance: none;
+  background: var(--ekf-accent);
+  color: #ffffff;
+  border: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: var(--ekf-shadow-sm);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ekf-map-close:hover {
+  background: #18181b;
+  transform: translateY(-1px);
+}
+
+.ekf-map-section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ekf-light);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ekf-map-section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.ekf-map-flow-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.ekf-map-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 18px;
+  background: #ffffff;
+  border: none;
+  box-shadow: var(--ekf-shadow-md);
+  color: var(--ekf-strong) !important;
+  text-decoration: none !important;
+  min-height: 176px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.ekf-map-node:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ekf-shadow-lg);
+}
+
+.ekf-map-node.is-current {
+  border-top: 3px solid var(--ekf-accent);
+  box-shadow: 0 12px 34px rgba(10, 37, 64, 0.16);
+}
+
+.ekf-map-node.is-done {
+  border-top: 3px solid #cbd5e1;
+}
+
+.ekf-map-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ekf-map-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  background: var(--ekf-accent-soft);
+  color: var(--ekf-accent);
+}
+.ekf-map-node.is-current .ekf-map-num {
+  background: var(--ekf-accent);
+  color: #ffffff;
+}
+
+.ekf-map-status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ekf-light);
+}
+.ekf-map-node.is-current .ekf-map-status { color: var(--ekf-accent); font-weight: 700; }
+
+.ekf-map-node h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--ekf-strong);
+  line-height: 1.25;
+}
+.ekf-map-node p {
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  font-size: 12.5px;
+  color: var(--ekf-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ekf-map-node-go {
+  margin-top: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ekf-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Animated SVG connector bridge between HTML guides & Moodle activities */
+.ekf-map-bridge {
+  width: 100%;
+  height: 54px;
+  display: block;
+  margin: 4px 0 8px;
+}
+
+.ekf-bridge-line {
+  stroke: var(--ekf-accent);
+  stroke-opacity: 0.45;
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 6 6;
+  animation: ekfFlowDash 1.2s linear infinite;
+}
+
+@keyframes ekfFlowDash {
+  to { stroke-dashoffset: -24; }
+}
+
+.ekf-map-moodle-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ---------- Kinetic Transition Veil (Hvid arkitektonisk glidning) ---------- */
+.ekf-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: #ffffff;
+  color: var(--ekf-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 0.34s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.ekf-veil.dir-prev {
+  transform: translateX(-100%);
+}
+.ekf-veil.is-active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.ekf-veil-box {
+  text-align: center;
+  padding: 32px 40px;
+  background: #ffffff;
+  box-shadow: var(--ekf-shadow-lg);
+  border-top: 3px solid var(--ekf-accent);
+  min-width: 320px;
+  max-width: 90vw;
+}
+.ekf-veil-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ekf-light);
+  margin-bottom: 8px;
+}
+.ekf-veil-title {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ekf-strong);
+}
+.ekf-veil-bar {
+  height: 3px;
+  background: #f1f5f9;
+  margin-top: 20px;
+  overflow: hidden;
+}
+.ekf-veil-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ekf-accent);
+  animation: ekfVeilLoad 0.32s ease forwards;
+}
+@keyframes ekfVeilLoad {
+  from { width: 15%; }
+  to { width: 100%; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .ekf-node-label { display: none; }
+  .ekf-node { padding: 5px; }
+  .ekf-brand-meta { display: none; }
+  .ekf-map-flow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ekf-map-moodle-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ekf-dock-grid { grid-template-columns: 1fr; }
+  .ekf-dock-secondary { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 640px) {
+  .ekf-rail-inner { padding: 0 12px; gap: 8px; }
+  .ekf-step-counter { display: none; }
+  .ekf-map-flow-row,
+  .ekf-map-moodle-row,
+  .ekf-moodle-grid { grid-template-columns: 1fr; }
+  .ekf-dock-card { padding: 22px 18px; }
+  .ekf-next-text strong { font-size: 17px; }
+}
