@@ -1,9 +1,9 @@
 /* ==========================================================================
    EK Introprogram F27 — Samlet Forløb, Mindmap & Glidende Sideskift
-   Hvid-på-hvid æstetik med rene skygger, ingen borders, Square UI (radius: 0)
+   Ren hvid-på-hvid med bløde skygger, INGEN rammer og INGEN blå streger
+   Square UI (border-radius: 0 !important)
    Skrifttyper: Space Grotesk (overskrifter), IBM Plex Mono (UI),
                 Atkinson Hyperlegible Next (brødtekst)
-   Farver: Ren hvid (#ffffff), koksgrå (#222222) + én gennemgående EK-navy (#0a2540)
    ========================================================================== */
 
 @view-transition {
@@ -13,17 +13,17 @@
 :root {
   --ekf-bg: #ffffff;
   --ekf-surface: #ffffff;
-  --ekf-subtle-bg: #fafafa;
-  --ekf-ink: #1e293b;
+  --ekf-soft: #f7f7f8;
+  --ekf-ink: #222222;
   --ekf-strong: #18181b;
   --ekf-muted: #555555;
   --ekf-light: #888888;
-  --ekf-accent: #0a2540;
-  --ekf-accent-soft: #f1f5f9;
-  --ekf-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --ekf-accent: #222222;
+  --ekf-shadow-xs: 0 1px 6px rgba(0, 0, 0, 0.05);
+  --ekf-shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.07);
   --ekf-shadow-md: 0 6px 24px rgba(0, 0, 0, 0.08);
-  --ekf-shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.12);
-  --ekf-rail-h: 64px;
+  --ekf-shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.12);
+  --ekf-rail-h: 66px;
 }
 
 /* Hard square-ui enforcement */
@@ -37,7 +37,7 @@
   border-radius: 0 !important;
 }
 
-/* ---------- Ensartet, roligt hvid-på-hvid tema på tværs af alle 5 sider ---------- */
+/* ---------- Ren hvid-på-hvid på tværs af alle 5 sider (ingen rammer/streger) ---------- */
 html.ekf-active,
 html.ekf-active body {
   background-color: #ffffff !important;
@@ -46,12 +46,11 @@ html.ekf-active body {
   font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
 }
 
-/* Dæmp vandmærke hvis det ligger på siden */
 html.ekf-active body::before {
-  opacity: 0.08 !important;
+  display: none !important;
 }
 
-/* Skjul gamle 3-trins navs og gamle bund-knapper med det samme (ingen blink) */
+/* Skjul gamle 3-trins navs og gamle bund-knapper med det samme */
 .step-nav,
 .bottom-nav,
 .ekf-hide-legacy,
@@ -59,45 +58,143 @@ header.topbar {
   display: none !important;
 }
 
-/* Harmoniser eksisterende kort på siderne til hvid-på-hvid med skygger uden borders */
+/* Fjern ALLE rammer, kanter og blå/røde streger på kort og komponenter på tværs af siderne */
 html.ekf-active .card,
 html.ekf-active .hero,
 html.ekf-active .timeline-item,
-html.ekf-active .cinema-wrap,
-html.ekf-active .chapters {
+html.ekf-active .video-shell,
+html.ekf-active .chapters-panel,
+html.ekf-active .ref-card,
+html.ekf-active .q-card,
+html.ekf-active .chk-item,
+html.ekf-active .faq-item,
+html.ekf-active .callout,
+html.ekf-active .shot-fig,
+html.ekf-active .sem-panel,
+html.ekf-active .rhythm-box,
+html.ekf-active .vid-box {
   background: #ffffff !important;
   border: none !important;
+  border-left: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
   box-shadow: var(--ekf-shadow-md) !important;
 }
 
-html.ekf-active .hero {
-  border-left: 3px solid var(--ekf-accent) !important;
+html.ekf-active .q-card,
+html.ekf-active .chk-item,
+html.ekf-active .faq-item,
+html.ekf-active .callout,
+html.ekf-active .ref-card,
+html.ekf-active .shot-fig,
+html.ekf-active .rhythm-box,
+html.ekf-active .vid-box {
+  box-shadow: var(--ekf-shadow-sm) !important;
 }
 
+html.ekf-active .q-card:hover,
+html.ekf-active .chk-item:hover,
+html.ekf-active .ref-card:hover {
+  box-shadow: var(--ekf-shadow-md) !important;
+}
+
+/* Dæmp KPI-række til ren hvid-på-hvid med skygge (ingen mørkeblå boks) */
+html.ekf-active .kpi-row {
+  background: transparent !important;
+  border: none !important;
+  gap: 12px !important;
+  padding: 0 !important;
+}
+html.ekf-active .kpi {
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--ekf-shadow-sm) !important;
+  padding: 16px 18px !important;
+}
+html.ekf-active .kpi-n {
+  color: var(--ekf-strong) !important;
+}
+html.ekf-active .kpi-l {
+  color: var(--ekf-light) !important;
+}
+
+/* Dæmp farvede badges, markeringer og kapitelliste på video-intro.html */
 html.ekf-active .hero h1 mark {
-  background: var(--ekf-accent-soft) !important;
-  color: var(--ekf-accent) !important;
+  background: var(--ekf-soft) !important;
+  color: var(--ekf-strong) !important;
   padding: 0 6px !important;
 }
-
+html.ekf-active .kicker,
+html.ekf-active .eyebrow,
+html.ekf-active .ref-k,
+html.ekf-active .q-tag {
+  color: var(--ekf-light) !important;
+}
 html.ekf-active .badge,
 html.ekf-active .pill,
 html.ekf-active .chip {
-  background: var(--ekf-accent-soft) !important;
-  color: var(--ekf-accent) !important;
+  background: var(--ekf-soft) !important;
+  color: var(--ekf-muted) !important;
   border: none !important;
   font-family: 'IBM Plex Mono', monospace !important;
+}
+
+html.ekf-active .chapters-head {
+  border-bottom: none !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05) !important;
+}
+html.ekf-active .chapter-btn {
+  border: none !important;
+  border-left: none !important;
+  background: #ffffff !important;
+}
+html.ekf-active .chapter-btn:hover {
+  background: var(--ekf-soft) !important;
+}
+html.ekf-active .chapter-btn.active {
+  background: var(--ekf-soft) !important;
+  box-shadow: inset 0 0 0 0 transparent, var(--ekf-shadow-xs) !important;
+}
+html.ekf-active .chapter-btn .ch-time {
+  color: var(--ekf-muted) !important;
+}
+html.ekf-active .chapter-btn.active .ch-time {
+  color: var(--ekf-strong) !important;
+  font-weight: 700 !important;
+}
+html.ekf-active .ref-grid {
+  border: none !important;
+  gap: 14px !important;
+  background: transparent !important;
 }
 
 html.ekf-active .sem-tab {
   border: none !important;
   background: #ffffff !important;
+  color: var(--ekf-muted) !important;
   box-shadow: var(--ekf-shadow-sm) !important;
 }
 html.ekf-active .sem-tab.is-active {
-  background: var(--ekf-accent) !important;
-  color: #ffffff !important;
+  background: #ffffff !important;
+  color: var(--ekf-strong) !important;
+  box-shadow: var(--ekf-shadow-lg) !important;
+}
+html.ekf-active .sem-tab.is-active .sem-tab-t {
+  color: var(--ekf-strong) !important;
+}
+
+html.ekf-active .btn-link,
+html.ekf-active .btn-link.primary {
+  border: none !important;
+  background: #ffffff !important;
+  color: var(--ekf-strong) !important;
+  box-shadow: var(--ekf-shadow-sm) !important;
+}
+html.ekf-active .btn-link:hover,
+html.ekf-active .btn-link.primary:hover {
   box-shadow: var(--ekf-shadow-md) !important;
+  transform: translateY(-1px);
 }
 
 /* ---------- Kinetic Page Entrance (Spatial Glide) ---------- */
@@ -112,28 +209,29 @@ body.ekf-enter-fade {
 }
 
 @keyframes ekfSlideInRight {
-  from { opacity: 0; transform: translateX(52px); }
+  from { opacity: 0; transform: translateX(48px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 @keyframes ekfSlideInLeft {
-  from { opacity: 0; transform: translateX(-52px); }
+  from { opacity: 0; transform: translateX(-48px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 @keyframes ekfFadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Sticky Top Journey Rail (Hvid med blød skygge, ingen border) ---------- */
+/* ---------- Sticky Top Header (Ren hvid-på-hvid med skygge, INGEN streger) ---------- */
 .ekf-rail {
   position: sticky;
   top: 0;
   z-index: 950;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--ekf-strong);
   font-family: 'IBM Plex Mono', monospace;
+  border: none;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
@@ -160,14 +258,15 @@ body.ekf-enter-fade {
 .ekf-brand-box {
   width: 34px;
   height: 34px;
-  background: var(--ekf-accent);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--ekf-strong);
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   font-size: 13px;
   display: grid;
   place-items: center;
   letter-spacing: 0.02em;
+  box-shadow: var(--ekf-shadow-sm);
 }
 
 .ekf-brand-meta {
@@ -178,7 +277,7 @@ body.ekf-enter-fade {
 .ekf-brand-meta strong {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--ekf-strong);
 }
@@ -206,8 +305,8 @@ body.ekf-enter-fade {
   left: 28px;
   right: 28px;
   top: 50%;
-  height: 2px;
-  background: #e5e7eb;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
   transform: translateY(-50%);
   z-index: 0;
 }
@@ -217,7 +316,7 @@ body.ekf-enter-fade {
   left: 0;
   top: 0;
   bottom: 0;
-  background: var(--ekf-accent);
+  background: rgba(0, 0, 0, 0.28);
   width: 0%;
   transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -229,28 +328,29 @@ body.ekf-enter-fade {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ekf-node {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px 6px 6px;
+  padding: 6px 11px 6px 6px;
   background: #ffffff;
   color: var(--ekf-muted) !important;
   text-decoration: none !important;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11.5px;
-  font-weight: 500;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  font-weight: 400;
+  border: none;
+  box-shadow: var(--ekf-shadow-xs);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
   position: relative;
 }
 
 .ekf-node:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--ekf-shadow-md);
   color: var(--ekf-strong) !important;
 }
 
@@ -261,8 +361,8 @@ body.ekf-enter-fade {
   place-items: center;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  font-weight: 700;
-  background: #f1f5f9;
+  font-weight: 500;
+  background: var(--ekf-soft);
   color: var(--ekf-muted);
   flex-shrink: 0;
   transition: background 0.2s ease, color 0.2s ease;
@@ -279,21 +379,22 @@ body.ekf-enter-fade {
   color: var(--ekf-strong) !important;
 }
 .ekf-node.is-done .ekf-node-num {
-  background: var(--ekf-accent-soft);
-  color: var(--ekf-accent);
+  background: var(--ekf-soft);
+  color: var(--ekf-strong);
 }
 
 .ekf-node.is-current {
-  background: var(--ekf-accent);
-  color: #ffffff !important;
-  box-shadow: 0 6px 18px rgba(10, 37, 64, 0.22);
+  background: #ffffff;
+  color: var(--ekf-strong) !important;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
 }
 .ekf-node.is-current .ekf-node-num {
-  background: #ffffff;
-  color: var(--ekf-accent);
+  background: var(--ekf-strong);
+  color: #ffffff;
 }
 
-/* Rail Right Controls */
+/* Rail Right Controls (hvid-på-hvid med skygge) */
 .ekf-rail-actions {
   display: flex;
   align-items: center;
@@ -304,10 +405,10 @@ body.ekf-enter-fade {
 .ekf-step-counter {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  font-weight: 600;
-  color: var(--ekf-muted);
-  padding: 6px 9px;
-  background: #f8fafc;
+  font-weight: 500;
+  color: var(--ekf-light);
+  padding: 6px 8px;
+  background: transparent;
   white-space: nowrap;
 }
 
@@ -318,45 +419,31 @@ body.ekf-enter-fade {
   color: var(--ekf-strong) !important;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 8px 12px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   text-decoration: none !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--ekf-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
   white-space: nowrap;
 }
 
 .ekf-btn-rail:hover {
-  background: var(--ekf-accent);
-  color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(10, 37, 64, 0.18);
+  box-shadow: var(--ekf-shadow-md);
+  color: var(--ekf-strong) !important;
 }
 
 .ekf-btn-rail.is-map {
-  background: var(--ekf-accent);
-  color: #ffffff !important;
-}
-.ekf-btn-rail.is-map:hover {
-  background: #18181b;
+  font-weight: 600;
 }
 
-/* Scroll Reading Progress Strip */
+/* Ingen mørk bundstreg på header */
 .ekf-scroll-progress {
-  height: 2px;
-  width: 100%;
-  background: rgba(0, 0, 0, 0.04);
-  overflow: hidden;
-}
-.ekf-scroll-progress-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--ekf-accent);
-  transition: width 0.08s linear;
+  display: none;
 }
 
 /* ---------- Smart Floating Edge Arrows (Desktop, hvid med skygge) ---------- */
@@ -371,10 +458,10 @@ body.ekf-enter-fade {
   color: var(--ekf-strong) !important;
   text-decoration: none !important;
   border: none;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--ekf-shadow-md);
   cursor: pointer;
   overflow: hidden;
-  transition: background 0.25s ease, box-shadow 0.25s ease;
+  transition: box-shadow 0.25s ease;
 }
 
 .ekf-edge-nav.is-prev {
@@ -391,7 +478,7 @@ body.ekf-enter-fade {
   height: 64px;
   display: grid;
   place-items: center;
-  color: var(--ekf-accent);
+  color: var(--ekf-strong);
   background: #ffffff;
   flex-shrink: 0;
   transition: background 0.25s ease, color 0.25s ease;
@@ -419,17 +506,17 @@ body.ekf-enter-fade {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ekf-strong);
   margin-top: 2px;
 }
 
 .ekf-edge-nav:hover {
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--ekf-shadow-lg);
 }
 .ekf-edge-nav:hover .ekf-edge-icon {
-  background: var(--ekf-accent);
-  color: #ffffff;
+  background: var(--ekf-soft);
+  color: var(--ekf-strong);
 }
 .ekf-edge-nav.is-next:hover .ekf-edge-icon svg {
   transform: translateX(3px);
@@ -450,14 +537,13 @@ body.ekf-enter-fade {
   .ekf-edge-nav { display: none; }
 }
 
-/* ---------- Embedded Explainer Video Card (Step 3 & Step 4) ---------- */
+/* ---------- Embedded Explainer Video Card (Ren hvid med skygge, ingen venstrestreg) ---------- */
 .ekf-explainer-card {
   background: #ffffff;
   box-shadow: var(--ekf-shadow-md);
   padding: 26px 28px;
   margin: 0 0 28px;
   border: none;
-  border-left: 3px solid var(--ekf-accent);
 }
 
 .ekf-explainer-head {
@@ -472,7 +558,7 @@ body.ekf-enter-fade {
 .ekf-explainer-kicker {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ekf-light);
@@ -481,7 +567,7 @@ body.ekf-enter-fade {
 .ekf-explainer-title {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
   margin: 4px 0 0;
   color: var(--ekf-strong);
 }
@@ -497,7 +583,7 @@ body.ekf-enter-fade {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #0f172a;
+  background: #f4f4f5;
   overflow: hidden;
   box-shadow: var(--ekf-shadow-sm);
 }
@@ -511,12 +597,12 @@ body.ekf-enter-fade {
   object-fit: cover;
 }
 
-/* ---------- Bottom Journey Dock & Moodle Launchpad (Hvid-på-hvid) ---------- */
+/* ---------- Bottom Journey Dock & Moodle Launchpad (Ren hvid-på-hvid med skygge) ---------- */
 .ekf-dock {
   position: relative;
   z-index: 2;
   max-width: 1020px;
-  margin: 44px auto 72px;
+  margin: 40px auto 72px;
   padding: 0 20px;
   font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
 }
@@ -525,9 +611,8 @@ body.ekf-enter-fade {
   background: #ffffff;
   color: var(--ekf-strong);
   border: none;
-  border-top: 3px solid var(--ekf-accent);
   padding: 30px 32px;
-  box-shadow: var(--ekf-shadow-lg);
+  box-shadow: var(--ekf-shadow-md);
 }
 
 .ekf-dock-top {
@@ -542,7 +627,7 @@ body.ekf-enter-fade {
 .ekf-dock-kicker {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ekf-light);
@@ -554,12 +639,12 @@ body.ekf-enter-fade {
   gap: 6px;
 }
 .ekf-pip {
-  width: 28px;
-  height: 4px;
-  background: #e5e7eb;
+  width: 26px;
+  height: 3px;
+  background: #ececec;
 }
-.ekf-pip.is-done { background: #94a3b8; }
-.ekf-pip.is-current { background: var(--ekf-accent); }
+.ekf-pip.is-done { background: #bdbdbd; }
+.ekf-pip.is-current { background: var(--ekf-strong); }
 
 .ekf-dock-grid {
   display: grid;
@@ -568,37 +653,26 @@ body.ekf-enter-fade {
   align-items: stretch;
 }
 
-/* Crisp Animated NEXT CTA */
+/* Hvid-på-hvid NEXT CTA med forhøjet skygge */
 .ekf-next-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   padding: 22px 24px;
-  background: var(--ekf-accent);
-  color: #ffffff !important;
+  background: #ffffff;
+  color: var(--ekf-strong) !important;
   text-decoration: none !important;
+  border: none;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(10, 37, 64, 0.18);
+  box-shadow: var(--ekf-shadow-md);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
-}
-
-.ekf-next-cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
-  transform: translateX(-120%);
-  transition: transform 0.65s ease;
 }
 
 .ekf-next-cta:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(10, 37, 64, 0.26);
-}
-.ekf-next-cta:hover::before {
-  transform: translateX(120%);
+  box-shadow: var(--ekf-shadow-lg);
 }
 
 .ekf-next-text small {
@@ -608,36 +682,38 @@ body.ekf-enter-fade {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #cbd5e1;
+  color: var(--ekf-light);
 }
 .ekf-next-text strong {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 4px;
-  color: #ffffff;
+  color: var(--ekf-strong);
 }
 .ekf-next-text span {
   display: block;
   font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
   font-size: 13.5px;
-  color: #e2e8f0;
+  color: var(--ekf-muted);
   margin-top: 4px;
 }
 
 .ekf-next-arrow {
-  width: 50px;
-  height: 50px;
-  background: #ffffff;
-  color: var(--ekf-accent);
+  width: 48px;
+  height: 48px;
+  background: var(--ekf-soft);
+  color: var(--ekf-strong);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease;
 }
 .ekf-next-cta:hover .ekf-next-arrow {
   transform: translateX(5px);
+  background: var(--ekf-strong);
+  color: #ffffff;
 }
 
 .ekf-dock-secondary {
@@ -660,23 +736,22 @@ body.ekf-enter-fade {
   text-decoration: none !important;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 .ekf-btn-sec:hover {
-  background: var(--ekf-accent);
-  color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: var(--ekf-shadow-md);
+  background: #ffffff;
 }
 
 /* ---------- Step 5: Moodle Launchpad (Forum + Quiz 1-4 + Spørgeskema) ---------- */
 .ekf-launchpad-title {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 6px;
   color: var(--ekf-strong);
 }
@@ -691,7 +766,7 @@ body.ekf-enter-fade {
 .ekf-moodle-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
   margin-top: 18px;
 }
 
@@ -706,17 +781,16 @@ body.ekf-enter-fade {
   box-shadow: var(--ekf-shadow-sm);
   color: var(--ekf-strong) !important;
   text-decoration: none !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ekf-moodle-item:hover {
   transform: translateY(-2px);
   box-shadow: var(--ekf-shadow-md);
-  background: #fafafa;
 }
 
 .ekf-moodle-item.is-clicked {
-  border-left: 3px solid var(--ekf-accent);
+  box-shadow: var(--ekf-shadow-md);
 }
 
 .ekf-moodle-item-left {
@@ -729,15 +803,15 @@ body.ekf-enter-fade {
 .ekf-moodle-badge {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 4px 8px;
-  background: var(--ekf-accent-soft);
-  color: var(--ekf-accent);
+  background: var(--ekf-soft);
+  color: var(--ekf-muted);
   flex-shrink: 0;
 }
 
 .ekf-moodle-item.is-clicked .ekf-moodle-badge {
-  background: var(--ekf-accent);
+  background: var(--ekf-strong);
   color: #ffffff;
 }
 
@@ -745,7 +819,7 @@ body.ekf-enter-fade {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ekf-strong);
   line-height: 1.3;
 }
@@ -760,7 +834,7 @@ body.ekf-enter-fade {
 .ekf-moodle-ext {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 14px;
-  color: var(--ekf-accent);
+  color: var(--ekf-light);
   flex-shrink: 0;
 }
 
@@ -770,7 +844,7 @@ body.ekf-enter-fade {
 
 .ekf-dock-footer-bar {
   margin-top: 22px;
-  padding-top: 18px;
+  padding-top: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -778,15 +852,13 @@ body.ekf-enter-fade {
   flex-wrap: wrap;
 }
 
-/* ---------- Interactive Mindmap / Forløbskort Overlay (Hvidt galleri med skygger) ---------- */
+/* ---------- Interactive Mindmap / Forløbskort Overlay (Ren hvid med skygger) ---------- */
 .ekf-map-overlay {
   position: fixed;
   inset: 0;
   z-index: 99999;
   isolation: isolate;
   background-color: #ffffff;
-  background-image: radial-gradient(rgba(10, 37, 64, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--ekf-strong);
   font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
   overflow-y: auto;
@@ -822,7 +894,7 @@ body.ekf-enter-fade {
 .ekf-map-header h2 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0;
   color: var(--ekf-strong);
 }
@@ -834,39 +906,30 @@ body.ekf-enter-fade {
 
 .ekf-map-close {
   appearance: none;
-  background: var(--ekf-accent);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--ekf-strong);
   border: none;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 10px 16px;
   cursor: pointer;
   box-shadow: var(--ekf-shadow-sm);
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .ekf-map-close:hover {
-  background: #18181b;
+  box-shadow: var(--ekf-shadow-md);
   transform: translateY(-1px);
 }
 
 .ekf-map-section-label {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ekf-light);
   margin: 0 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.ekf-map-section-label::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #e5e7eb;
 }
 
 .ekf-map-flow-row {
@@ -886,7 +949,7 @@ body.ekf-enter-fade {
   padding: 20px 18px;
   background: #ffffff;
   border: none;
-  box-shadow: var(--ekf-shadow-md);
+  box-shadow: var(--ekf-shadow-sm);
   color: var(--ekf-strong) !important;
   text-decoration: none !important;
   min-height: 176px;
@@ -899,12 +962,7 @@ body.ekf-enter-fade {
 }
 
 .ekf-map-node.is-current {
-  border-top: 3px solid var(--ekf-accent);
-  box-shadow: 0 12px 34px rgba(10, 37, 64, 0.16);
-}
-
-.ekf-map-node.is-done {
-  border-top: 3px solid #cbd5e1;
+  box-shadow: var(--ekf-shadow-lg);
 }
 
 .ekf-map-node-head {
@@ -917,13 +975,13 @@ body.ekf-enter-fade {
 .ekf-map-num {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   padding: 3px 8px;
-  background: var(--ekf-accent-soft);
-  color: var(--ekf-accent);
+  background: var(--ekf-soft);
+  color: var(--ekf-muted);
 }
 .ekf-map-node.is-current .ekf-map-num {
-  background: var(--ekf-accent);
+  background: var(--ekf-strong);
   color: #ffffff;
 }
 
@@ -934,12 +992,12 @@ body.ekf-enter-fade {
   letter-spacing: 0.06em;
   color: var(--ekf-light);
 }
-.ekf-map-node.is-current .ekf-map-status { color: var(--ekf-accent); font-weight: 700; }
+.ekf-map-node.is-current .ekf-map-status { color: var(--ekf-strong); font-weight: 600; }
 
 .ekf-map-node h3 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 15.5px;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 6px;
   color: var(--ekf-strong);
   line-height: 1.25;
@@ -956,13 +1014,13 @@ body.ekf-enter-fade {
   margin-top: 14px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  color: var(--ekf-accent);
+  color: var(--ekf-strong);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-/* Animated SVG connector bridge between HTML guides & Moodle activities */
+/* Subtle animated SVG connector bridge */
 .ekf-map-bridge {
   width: 100%;
   height: 54px;
@@ -971,12 +1029,11 @@ body.ekf-enter-fade {
 }
 
 .ekf-bridge-line {
-  stroke: var(--ekf-accent);
-  stroke-opacity: 0.45;
-  stroke-width: 2;
+  stroke: rgba(0, 0, 0, 0.16);
+  stroke-width: 1.5;
   fill: none;
   stroke-dasharray: 6 6;
-  animation: ekfFlowDash 1.2s linear infinite;
+  animation: ekfFlowDash 1.4s linear infinite;
 }
 
 @keyframes ekfFlowDash {
@@ -989,7 +1046,7 @@ body.ekf-enter-fade {
   gap: 14px;
 }
 
-/* ---------- Kinetic Transition Veil (Hvid arkitektonisk glidning) ---------- */
+/* ---------- Kinetic Transition Veil (Ren hvid med skygge) ---------- */
 .ekf-veil {
   position: fixed;
   inset: 0;
@@ -1021,7 +1078,7 @@ body.ekf-enter-fade {
   padding: 32px 40px;
   background: #ffffff;
   box-shadow: var(--ekf-shadow-lg);
-  border-top: 3px solid var(--ekf-accent);
+  border: none;
   min-width: 320px;
   max-width: 90vw;
 }
@@ -1034,21 +1091,21 @@ body.ekf-enter-fade {
   margin-bottom: 8px;
 }
 .ekf-veil-title {
-  font-size: 23px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 500;
   margin: 0;
   color: var(--ekf-strong);
 }
 .ekf-veil-bar {
-  height: 3px;
-  background: #f1f5f9;
+  height: 2px;
+  background: #f1f1f1;
   margin-top: 20px;
   overflow: hidden;
 }
 .ekf-veil-bar-fill {
   height: 100%;
   width: 0%;
-  background: var(--ekf-accent);
+  background: var(--ekf-strong);
   animation: ekfVeilLoad 0.32s ease forwards;
 }
 @keyframes ekfVeilLoad {
