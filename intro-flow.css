@@ -85,12 +85,20 @@ html.ekf-active .vid-box {
 html.ekf-active .q-card,
 html.ekf-active .chk-item,
 html.ekf-active .faq-item,
+html.ekf-active details.faq,
 html.ekf-active .callout,
 html.ekf-active .ref-card,
 html.ekf-active .shot-fig,
 html.ekf-active .rhythm-box,
 html.ekf-active .vid-box {
+  background: #ffffff !important;
+  border: none !important;
   box-shadow: var(--ekf-shadow-sm) !important;
+}
+
+html.ekf-active details.faq[open] {
+  border: none !important;
+  box-shadow: var(--ekf-shadow-md) !important;
 }
 
 html.ekf-active .q-card:hover,
