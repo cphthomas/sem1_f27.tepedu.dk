@@ -379,8 +379,9 @@ body.ekf-enter-fade {
   color: var(--ekf-strong) !important;
 }
 .ekf-node.is-done .ekf-node-num {
-  background: var(--ekf-soft);
-  color: var(--ekf-strong);
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .ekf-node.is-current {
@@ -466,6 +467,9 @@ body.ekf-enter-fade {
 
 .ekf-edge-nav.is-prev {
   left: 0;
+  top: auto;
+  bottom: 24px;
+  transform: none;
   flex-direction: row;
 }
 .ekf-edge-nav.is-next {
@@ -643,7 +647,7 @@ body.ekf-enter-fade {
   height: 3px;
   background: #ececec;
 }
-.ekf-pip.is-done { background: #bdbdbd; }
+.ekf-pip.is-done { background: #16a34a; }
 .ekf-pip.is-current { background: var(--ekf-strong); }
 
 .ekf-dock-grid {
@@ -811,8 +815,222 @@ body.ekf-enter-fade {
 }
 
 .ekf-moodle-item.is-clicked .ekf-moodle-badge {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+/* ---------- Kompakt, midlertidig Fremskridts-toast (forsvinder selv) ---------- */
+.ekf-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2500;
+  width: 310px;
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  color: var(--ekf-strong);
+  box-shadow: var(--ekf-shadow-lg);
+  padding: 16px 18px 14px;
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.ekf-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.ekf-toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ekf-toast-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ekf-light);
+}
+.ekf-toast-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #16a34a;
+}
+.ekf-toast-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ekf-strong);
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+.ekf-toast-pips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.ekf-toast-pip {
+  height: 4px;
+  background: #ececec;
+}
+.ekf-toast-pip.is-done { background: #16a34a; }
+.ekf-toast-pip.is-current { background: var(--ekf-strong); }
+.ekf-toast-timer {
+  height: 2px;
+  background: #f1f1f1;
+  overflow: hidden;
+}
+.ekf-toast-timer-fill {
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  transform-origin: left;
+}
+.ekf-toast.is-visible .ekf-toast-timer-fill {
+  animation: ekfToastShrink 3.4s linear forwards;
+}
+@keyframes ekfToastShrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ---------- Vertikal Mindmap-fremdriftsbar i siden (driver brugeren nedad) ---------- */
+.ekf-spine {
+  position: fixed;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 860;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.ekf-spine-pct {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ekf-light);
+  margin-bottom: 10px;
+  padding: 4px 7px;
+  background: #ffffff;
+  box-shadow: var(--ekf-shadow-xs);
+  letter-spacing: 0.04em;
+}
+
+.ekf-spine-track-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.ekf-spine-rail {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: rgba(0, 0, 0, 0.08);
+  z-index: 0;
+}
+
+.ekf-spine-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0%;
+  background: #16a34a;
+  transition: height 0.14s ease-out;
+}
+
+.ekf-spine-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ekf-spine-dot {
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  box-shadow: var(--ekf-shadow-xs);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ekf-light);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ekf-spine-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ekf-muted);
+  background: #ffffff;
+  padding: 4px 9px;
+  box-shadow: var(--ekf-shadow-sm);
+  white-space: nowrap;
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.ekf-spine:hover .ekf-spine-label,
+.ekf-spine-item.is-active .ekf-spine-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ekf-spine-item:hover .ekf-spine-dot {
+  transform: scale(1.12);
+  box-shadow: var(--ekf-shadow-sm);
+}
+
+.ekf-spine-item.is-passed .ekf-spine-dot {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.ekf-spine-item.is-active .ekf-spine-dot {
   background: var(--ekf-strong);
   color: #ffffff;
+  transform: scale(1.15);
+  box-shadow: var(--ekf-shadow-md);
+}
+.ekf-spine-item.is-active .ekf-spine-label {
+  color: var(--ekf-strong);
+  font-weight: 600;
+  box-shadow: var(--ekf-shadow-md);
+}
+
+@media (max-width: 1280px) {
+  .ekf-spine { display: none; }
 }
 
 .ekf-moodle-item strong {

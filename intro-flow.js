@@ -1,6 +1,7 @@
 /* ==========================================================================
    EK Introprogram F27 — Samlet Forløbsmotor (intro-flow.js)
-   Forbinder de 5 HTML-guides i ét sammenhængende forløb + Mindmap + Moodle
+   Forbinder de 5 HTML-guides med grønne checkmarks (først ved forladt side),
+   glidende sideskift, kompakt fremskridts-toast og direkte Moodle-links.
    ========================================================================== */
 (function () {
   'use strict';
@@ -92,7 +93,8 @@
     }
   ];
 
-  const STORAGE_VISITED = 'ek_f27_intro_visited_v1';
+  // v2: markerer FØRST en side som gennemført, når man forlader den
+  const STORAGE_COMPLETED = 'ek_f27_intro_completed_v2';
   const STORAGE_MOODLE = 'ek_f27_intro_moodle_v1';
   const STORAGE_DIR = 'ek_f27_glide_dir';
 
@@ -119,10 +121,16 @@
     }
   }
 
+  function markCurrentStepCompleted(stepNum) {
+    const completed = loadJson(STORAGE_COMPLETED);
+    completed[stepNum] = true;
+    saveJson(STORAGE_COMPLETED, completed);
+  }
+
   function arrowSvg(dir) {
     return dir === 'prev'
-      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>'
-      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>';
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>';
   }
 
   function init() {
@@ -133,12 +141,15 @@
     const prevStep = currentIdx > 0 ? STEPS[currentIdx - 1] : null;
     const nextStep = currentIdx < STEPS.length - 1 ? STEPS[currentIdx + 1] : null;
 
-    // Mark current step as visited
-    const visited = loadJson(STORAGE_VISITED);
-    visited[currentStep.num] = true;
-    saveJson(STORAGE_VISITED, visited);
+    // Læs allerede forladte/gennemførte sider (uden at markere den aktuelle side endnu)
+    const completed = loadJson(STORAGE_COMPLETED);
 
-    // Apply entrance animation based on travel direction, then clean up so body has no lingering transform
+    // Marker først den aktuelle side som gennemført, når brugeren forlader den
+    window.addEventListener('pagehide', () => {
+      markCurrentStepCompleted(currentStep.num);
+    });
+
+    // Indgangsanimation afhængigt af retning (rydder transform op bagefter)
     try {
       const dir = sessionStorage.getItem(STORAGE_DIR);
       sessionStorage.removeItem(STORAGE_DIR);
@@ -151,13 +162,13 @@
       document.body.classList.add('ekf-enter-fade');
     }
 
-    // Hide legacy "/0_intro" box on 0_undervisere.html if present
+    // Skjul evt. gammelt /0_intro-link på 0_undervisere.html
     document.querySelectorAll('a[href="/0_intro"]').forEach((a) => {
       const li = a.closest('li.timeline-item');
       if (li) li.classList.add('ekf-hide-legacy');
     });
 
-    // 1. Build Transition Veil
+    // 1. Overgangsslør til glidende sideskift
     const veil = document.createElement('div');
     veil.className = 'ekf-veil';
     veil.setAttribute('aria-hidden', 'true');
@@ -172,6 +183,9 @@
 
     function glideToStep(targetStep) {
       if (!targetStep || targetStep.num === currentStep.num) return;
+      // Når brugeren forlader denne side for at gå videre, markeres den som gennemført
+      markCurrentStepCompleted(currentStep.num);
+
       const dir = targetStep.num > currentStep.num ? 'next' : 'prev';
       try {
         sessionStorage.setItem(STORAGE_DIR, dir);
@@ -185,7 +199,6 @@
       if (title) title.textContent = targetStep.title;
 
       veil.classList.toggle('dir-prev', dir === 'prev');
-      // Force reflow before activating
       void veil.offsetWidth;
       veil.classList.add('is-active');
 
@@ -194,8 +207,8 @@
       }, 260);
     }
 
-    // 2. Build Sticky Top Journey Rail
-    const pct = Math.round(((currentIdx) / (STEPS.length - 1)) * 100);
+    // 2. Ren hvid Sticky Topbar (uden Forløbskort-knap)
+    const pct = Math.round((currentIdx / (STEPS.length - 1)) * 100);
     const rail = document.createElement('nav');
     rail.className = 'ekf-rail';
     rail.setAttribute('aria-label', 'Introprogram forløb');
@@ -217,7 +230,7 @@
           <div class="ekf-nodes">
             ${STEPS.map((s, i) => {
               const isCurrent = i === currentIdx;
-              const isDone = !isCurrent && Boolean(visited[s.num]);
+              const isDone = !isCurrent && Boolean(completed[s.num]);
               const cls = isCurrent ? 'is-current' : isDone ? 'is-done' : '';
               return `
                 <a class="ekf-node ${cls}" href="${s.file}" data-ekf-step="${s.num}" title="${s.title}">
@@ -231,37 +244,20 @@
 
         <div class="ekf-rail-actions">
           <span class="ekf-step-counter">TRIN ${currentStep.num} / ${STEPS.length}</span>
-          <button type="button" class="ekf-btn-rail is-map" id="ekf-open-map" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-            Forløbskort
-          </button>
           <a class="ekf-btn-rail" href="${MOODLE_SECTION_URL}" title="Tilbage til Introprogram på Moodle">
             Moodle ↗
           </a>
         </div>
       </div>
-      <div class="ekf-scroll-progress"><div class="ekf-scroll-progress-bar" id="ekf-scroll-bar"></div></div>
     `;
     document.body.insertBefore(rail, document.body.firstChild);
 
-    // Animate thread fill smoothly on load
     requestAnimationFrame(() => {
       const fill = document.getElementById('ekf-thread-fill');
       if (fill) fill.style.width = `${pct}%`;
     });
 
-    // Live scroll reading progress bar
-    const scrollBar = document.getElementById('ekf-scroll-bar');
-    function updateScroll() {
-      if (!scrollBar) return;
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 100;
-      scrollBar.style.width = `${ratio}%`;
-    }
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    updateScroll();
-
-    // 3. Build Floating Smart Edge Arrows (Desktop)
+    // 3. Svævende side-pile (Desktop)
     if (prevStep) {
       const prevEdge = document.createElement('a');
       prevEdge.className = 'ekf-edge-nav is-prev';
@@ -291,11 +287,12 @@
       `;
       document.body.appendChild(nextEdge);
     } else {
-      // On Step 5, right edge arrow points to Step 6 on Moodle (Præsenter dig selv)
       const forumTask = MOODLE_TASKS[0];
       const nextEdge = document.createElement('a');
       nextEdge.className = 'ekf-edge-nav is-next';
       nextEdge.href = forumTask.url;
+      nextEdge.target = '_blank';
+      nextEdge.rel = 'noopener';
       nextEdge.innerHTML = `
         <span class="ekf-edge-icon">${arrowSvg('next')}</span>
         <span class="ekf-edge-meta">
@@ -306,14 +303,14 @@
       document.body.appendChild(nextEdge);
     }
 
-    // 4. Build Bottom Journey Dock (or Step 5 Moodle Launchpad)
+    // 4. Bundsektion (Næste trin eller Step 5 Moodle Launchpad)
     const moodleClicked = loadJson(STORAGE_MOODLE);
     const dock = document.createElement('section');
     dock.className = 'ekf-dock';
     dock.setAttribute('aria-label', 'Næste skridt i introprogrammet');
 
     const pipsHtml = STEPS.map((s, i) => {
-      const cls = i === currentIdx ? 'is-current' : visited[s.num] ? 'is-done' : '';
+      const cls = i === currentIdx ? 'is-current' : completed[s.num] ? 'is-done' : '';
       return `<span class="ekf-pip ${cls}" title="${s.title}"></span>`;
     }).join('');
 
@@ -321,7 +318,7 @@
       dock.innerHTML = `
         <div class="ekf-dock-card">
           <div class="ekf-dock-top">
-            <span class="ekf-dock-kicker">INTROPROGRAM · TRIN ${currentStep.num} AF ${STEPS.length} GENNEMGÅET</span>
+            <span class="ekf-dock-kicker">INTROPROGRAM · TRIN ${currentStep.num} AF ${STEPS.length}</span>
             <div class="ekf-dock-pips">${pipsHtml}</div>
           </div>
           <div class="ekf-dock-grid">
@@ -336,7 +333,7 @@
             <div class="ekf-dock-secondary">
               ${prevStep
                 ? `<a class="ekf-btn-sec" href="${prevStep.file}" data-ekf-step="${prevStep.num}">← Forrige: ${prevStep.short}</a>`
-                : `<button type="button" class="ekf-btn-sec" data-ekf-open-map>⊞ Se hele forløbskortet</button>`
+                : ''
               }
               <a class="ekf-btn-sec" href="${MOODLE_SECTION_URL}">Tilbage til Moodle ↗</a>
             </div>
@@ -344,18 +341,17 @@
         </div>
       `;
     } else {
-      // Step 5 (Mød os) — Full Moodle Launchpad!
       const forumTask = MOODLE_TASKS[0];
       const otherTasks = MOODLE_TASKS.slice(1);
       dock.innerHTML = `
         <div class="ekf-dock-card">
           <div class="ekf-dock-top">
-            <span class="ekf-dock-kicker">DU ER IGENNEM ALLE 5 INTRO-GUIDES · KLAR TIL MOODLE</span>
+            <span class="ekf-dock-kicker">TRIN 5 AF 5 · KLAR TIL MOODLE-AKTIVITETERNE</span>
             <div class="ekf-dock-pips">${pipsHtml}</div>
           </div>
           <h2 class="ekf-launchpad-title">Næste skridt: Præsentér dig selv &amp; tag de 4 quizzer</h2>
           <p class="ekf-launchpad-sub">
-            Start med at sige hej til dine medstuderende på Moodle, tag derefter de fire korte quizzer (ubegrænsede forsøg), og udfyld spørgeskemaet om tider til teamsamarbejde.
+            Alle links herunder åbner i en ny fane, så du kan blive her og klikke dig igennem præsentationsforummet, alle 4 quizzer (ubegrænsede forsøg) og spørgeskemaet om tider til teamsamarbejde.
           </p>
 
           <a class="ekf-next-cta" href="${forumTask.url}" target="_blank" rel="noopener" data-ekf-moodle="${forumTask.id}">
@@ -387,116 +383,119 @@
 
           <div class="ekf-dock-footer-bar">
             <a class="ekf-btn-sec" href="${prevStep.file}" data-ekf-step="${prevStep.num}">← Forrige: ${prevStep.short}</a>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="ekf-btn-sec" data-ekf-open-map>⊞ Åbn forløbskort</button>
-              <a class="ekf-btn-sec" href="${MOODLE_SECTION_URL}">Tilbage til Moodle Introprogram ↗</a>
-            </div>
+            <a class="ekf-btn-sec" href="${MOODLE_SECTION_URL}">Tilbage til Moodle Introprogram ↗</a>
           </div>
         </div>
       `;
     }
     document.body.appendChild(dock);
 
-    // 5. Build Interactive Mindmap / Forløbskort Overlay
-    const visitedCount = STEPS.filter((s) => visited[s.num]).length;
-    const mapOverlay = document.createElement('div');
-    mapOverlay.className = 'ekf-map-overlay';
-    mapOverlay.id = 'ekf-map-overlay';
-    mapOverlay.setAttribute('role', 'dialog');
-    mapOverlay.setAttribute('aria-modal', 'true');
-    mapOverlay.setAttribute('aria-label', 'Introprogram Forløbskort');
-
-    mapOverlay.innerHTML = `
-      <div class="ekf-map-shell">
-        <div class="ekf-map-header">
-          <div>
-            <h2>Forløbskort — Introprogram F27</h2>
-            <p>Du har besøgt <strong>${visitedCount} af ${STEPS.length}</strong> guides. Klik på et punkt for at glide direkte dertil, eller hop videre til Moodle.</p>
-          </div>
-          <button type="button" class="ekf-map-close" id="ekf-close-map">LUK [ESC]</button>
-        </div>
-
-        <div class="ekf-map-section-label">DEL 1 · DE 5 INTRO-GUIDES (GLID IGENNEM I RÆKKEFØLGE)</div>
-        <div class="ekf-map-flow-row">
-          ${STEPS.map((s, i) => {
-            const isCurrent = i === currentIdx;
-            const isDone = !isCurrent && Boolean(visited[s.num]);
-            const cls = isCurrent ? 'is-current' : isDone ? 'is-done' : '';
-            const statusTxt = isCurrent ? 'DU ER HER' : isDone ? 'BESØGT ✓' : 'NÆSTE';
-            return `
-              <a class="ekf-map-node ${cls}" href="${s.file}" data-ekf-step="${s.num}">
-                <div>
-                  <div class="ekf-map-node-head">
-                    <span class="ekf-map-num">TRIN 0${s.num}</span>
-                    <span class="ekf-map-status">${statusTxt}</span>
-                  </div>
-                  <h3>${s.title.replace(/^\d+\.\s*/, '')}</h3>
-                  <p>${s.desc}</p>
-                </div>
-                <div class="ekf-map-node-go">
-                  <span>${isCurrent ? 'Aktuel side' : 'Glid hertil'}</span>
-                  <span>${isCurrent ? '●' : '→'}</span>
-                </div>
-              </a>
-            `;
-          }).join('')}
-        </div>
-
-        <svg class="ekf-map-bridge" viewBox="0 0 1000 58" preserveAspectRatio="none" aria-hidden="true">
-          <path class="ekf-bridge-line" d="M 900 0 L 900 28 L 166 28 L 166 58" />
-          <path class="ekf-bridge-line" d="M 500 28 L 500 58" />
-          <path class="ekf-bridge-line" d="M 834 28 L 834 58" />
-        </svg>
-
-        <div class="ekf-map-section-label">DEL 2 · AKTIVITETER &amp; QUIZZER PÅ MOODLE</div>
-        <div class="ekf-map-moodle-row">
-          ${MOODLE_TASKS.map((t) => {
-            const isClicked = Boolean(moodleClicked[t.id]);
-            return `
-              <a class="ekf-moodle-item ${isClicked ? 'is-clicked' : ''}" href="${t.url}" target="_blank" rel="noopener" data-ekf-moodle="${t.id}">
-                <div class="ekf-moodle-item-left">
-                  <span class="ekf-moodle-badge">${isClicked ? '✓ ' + t.badge : t.badge}</span>
-                  <div>
-                    <strong>${t.title}</strong>
-                    <span>${t.desc}</span>
-                  </div>
-                </div>
-                <span class="ekf-moodle-ext">↗</span>
-              </a>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="ekf-dock-footer-bar" style="margin-top:24px;">
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#94a3b8;">
-            GENVEJE: ← / → SKIFT TRIN · M ÅBN/LUK FORLØBSKORT · ESC LUK
-          </span>
-          <a class="ekf-btn-sec" href="${MOODLE_SECTION_URL}">Gå til Moodle Introprogram ↗</a>
-        </div>
+    // 5. Lille, diskret fremskridts-toast der popper op og forsvinder hurtigt selv
+    const doneCount = STEPS.filter((s, i) => i !== currentIdx && Boolean(completed[s.num])).length;
+    const toast = document.createElement('div');
+    toast.className = 'ekf-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.innerHTML = `
+      <div class="ekf-toast-head">
+        <span class="ekf-toast-kicker">DIT FREMSKRIDT · TRIN ${currentStep.num} / ${STEPS.length}</span>
+        <span class="ekf-toast-count">${doneCount > 0 ? `${doneCount} gennemført ✓` : 'Startet'}</span>
       </div>
+      <p class="ekf-toast-title">${currentStep.title}</p>
+      <div class="ekf-toast-pips">
+        ${STEPS.map((s, i) => {
+          const cls = i === currentIdx ? 'is-current' : completed[s.num] ? 'is-done' : '';
+          return `<span class="ekf-toast-pip ${cls}"></span>`;
+        }).join('')}
+      </div>
+      <div class="ekf-toast-timer"><div class="ekf-toast-timer-fill"></div></div>
     `;
-    document.body.appendChild(mapOverlay);
+    document.body.appendChild(toast);
 
-    // Map overlay controls
-    const openMapBtn = document.getElementById('ekf-open-map');
-    const closeMapBtn = document.getElementById('ekf-close-map');
+    const hideToast = () => toast.classList.remove('is-visible');
+    toast.addEventListener('click', hideToast);
+    window.setTimeout(() => toast.classList.add('is-visible'), 220);
+    window.setTimeout(hideToast, 3600);
 
-    function setMapOpen(open) {
-      mapOverlay.classList.toggle('is-open', open);
-      if (openMapBtn) openMapBtn.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
+    // 6. Vertikal Mindmap-fremdriftsbar i venstre side (driver brugeren gennem siden)
+    const rawSections = Array.from(
+      document.querySelectorAll('section.hero, section.ekf-explainer-card, section.card, section.ekf-dock, section.stage')
+    ).filter((el) => el.offsetParent !== null && el.getBoundingClientRect().height > 40);
+
+    if (rawSections.length >= 2) {
+      const spine = document.createElement('aside');
+      spine.className = 'ekf-spine';
+      spine.setAttribute('aria-label', 'Fremdrift på siden');
+
+      const sectionMeta = rawSections.map((el, idx) => {
+        let label = '';
+        if (el.classList.contains('hero')) label = 'Overblik';
+        else if (el.classList.contains('ekf-explainer-card')) label = 'Explainer-video';
+        else if (el.classList.contains('stage')) label = 'Introfilm';
+        else if (el.classList.contains('ekf-dock')) label = nextStep ? `Næste: ${nextStep.short}` : 'Videre til Moodle';
+        else {
+          const h = el.querySelector('h2, h1');
+          label = h ? h.textContent.trim().replace(/^\d+\.\s*/, '') : `Del ${idx + 1}`;
+        }
+        if (label.length > 22) label = label.slice(0, 21).trim() + '…';
+        return { el, label, idx };
+      });
+
+      spine.innerHTML = `
+        <div class="ekf-spine-pct" id="ekf-spine-pct">0%</div>
+        <div class="ekf-spine-track-wrap">
+          <div class="ekf-spine-rail"><div class="ekf-spine-fill" id="ekf-spine-fill"></div></div>
+          ${sectionMeta.map((m, i) => `
+            <button type="button" class="ekf-spine-item" data-spine-idx="${i}">
+              <span class="ekf-spine-dot">${i + 1}</span>
+              <span class="ekf-spine-label">${m.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      document.body.appendChild(spine);
+
+      const spineItems = Array.from(spine.querySelectorAll('.ekf-spine-item'));
+      const spineFill = document.getElementById('ekf-spine-fill');
+      const spinePct = document.getElementById('ekf-spine-pct');
+
+      spineItems.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          const target = sectionMeta[i].el;
+          const y = target.getBoundingClientRect().top + window.scrollY - 84;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        });
+      });
+
+      function updateSpine() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pctScroll = docH > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docH) * 100))) : 100;
+        if (spinePct) spinePct.textContent = `${pctScroll}%`;
+        if (spineFill) spineFill.style.height = `${pctScroll}%`;
+
+        const triggerY = window.scrollY + window.innerHeight * 0.36;
+        let activeIdx = 0;
+        sectionMeta.forEach((m, i) => {
+          const top = m.el.getBoundingClientRect().top + window.scrollY;
+          if (triggerY >= top) activeIdx = i;
+        });
+
+        spineItems.forEach((btn, i) => {
+          const dot = btn.querySelector('.ekf-spine-dot');
+          const isPassed = i < activeIdx || pctScroll >= 98;
+          const isActive = i === activeIdx && pctScroll < 98;
+          btn.classList.toggle('is-passed', isPassed);
+          btn.classList.toggle('is-active', isActive);
+          if (dot) dot.textContent = isPassed ? '✓' : String(i + 1);
+        });
+      }
+
+      window.addEventListener('scroll', updateSpine, { passive: true });
+      window.addEventListener('resize', updateSpine, { passive: true });
+      updateSpine();
     }
 
-    if (openMapBtn) openMapBtn.addEventListener('click', () => setMapOpen(true));
-    if (closeMapBtn) closeMapBtn.addEventListener('click', () => setMapOpen(false));
-    document.querySelectorAll('[data-ekf-open-map]').forEach((btn) => {
-      btn.addEventListener('click', () => setMapOpen(true));
-    });
-    mapOverlay.addEventListener('click', (e) => {
-      if (e.target === mapOverlay) setMapOpen(false);
-    });
-
-    // Intercept all internal step links for kinetic spatial glide
+    // Opsnap klik på interne trin-links til glidende sideskift
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a[data-ekf-step]');
       if (!link) return;
@@ -505,14 +504,11 @@
       const target = STEPS.find((s) => s.num === num);
       if (!target) return;
       e.preventDefault();
-      if (target.num === currentStep.num) {
-        setMapOpen(false);
-        return;
-      }
+      if (target.num === currentStep.num) return;
       glideToStep(target);
     });
 
-    // Track Moodle task clicks in localStorage
+    // Husk klikkede Moodle-aktiviteter og sæt grønt checkmark
     document.addEventListener('click', (e) => {
       const mLink = e.target.closest('a[data-ekf-moodle]');
       if (!mLink) return;
@@ -521,22 +517,16 @@
       state[id] = true;
       saveJson(STORAGE_MOODLE, state);
       mLink.classList.add('is-clicked');
+      const badge = mLink.querySelector('.ekf-moodle-badge');
+      if (badge && !badge.textContent.startsWith('✓')) {
+        badge.textContent = '✓ ' + badge.textContent;
+      }
     });
 
-    // Keyboard shortcuts: Left / Right arrow to glide, M for map, Esc to close
+    // Piletaster ← / → til at glide mellem trin
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.key === 'Escape' && mapOverlay.classList.contains('is-open')) {
-        setMapOpen(false);
-        return;
-      }
-      if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        setMapOpen(!mapOverlay.classList.contains('is-open'));
-        return;
-      }
-      if (mapOverlay.classList.contains('is-open')) return;
       if (e.key === 'ArrowRight' && nextStep && !e.metaKey && !e.ctrlKey && !e.altKey) {
         glideToStep(nextStep);
       } else if (e.key === 'ArrowLeft' && prevStep && !e.metaKey && !e.ctrlKey && !e.altKey) {
