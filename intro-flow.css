@@ -177,20 +177,7 @@ html.ekf-active .ref-grid {
   background: transparent !important;
 }
 
-html.ekf-active .sem-tab {
-  border: none !important;
-  background: #ffffff !important;
-  color: var(--ekf-muted) !important;
-  box-shadow: var(--ekf-shadow-sm) !important;
-}
-html.ekf-active .sem-tab.is-active {
-  background: #ffffff !important;
-  color: var(--ekf-strong) !important;
-  box-shadow: var(--ekf-shadow-lg) !important;
-}
-html.ekf-active .sem-tab.is-active .sem-tab-t {
-  color: var(--ekf-strong) !important;
-}
+/* .sem-tab styles styres direkte i intro-forloeb.html for tydelig klikbarhed og checkmarks */
 
 html.ekf-active .btn-link,
 html.ekf-active .btn-link.primary {

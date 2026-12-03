@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="intro-flow.css?v=5" />
+  <link rel="stylesheet" href="intro-flow.css?v=6" />
   <script src="intro-flow.js?v=5" defer></script>
   <style>
     :root {
@@ -186,35 +186,191 @@
     }
 
     /* INTERACTIVE 4-SEMESTER TABS */
+    .sem-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      border: none;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .sem-progress.is-complete {
+      background: #ffffff;
+    }
+    .sem-progress-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: #18181b;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
     .sem-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .sem-tab {
+      position: relative;
       appearance: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       text-align: left;
-      background: #fafafa;
-      border: 1px solid #d4d4d8;
-      border-top: 3px solid transparent;
-      padding: 11px 12px;
+      min-height: 132px;
+      background: #ffffff;
+      color: #18181b;
+      border: none;
+      padding: 14px 14px 12px;
       cursor: pointer;
-      transition: all 0.14s ease;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
 
-    .sem-tab:hover { border-color: var(--strong); background: #ffffff; }
+    .sem-tab:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.11);
+    }
+
+    .sem-tab:focus-visible {
+      outline: 2px solid #18181b;
+      outline-offset: 2px;
+    }
+
     .sem-tab.is-active {
-      background: var(--strong);
+      background: #18181b;
       color: #ffffff;
-      border-color: var(--strong);
-      border-top-color: var(--ek-yellow);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      transform: translateY(-1px);
     }
 
-    .sem-tab-k { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; opacity: 0.78; text-transform: uppercase; }
-    .sem-tab-t { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; margin-top: 2px; }
-    .sem-tab.is-active .sem-tab-k { color: var(--ek-yellow); opacity: 1; }
+    .sem-tab.is-active:hover {
+      background: #18181b;
+    }
+
+    .sem-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+      min-height: 20px;
+    }
+
+    .sem-tab-k {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #666666;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .sem-tab.is-active .sem-tab-k {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .sem-tab-check {
+      flex-shrink: 0;
+      width: 19px;
+      height: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: transparent;
+    }
+
+    .sem-tab:hover .sem-tab-check {
+      border-color: #18181b;
+    }
+
+    .sem-tab.is-visited .sem-tab-check {
+      background: #18181b;
+      border-color: #18181b;
+      color: #ffffff;
+    }
+
+    .sem-tab.is-active .sem-tab-check {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #18181b;
+    }
+
+    .sem-tab-t {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #18181b;
+      margin-top: 2px;
+    }
+
+    .sem-tab.is-active .sem-tab-t {
+      color: #ffffff;
+    }
+
+    .sem-tab-sub {
+      font-size: 12px;
+      color: #555555;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .sem-tab.is-active .sem-tab-sub {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .sem-tab-cta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #18181b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sem-tab-cta-arrow {
+      display: inline-block;
+      transition: transform 0.14s ease;
+    }
+
+    .sem-tab:hover .sem-tab-cta-arrow {
+      transform: translateX(3px);
+    }
+
+    .sem-tab.is-visited:not(.is-active) .sem-tab-cta {
+      color: #666666;
+    }
+
+    .sem-tab.is-active .sem-tab-cta {
+      border-top-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
 
     .sem-panel {
       border: 1px solid var(--line);
@@ -234,14 +390,14 @@
     .subj-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
 
     .subj-card {
       background: #ffffff;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--strong);
-      padding: 11px 13px;
+      border: none;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+      padding: 14px 16px;
     }
 
     .subj-top {
@@ -252,26 +408,26 @@
       margin-bottom: 4px;
     }
 
-    .subj-name { font-weight: 700; font-size: 14px; color: var(--strong); }
+    .subj-name { font-weight: 700; font-size: 14px; color: #18181b; }
     .subj-ects {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      background: #f1f5f9;
-      color: var(--strong);
+      font-weight: 600;
+      padding: 2px 7px;
+      background: #f4f4f5;
+      color: #18181b;
       white-space: nowrap;
     }
-    .subj-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .subj-desc { font-size: 13px; color: #555555; line-height: 1.48; }
 
     .elective-note {
       margin-top: 14px;
-      padding: 13px 15px;
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-left: 4px solid var(--strong);
+      padding: 14px 16px;
+      background: #ffffff;
+      border: none;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
       font-size: 13.5px;
-      color: var(--ink);
+      color: #222222;
     }
 
     /* 65 / 35 SPLIT BAR */
@@ -397,6 +553,10 @@
     .btn-prev:hover { background: #f8fafc; }
     .btn-next:hover { background: #163a5f; }
 
+    @media (max-width: 940px) {
+      .sem-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 760px) {
       .kpi-row, .sem-tabs, .subj-grid, .two-col { grid-template-columns: 1fr; }
       .kpi { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.18); }
@@ -463,26 +623,55 @@
         Uddannelsen bygger ovenpå semester for semester: fra <strong>grundfag og brancheforståelse på 1. semester</strong>, over <strong>privatkunderådgivning på 2. semester</strong> og <strong>erhvervskunder, brancheretning og valgfag på 3. semester</strong>, til <strong>12 ugers praktik og afsluttende hovedopgave på 4. semester</strong>. Klik på fanerne herunder for at se fagene for hvert semester.
       </p>
 
-      <div class="sem-tabs" role="tablist">
-        <button class="sem-tab is-active" data-sem="1" type="button">
-          <div class="sem-tab-k">30 ECTS · Forår 2027</div>
-          <div class="sem-tab-t">1. semester</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">6 grundfag · Den finansielle sektor</div>
+      <div class="sem-progress" id="sem-progress" aria-live="polite">
+        <span id="sem-progress-text">Klik på de øvrige semestre med tom tjekboks herunder for at se fag, uge-rytme og eksamen.</span>
+        <span class="sem-progress-badge" id="sem-progress-badge">1 / 4 SET</span>
+      </div>
+
+      <div class="sem-tabs" role="tablist" aria-label="Vælg semester">
+        <button class="sem-tab is-active is-visited" data-sem="1" type="button" role="tab" aria-selected="true">
+          <div>
+            <div class="sem-tab-top">
+              <div class="sem-tab-k">30 ECTS · Forår 2027</div>
+              <span class="sem-tab-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="sem-tab-t">1. semester</div>
+            <div class="sem-tab-sub">6 grundfag · Den finansielle sektor</div>
+          </div>
+          <div class="sem-tab-cta"><span class="sem-tab-cta-label">Vises nu</span><span class="sem-tab-cta-arrow" aria-hidden="true"></span></div>
         </button>
-        <button class="sem-tab" data-sem="2" type="button">
-          <div class="sem-tab-k">30 ECTS · Efterår 2027</div>
-          <div class="sem-tab-t">2. semester</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">Privatkunderådgivning &amp; finansjura</div>
+        <button class="sem-tab" data-sem="2" type="button" role="tab" aria-selected="false">
+          <div>
+            <div class="sem-tab-top">
+              <div class="sem-tab-k">30 ECTS · Efterår 2027</div>
+              <span class="sem-tab-check" aria-hidden="true"></span>
+            </div>
+            <div class="sem-tab-t">2. semester</div>
+            <div class="sem-tab-sub">Privatkunderådgivning &amp; finansjura</div>
+          </div>
+          <div class="sem-tab-cta"><span class="sem-tab-cta-label">Klik for at se fag</span><span class="sem-tab-cta-arrow" aria-hidden="true">→</span></div>
         </button>
-        <button class="sem-tab" data-sem="3" type="button">
-          <div class="sem-tab-k">30 ECTS · Forår 2028</div>
-          <div class="sem-tab-t">3. semester</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">Erhverv, brancheretning &amp; valgfag</div>
+        <button class="sem-tab" data-sem="3" type="button" role="tab" aria-selected="false">
+          <div>
+            <div class="sem-tab-top">
+              <div class="sem-tab-k">30 ECTS · Forår 2028</div>
+              <span class="sem-tab-check" aria-hidden="true"></span>
+            </div>
+            <div class="sem-tab-t">3. semester</div>
+            <div class="sem-tab-sub">Erhverv, brancheretning &amp; valgfag</div>
+          </div>
+          <div class="sem-tab-cta"><span class="sem-tab-cta-label">Klik for at se fag</span><span class="sem-tab-cta-arrow" aria-hidden="true">→</span></div>
         </button>
-        <button class="sem-tab" data-sem="4" type="button">
-          <div class="sem-tab-k">30 ECTS · Efterår 2028</div>
-          <div class="sem-tab-t">4. semester</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">12 ugers praktik &amp; hovedopgave</div>
+        <button class="sem-tab" data-sem="4" type="button" role="tab" aria-selected="false">
+          <div>
+            <div class="sem-tab-top">
+              <div class="sem-tab-k">30 ECTS · Efterår 2028</div>
+              <span class="sem-tab-check" aria-hidden="true"></span>
+            </div>
+            <div class="sem-tab-t">4. semester</div>
+            <div class="sem-tab-sub">12 ugers praktik &amp; hovedopgave</div>
+          </div>
+          <div class="sem-tab-cta"><span class="sem-tab-cta-label">Klik for at se fag</span><span class="sem-tab-cta-arrow" aria-hidden="true">→</span></div>
         </button>
       </div>
 
@@ -692,16 +881,70 @@
     const panel = document.getElementById('sem-panel');
     const rhythmCard = document.getElementById('sem-rhythm-card');
     const examCard = document.getElementById('sem-exam-card');
+    const progressEl = document.getElementById('sem-progress');
+    const progressTextEl = document.getElementById('sem-progress-text');
+    const progressBadgeEl = document.getElementById('sem-progress-badge');
     const tabs = Array.from(document.querySelectorAll('.sem-tab'));
+
+    const VISITED_KEY = 'ekf_f27_visited_semesters';
+    const visited = new Set(['1']);
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(VISITED_KEY) || '[]');
+      if (Array.isArray(saved)) saved.forEach((v) => visited.add(String(v)));
+    } catch (_) {}
+
+    function updateTabStates(activeId) {
+      const idStr = String(activeId);
+      visited.add(idStr);
+      try {
+        sessionStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(visited)));
+      } catch (_) {}
+
+      tabs.forEach((b) => {
+        const semId = b.dataset.sem;
+        const isActive = semId === idStr;
+        const isVisited = visited.has(semId);
+        b.classList.toggle('is-active', isActive);
+        b.classList.toggle('is-visited', isVisited);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+        const chk = b.querySelector('.sem-tab-check');
+        const lbl = b.querySelector('.sem-tab-cta-label');
+        const arr = b.querySelector('.sem-tab-cta-arrow');
+        if (chk) chk.textContent = isVisited ? '✓' : '';
+        if (lbl && arr) {
+          if (isActive) {
+            lbl.textContent = 'Vises nu';
+            arr.textContent = '';
+          } else if (isVisited) {
+            lbl.textContent = 'Set · åbn igen';
+            arr.textContent = '→';
+          } else {
+            lbl.textContent = 'Klik for at se fag';
+            arr.textContent = '→';
+          }
+        }
+      });
+
+      const count = visited.size;
+      const allDone = count >= tabs.length;
+      if (progressEl && progressTextEl && progressBadgeEl) {
+        progressEl.classList.toggle('is-complete', allDone);
+        if (allDone) {
+          progressBadgeEl.textContent = '✓ 4 / 4 SET';
+          progressTextEl.textContent = 'Alle 4 semestre er gennemgået — klik på en fane når som helst for at skifte.';
+        } else {
+          const left = tabs.length - count;
+          progressBadgeEl.textContent = `${count} / ${tabs.length} SET`;
+          progressTextEl.textContent = `Du mangler stadig at åbne ${left} ${left === 1 ? 'semester' : 'semestre'} (tom tjekboks) for at se fag, uge-rytme og eksamen.`;
+        }
+      }
+    }
 
     function showSem(id) {
       const s = SEMESTERS[id];
       if (!s) return;
-      tabs.forEach((b) => {
-        const active = b.dataset.sem === String(id);
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
+      updateTabStates(id);
 
       panel.innerHTML = `
         <h3>${s.title}</h3>
