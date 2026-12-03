@@ -388,7 +388,15 @@
         </div>
       `;
     }
-    document.body.appendChild(dock);
+    const tjekliste = document.getElementById('tjekliste');
+    if (tjekliste && !nextStep) {
+      dock.style.padding = '0';
+      dock.style.margin = '28px 0';
+      dock.style.maxWidth = 'none';
+      tjekliste.parentNode.insertBefore(dock, tjekliste);
+    } else {
+      document.body.appendChild(dock);
+    }
 
     // 5. Lille, diskret fremskridts-toast der popper op og forsvinder hurtigt selv
     const doneCount = STEPS.filter((s, i) => i !== currentIdx && Boolean(completed[s.num])).length;
