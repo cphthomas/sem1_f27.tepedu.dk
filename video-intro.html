@@ -505,33 +505,50 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // Hent præcise kapiteltidspunkter fra timeline.json når lokal video bruges
-    fetch('./netflix/timeline.json')
-      .then((r) => r.ok ? r.json() : null)
-      .then((tl) => {
-        if (!tl || !tl.beats) return;
-        document.getElementById('meta-dur').textContent = `VARIGHED · ${fmt(tl.totalDuration)}`;
-        tl.beats.forEach((b, i) => {
-          if (buttons[i]) {
-            buttons[i].dataset.time = String(b.sceneStart);
-            buttons[i].querySelector('.ch-time').textContent = fmt(b.sceneStart);
-          }
-        });
-      })
-      .catch(() => {});
-
     if (VIMEO_EMBED_URL) {
-      mount.innerHTML = `<iframe src="${VIMEO_EMBED_URL}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="EK Introvideo"></iframe>`;
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const t = Math.floor(Number(btn.dataset.time) || 0);
-          const sep = VIMEO_EMBED_URL.includes('#') ? '' : `#t=${t}s`;
-          mount.querySelector('iframe').src = `${VIMEO_EMBED_URL}${sep}`;
-          buttons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
+      mount.innerHTML = `<iframe id="vimeo-iframe" src="${VIMEO_EMBED_URL}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="EK Introvideo"></iframe>`;
+      const iframe = document.getElementById('vimeo-iframe');
+
+      function initVimeoChapters() {
+        if (!window.Vimeo || !window.Vimeo.Player) return;
+        const player = new window.Vimeo.Player(iframe);
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const t = Number(btn.dataset.time) || 0;
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            player.setCurrentTime(t).then(() => player.play().catch(() => {})).catch(() => {});
+          });
         });
-      });
+        player.on('timeupdate', (data) => {
+          const cur = data.seconds || 0;
+          let activeIdx = 0;
+          buttons.forEach((b, i) => {
+            if (cur >= (Number(b.dataset.time) || 0) - 0.15) activeIdx = i;
+          });
+          buttons.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+        });
+      }
+
+      const sdk = document.createElement('script');
+      sdk.src = 'https://player.vimeo.com/api/player.js';
+      sdk.onload = initVimeoChapters;
+      document.head.appendChild(sdk);
     } else {
+      // Hent præcise kapiteltidspunkter fra timeline.json når lokal video bruges
+      fetch('./netflix/timeline.json')
+        .then((r) => r.ok ? r.json() : null)
+        .then((tl) => {
+          if (!tl || !tl.beats) return;
+          document.getElementById('meta-dur').textContent = `VARIGHED · ${fmt(tl.totalDuration)}`;
+          tl.beats.forEach((b, i) => {
+            if (buttons[i]) {
+              buttons[i].dataset.time = String(b.sceneStart);
+              buttons[i].querySelector('.ch-time').textContent = fmt(b.sceneStart);
+            }
+          });
+        })
+        .catch(() => {});
       const video = document.getElementById('intro-video');
       const still = document.getElementById('still-play');
       const reveal = () => { if (still) still.hidden = true; };
