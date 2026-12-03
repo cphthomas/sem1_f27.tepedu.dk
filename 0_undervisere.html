@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EK · Mød os — Finansøkonom (online) F27</title>
+  <title>EK · Mød os &amp; Tjekliste — Finansøkonom (online) F27</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a2540'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23facc15'%3EEK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="intro-flow.css?v=4" />
-  <script src="intro-flow.js?v=4" defer></script>
+  <link rel="stylesheet" href="intro-flow.css?v=5" />
+  <script src="intro-flow.js?v=5" defer></script>
   <style>
     :root {
       --bg: #ffffff;
       --paper: #ffffff;
-      --ink: #1e293b;
+      --ink: #222222;
       --strong: #18181b;
-      --muted: #526071;
-      --accent: #0a2540;
-      --accent-soft: #f1f5f9;
+      --muted: #555555;
+      --light: #888888;
+      --soft: #f7f7f8;
     }
 
     *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
@@ -52,17 +52,17 @@
     .kicker {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #64748b;
+      color: var(--light);
       margin-bottom: 10px;
     }
 
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(26px, 3.6vw, 38px);
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--strong);
@@ -70,8 +70,8 @@
     }
 
     .hero h1 mark {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--soft);
+      color: var(--strong);
       padding: 0 6px;
     }
 
@@ -95,13 +95,13 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .card-head h2 {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 21px;
-      font-weight: 600;
+      font-weight: 500;
       margin: 0;
       color: var(--strong);
     }
@@ -109,10 +109,10 @@
     .pill {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 4px 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--soft);
+      color: var(--muted);
       letter-spacing: 0.05em;
     }
 
@@ -127,7 +127,7 @@
       margin: 0;
       min-width: 0;
       background: #ffffff;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
       display: flex;
       flex-direction: column;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -143,7 +143,7 @@
       aspect-ratio: 16 / 9;
       height: auto;
       display: block;
-      background: #0f172a;
+      background: #18181b;
     }
 
     .meet-person figcaption {
@@ -155,7 +155,7 @@
 
     .meet-name {
       font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
+      font-weight: 500;
       font-size: 17px;
       color: var(--strong);
       margin: 0;
@@ -173,13 +173,109 @@
       margin-top: 8px;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 12.5px;
-      color: var(--accent);
+      color: var(--strong);
       text-decoration: none;
       font-weight: 500;
     }
 
     .meet-mail:hover {
       text-decoration: underline;
+    }
+
+    /* Afsluttende tjekliste (ren hvid-på-hvid med skygger) */
+    .prog-track {
+      height: 4px;
+      background: #f1f1f1;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.28s ease;
+    }
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      background: #ffffff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .chk-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+    .chk-box {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--soft);
+      color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .chk-item.is-done .chk-box {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: none;
+    }
+    .chk-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--strong);
+      margin-bottom: 3px;
+    }
+    .chk-item.is-done .chk-title {
+      color: var(--light);
+      text-decoration: line-through;
+    }
+    .chk-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .chk-sub a {
+      color: var(--strong);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .chk-sub code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      background: var(--soft);
+      padding: 1px 5px;
+    }
+    .done-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: #f0fdf4;
+      color: #166534;
+      font-weight: 600;
+      font-size: 14.5px;
+      box-shadow: 0 3px 12px rgba(22, 163, 74, 0.12);
+    }
+    .done-banner.is-visible {
+      display: block;
     }
 
     @media (max-width: 860px) {
@@ -195,10 +291,10 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="kicker">TRIN 5 AF 5 · MØD OS</div>
+      <div class="kicker">TRIN 5 AF 5 · MØD OS &amp; AFSLUTTENDE TJEKLISTE</div>
       <h1>Mød dine <mark>undervisere &amp; studievejleder</mark></h1>
       <p class="lead">
-        Thomas og Theis underviser dig på 1. semester, og Charlotte Hald Pratt er din studievejleder. Her kan du se tre korte hilsner — og lige nedenfor finder du direkte adgang til præsentationsforummet, de 4 quizzer og spørgeskemaet på Moodle.
+        Thomas og Theis underviser dig på 1. semester, og Charlotte Hald Pratt er din studievejleder. Se de tre korte hilsner, og brug tjeklisten nedenfor til at sikre, at du har husket det hele inden studiestart.
       </p>
     </section>
 
@@ -243,6 +339,66 @@
         </figure>
       </div>
     </section>
+
+    <section class="card" id="tjekliste">
+      <div class="card-head">
+        <h2>Afsluttende tjekliste — har du husket det hele?</h2>
+        <span class="pill" id="chk-counter">0 / 7 KLAR</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="chk-fill"></div></div>
+      <ul class="checklist" id="checklist">
+        <li class="chk-item" data-id="c1">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">1. Hent Semesterkalender 2027 ind i din kalender</div>
+            <div class="chk-sub">Åbn <a href="semesteroversigt/" target="_blank" rel="noopener">Semesterkalender 2027</a> og hent <code>.ics</code>-filen til Outlook eller Google Kalender, så alle frister ligger klar.</div>
+          </div>
+        </li>
+        <li class="chk-item" data-id="c2">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">2. Læs om de 4 semestre, uge-rytmen, filnavne og 1. interne eksamen</div>
+            <div class="chk-sub">Gennemgå <a href="intro-forloeb.html" data-ekf-step="3">trin 3: De 4 semestre, uge-rytme, valgfag &amp; eksamen</a>, så du kender både 1. semester og hele 2-års forløbet.</div>
+          </div>
+        </li>
+        <li class="chk-item" data-id="c3">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">3. Opret din EK Zoom-konto og hent gratis Microsoft Office 365</div>
+            <div class="chk-sub">Følg den korte vejledning på <a href="intro-vaerktoejer.html" data-ekf-step="4">trin 4: Værktøjer, filnavne &amp; trivsel</a> (EK Zoom på <code>ek-dk.zoom.us</code> + gratis Office/Teams).</div>
+          </div>
+        </li>
+        <li class="chk-item" data-id="c7">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">4. Sæt dit profilbillede ind på både Outlook og Moodle</div>
+            <div class="chk-sub">Upload et tydeligt profilbillede i din EK Microsoft 365/Outlook-profil (slår også igennem i Teams) og under din profil på Moodle, så holdet og underviserne kan sætte ansigt på dig.</div>
+          </div>
+        </li>
+        <li class="chk-item" data-id="c4">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">5. Præsentér dig selv i Moodle-forummet</div>
+            <div class="chk-sub">Skriv et kort opslag om dig selv i forummet <a href="https://online.cphbusiness.dk/mod/forum/view.php?id=12283" target="_blank" rel="noopener">Præsenter dig selv for dine medstuderende</a> i Introprogrammet — og svar gerne på 3–4 andre indlæg.</div>
+          </div>
+        </li>
+        <li class="chk-item" data-id="c5">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">6. Tag alle 4 Moodle-quizzer i Introprogrammet</div>
+            <div class="chk-sub"><a href="https://online.cphbusiness.dk/mod/quiz/view.php?id=12255" target="_blank" rel="noopener">Quiz 1</a> (1. semester, uge-rytme, filnavne, OLA &amp; eksamen), <a href="https://online.cphbusiness.dk/mod/quiz/view.php?id=12284" target="_blank" rel="noopener">Quiz 2</a> (kalender, datoer, bøger &amp; karakterer — klar til uge 5), <a href="https://online.cphbusiness.dk/mod/quiz/view.php?id=12282" target="_blank" rel="noopener">Quiz 3</a> (værktøjer, LiveLearning, AI, trivsel &amp; kontakt) og <a href="https://online.cphbusiness.dk/mod/quiz/view.php?id=12256" target="_blank" rel="noopener">Quiz 4</a> (kommende semestre, brancheretning, valgfag &amp; praktik) — ubegrænsede forsøg.</div>
+          </div>
+        </li>
+        <li class="chk-item" data-id="c6">
+          <span class="chk-box"></span>
+          <div>
+            <div class="chk-title">7. Besvar spørgeskemaet om mødetider i Moodle</div>
+            <div class="chk-sub">Vigtigt! Udfyld <a href="https://online.cphbusiness.dk/mod/questionnaire/view.php?id=12053" target="_blank" rel="noopener">spørgeskemaet om tider til teamsamarbejde</a> — vi bruger dine svar til at sammensætte studiegrupper (typisk 4 studerende), der kan mødes på de samme tidspunkter man–fre kl. 08.00–17.00.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="done-banner" id="done-banner">✓ Alle 7 punkter er vinget af — du er helt klar til første undervisningsuge mandag 1. februar 2027!</div>
+    </section>
   </div>
 
   <script>
@@ -255,6 +411,44 @@
           });
         });
       });
+
+      const KEY = 'ek_f27_intro_checklist_v1';
+      const items = Array.from(document.querySelectorAll('.chk-item'));
+      const counter = document.getElementById('chk-counter');
+      const fill = document.getElementById('chk-fill');
+      const banner = document.getElementById('done-banner');
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+      }
+      function saveState(state) {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      }
+      function render() {
+        const state = loadState();
+        let done = 0;
+        items.forEach((li) => {
+          const isDone = Boolean(state[li.dataset.id]);
+          li.classList.toggle('is-done', isDone);
+          li.querySelector('.chk-box').textContent = isDone ? '✓' : '';
+          if (isDone) done++;
+        });
+        counter.textContent = `${done} / ${items.length} KLAR`;
+        fill.style.width = `${Math.round((done / items.length) * 100)}%`;
+        banner.classList.toggle('is-visible', done === items.length);
+      }
+
+      items.forEach((li) => {
+        li.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const state = loadState();
+          state[li.dataset.id] = !state[li.dataset.id];
+          saveState(state);
+          render();
+        });
+      });
+
+      render();
     })();
   </script>
 </body>

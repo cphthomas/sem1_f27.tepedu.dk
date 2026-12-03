@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="intro-flow.css?v=4" />
-  <script src="intro-flow.js?v=4" defer></script>
+  <link rel="stylesheet" href="intro-flow.css?v=5" />
+  <script src="intro-flow.js?v=5" defer></script>
   <style>
     :root {
       --bg: #fffdf8;
@@ -455,30 +455,86 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>De 4 semestre — klik og se fag og indhold</h2>
-        <span class="pill">FEB 2027 → JAN 2029</span>
+        <h2>De 4 semestre — klik på et semester for detaljer om fag, rytme &amp; eksamen</h2>
+        <span class="pill">FEB 2027 → JAN 2029 · 120 ECTS</span>
       </div>
+
+      <p style="margin:0 0 18px; font-size:14.5px; color:var(--muted);">
+        Uddannelsen bygger ovenpå semester for semester: fra <strong>grundfag og brancheforståelse på 1. semester</strong>, over <strong>privatkunderådgivning på 2. semester</strong> og <strong>erhvervskunder, brancheretning og valgfag på 3. semester</strong>, til <strong>12 ugers praktik og afsluttende hovedopgave på 4. semester</strong>. Klik på fanerne herunder for at se fagene for hvert semester.
+      </p>
 
       <div class="sem-tabs" role="tablist">
         <button class="sem-tab is-active" data-sem="1" type="button">
           <div class="sem-tab-k">30 ECTS · Forår 2027</div>
           <div class="sem-tab-t">1. semester</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">6 grundfag · Den finansielle sektor</div>
         </button>
         <button class="sem-tab" data-sem="2" type="button">
           <div class="sem-tab-k">30 ECTS · Efterår 2027</div>
           <div class="sem-tab-t">2. semester</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">Privatkunderådgivning &amp; finansjura</div>
         </button>
         <button class="sem-tab" data-sem="3" type="button">
           <div class="sem-tab-k">30 ECTS · Forår 2028</div>
           <div class="sem-tab-t">3. semester</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">Erhverv, brancheretning &amp; valgfag</div>
         </button>
         <button class="sem-tab" data-sem="4" type="button">
           <div class="sem-tab-k">30 ECTS · Efterår 2028</div>
           <div class="sem-tab-t">4. semester</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35;">12 ugers praktik &amp; hovedopgave</div>
         </button>
       </div>
 
       <div class="sem-panel" id="sem-panel"></div>
+    </section>
+
+    <section class="card" id="brancher-valgfag">
+      <div class="card-head">
+        <h2>Brancheretning, valgfag &amp; resten af studiet (2.–4. semester)</h2>
+        <span class="pill">DIN SPECIALISERING</span>
+      </div>
+      <p style="margin:0 0 16px; font-size:14.5px; color:var(--muted);">
+        Allerede efter 1. semester bevæger du dig fra brede grundfag mod din egen faglige profil. Her er det vigtigste at vide om forskellen på <strong>brancheretningsfag</strong> og <strong>valgfag</strong> — og vejen videre til praktik og færdig uddannelse:
+      </p>
+      <div class="subj-grid">
+        <div class="subj-card">
+          <div class="subj-top">
+            <span class="subj-name">Brancheretningsfag (3. semester)</span>
+            <span class="subj-ects">10 ECTS</span>
+          </div>
+          <div class="subj-desc">
+            Du vælger <strong>én brancheretning</strong>, som forbereder dig målrettet til din praktik på 4. semester: <strong>Finansiel rådgivning</strong> (bank/realkredit), <strong>Ejendomshandel</strong>, <strong>Ejendomsadministration</strong> eller <strong>Økonomistyring og revision</strong>.
+          </div>
+        </div>
+        <div class="subj-card">
+          <div class="subj-top">
+            <span class="subj-name">Valgfag (3. semester)</span>
+            <span class="subj-ects">5 ECTS</span>
+          </div>
+          <div class="subj-desc">
+            Ud over din brancheretning vælger du <strong>ét valgfag</strong>, der styrker dine kompetencer — på online-uddannelsen har der bl.a. været udbudt <strong>Udvidet Excel</strong>, <strong>AI i din finansielle branche</strong>, <strong>Personligt lederskab og branding</strong> og <strong>Digital Marketing</strong>. <em>(Udbuddet tilpasses løbende efter søgning.)</em>
+          </div>
+        </div>
+        <div class="subj-card">
+          <div class="subj-top">
+            <span class="subj-name">2. semester: Privatkunden &amp; førsteårsprøven</span>
+            <span class="subj-ects">30 ECTS</span>
+          </div>
+          <div class="subj-desc">
+            Fokus på helhedsrådgivning til privatkunder med <strong>Privatøkonomisk rådgivning</strong> (10 ECTS), <strong>Erhvervs- og finansjura</strong> (10 ECTS), <strong>Makroøkonomi</strong> (5 ECTS) og <strong>Salg &amp; Rådgivning</strong> (5 ECTS). 1. og 2. interne eksamen udgør tilsammen førsteårsprøven.
+          </div>
+        </div>
+        <div class="subj-card">
+          <div class="subj-top">
+            <span class="subj-name">4. semester: Praktik &amp; Hovedopgave</span>
+            <span class="subj-ects">30 ECTS</span>
+          </div>
+          <div class="subj-desc">
+            <strong>12 ugers ulønnet fuldtidspraktik</strong> (37 t/uge) i en relevant virksomhed afsluttet med praktikrapport og praktikprøve (15 ECTS) samt din <strong>afsluttende hovedopgave (HOP)</strong> med mundtligt forsvar (15 ECTS). Du skaffer selv praktikpladsen allerede på 3. semester.
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card" id="sem-rhythm-card"></section>
@@ -497,12 +553,12 @@
         title: '1. semester — Den finansielle sektor: produkter & forretningsforståelse (30 ECTS)',
         desc: 'Afsluttes med 1. interne eksamen (skriftligt gruppeprojekt + 30 min. individuel mundtlig prøve), som dækker samtlige 30 ECTS.',
         subjects: [
-          { name: 'Metode', ects: '5 ECTS', desc: 'Undersøgelsesdesign, dataindsamling, spørgeskemaer og kildekritik (introduceres først i undervisningsugerne — ikke i introprogrammet).' },
-          { name: 'Branchekendskab', ects: '5 ECTS', desc: 'Bank, realkredit, forsikring, pension, ejendomshandel, revision og Finanstilsynet samt Excel-pivottabeller.' },
-          { name: 'Statistik', ects: '5 ECTS', desc: 'Deskriptiv statistik, normalfordeling, stikprøvefordeling, konfidensintervaller, hypotesetest, korrelation, regression og Chi²-test.' },
-          { name: 'Finansiering (Erhvervsøkonomi)', ects: '5 ECTS', desc: 'Rentesregning i Excel, investering & kapitalværdi (NPV), annuitetslån, serielån og kreditter.' },
-          { name: 'Mikroøkonomi', ects: '5 ECTS', desc: 'Ressourceanvendelse, udbud og efterspørgsel, elasticitet, markedsligevægt, markedsformer og offentlig mikropolitik.' },
-          { name: 'Driftsøkonomi (Erhvervsøkonomi)', ects: '5 ECTS', desc: 'Knap kapacitet, markedsføringsbidrag, bidrags- og fordelingskalkulation samt Activity Based Costing (ABC).' }
+          { name: 'Metode', ects: '5 ECTS', desc: 'Lærer dig at gribe finansielle problemstillinger systematisk an: problemformulering, undersøgelsesdesign, spørgeskemaer, interviews, dataindsamling og kildekritik. Du bruger faget direkte i temaprojekter, OLA-hæfter og senere din hovedopgave. (Introduceres i undervisningsugerne — ikke i introprogrammet.)' },
+          { name: 'Branchekendskab', ects: '5 ECTS', desc: 'Giver dig det samlede overblik over den finansielle sektor i Danmark: bank, realkredit, forsikring, pension, ejendomshandel, ejendomsadministration, revision og Finanstilsynets rolle. Du arbejder samtidig med at strukturere og analysere virkelige branchedata med Excel-pivottabeller.' },
+          { name: 'Statistik', ects: '5 ECTS', desc: 'Giver dig skarpe tal- og analyseværktøjer til at vurdere data og risiko i praksis: deskriptiv statistik, normalfordeling, stikprøvefordeling, konfidensintervaller, hypotesetest, korrelation, regression og Chi²-test — regnet i Excel og Freestat på realistiske cases.' },
+          { name: 'Finansiering (Erhvervsøkonomi)', ects: '5 ECTS', desc: 'Handler om penges værdi over tid, investeringer og lån: rentesregning i Excel, investeringskalkuler og kapitalværdi (NPV), intern rente, annuitetslån, serielån og erhvervs-/privatkreditter.' },
+          { name: 'Mikroøkonomi', ects: '5 ECTS', desc: 'Forklarer hvordan forbrugere, virksomheder og markeder fungerer: ressourceanvendelse, udbud og efterspørgsel, priselasticitet, markedsligevægt, konkurrence- og markedsformer samt hvordan offentlig regulering påvirker priser og adfærd.' },
+          { name: 'Driftsøkonomi (Erhvervsøkonomi)', ects: '5 ECTS', desc: 'Giver dig indblik i virksomhedens omkostninger, prissætning og indtjening: knap kapacitet, dæknings- og markedsføringsbidrag, bidrags- og fordelingskalkulation samt Activity Based Costing (ABC), så du kan vurdere, hvad en virksomhed faktisk tjener penge på.' }
         ],
         rhythm: {
           heading: 'Den faste uge-rytme, filnavne &amp; LiveLearning (1. semester)',

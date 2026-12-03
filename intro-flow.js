@@ -20,8 +20,8 @@
       num: 2,
       file: 'intro-start.html',
       short: 'Opstart',
-      title: '2. Opstartsguide, Tjekliste & FAQ',
-      desc: 'Din interaktive tjekliste inden studiestart, vigtige datoer og svar på FAQ.'
+      title: '2. Opstartsguide & FAQ',
+      desc: 'Vigtige genveje, semesterkalender og svar på de oftest stillede spørgsmål.'
     },
     {
       num: 3,
@@ -41,8 +41,8 @@
       num: 5,
       file: '0_undervisere.html',
       short: 'Mød os',
-      title: '5. Mød os',
-      desc: 'Hils på dine undervisere og studievejleder, før du præsenterer dig selv.'
+      title: '5. Mød os & Tjekliste',
+      desc: 'Hils på dine undervisere og studievejleder, tjek at du har husket det hele, og hop videre til Moodle.'
     }
   ];
 
