@@ -58,7 +58,7 @@ header.topbar {
   display: none !important;
 }
 
-/* Fjern ALLE rammer, kanter og blå/røde streger på kort og komponenter på tværs af siderne */
+/* Fjern ALLE rammer, kanter og sorte/farvede top-, bund- og venstrestreger på kort og komponenter på tværs af alle 5 intro-sider */
 html.ekf-active .card,
 html.ekf-active .hero,
 html.ekf-active .timeline-item,
@@ -72,7 +72,13 @@ html.ekf-active .callout,
 html.ekf-active .shot-fig,
 html.ekf-active .sem-panel,
 html.ekf-active .rhythm-box,
-html.ekf-active .vid-box {
+html.ekf-active .vid-box,
+html.ekf-active .vid-card,
+html.ekf-active .tip,
+html.ekf-active .support-box,
+html.ekf-active .info-box,
+html.ekf-active .subj-card,
+html.ekf-active .elective-note {
   background: #ffffff !important;
   border: none !important;
   border-left: none !important;
@@ -90,10 +96,36 @@ html.ekf-active .callout,
 html.ekf-active .ref-card,
 html.ekf-active .shot-fig,
 html.ekf-active .rhythm-box,
-html.ekf-active .vid-box {
+html.ekf-active .vid-box,
+html.ekf-active .vid-card,
+html.ekf-active .tip,
+html.ekf-active .support-box,
+html.ekf-active .info-box,
+html.ekf-active .subj-card,
+html.ekf-active .elective-note {
   background: #ffffff !important;
   border: none !important;
   box-shadow: var(--ekf-shadow-sm) !important;
+}
+
+html.ekf-active .card-head,
+html.ekf-active .shot-bar,
+html.ekf-active .shot-fig figcaption {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+html.ekf-active .shot-bar,
+html.ekf-active .shot-fig figcaption {
+  background: #ffffff !important;
+}
+html.ekf-active .split-bar {
+  border: none !important;
+  box-shadow: var(--ekf-shadow-sm) !important;
+}
+html.ekf-active .split-65,
+html.ekf-active .split-50-a {
+  border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
 }
 
 html.ekf-active details.faq[open] {
@@ -103,7 +135,10 @@ html.ekf-active details.faq[open] {
 
 html.ekf-active .q-card:hover,
 html.ekf-active .chk-item:hover,
-html.ekf-active .ref-card:hover {
+html.ekf-active .ref-card:hover,
+html.ekf-active .vid-card:hover,
+html.ekf-active .shot-fig:hover {
+  border: none !important;
   box-shadow: var(--ekf-shadow-md) !important;
 }
 
