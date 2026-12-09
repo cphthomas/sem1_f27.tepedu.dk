@@ -216,7 +216,7 @@
     rail.innerHTML = `
       <div class="ekf-rail-inner">
         <a class="ekf-brand-mini" href="${STEPS[0].file}" data-ekf-step="1" title="Start ved Trin 1">
-          <span class="ekf-brand-box">EK</span>
+          <img class="ekf-brand-logo" src="/ek-logo.png" alt="EK" />
           <span class="ekf-brand-meta">
             <strong>INTROPROGRAM</strong>
             <span>Finansøkonom · F27</span>

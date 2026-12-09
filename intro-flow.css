@@ -285,6 +285,13 @@ body.ekf-enter-fade {
   flex-shrink: 0;
 }
 
+.ekf-brand-logo {
+  height: 26px;
+  width: auto;
+  display: block;
+  filter: brightness(0) saturate(100%) invert(13%) sepia(38%) saturate(1850%) hue-rotate(192deg) brightness(92%) contrast(96%);
+}
+
 .ekf-brand-box {
   width: 34px;
   height: 34px;
