@@ -1399,3 +1399,31 @@ iframe[src*="player.vimeo.com"] {
   border: none !important;
   border-radius: 0 !important;
 }
+
+/* f27-intro-unified-borderless-green */
+html.ekf-active .card,
+html.ekf-active .hero,
+html.ekf-active .callout,
+html.ekf-active .panel,
+html.ekf-active .box,
+html.ekf-active .step-card,
+html.ekf-active .faq,
+html.ekf-active .chk-item,
+html.ekf-active .meet-person,
+html.ekf-active .ekf-dock-card {
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+}
+html.ekf-active .pill,
+html.ekf-active .badge,
+html.ekf-active .tag {
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+  border: none !important;
+}
+html.ekf-active mark {
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+  padding: 0 4px !important;
+}
