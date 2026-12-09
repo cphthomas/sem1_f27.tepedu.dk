@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@100;400;500&family=IBM+Plex+Sans:wght@100;300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Space+Grotesk:wght@400;500;700&display=swap');
 
 .table-small-font {
     font-size: 0.8rem;
@@ -125,19 +125,55 @@ li.timeline-item::before {
 
 
 body {
-    background: #E8CBC0;
-    background: -webkit-linear-gradient(to right, #E8CBC0, #636FA4);
-    background: linear-gradient(to right, #E8CBC0, #636FA4);
+    background-color: #FFF8EE;
+    background-image: linear-gradient(90deg, #FFF8EE 0%, #F7EFD9 38%, #F0E4C4 50%, #F7EFD9 62%, #FFF8EE 100%);
+    background-size: 220% 100%;
+    animation: ek-tone 720s linear infinite;
+    position: relative;
+    z-index: 0;
     min-height: 100vh;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 300;
+    font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+    font-weight: 400;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    width: 109.2vw;
+    height: 109.2vw;
+    right: -43.7vw;
+    bottom: -43.7vw;
+    background-image: url("vandmaerke.svg?v=9");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    animation: ek-vandmaerke 60s linear forwards;
+}
+
+@keyframes ek-vandmaerke {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes ek-tone {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+.row.text-white {
+    color: #15171a !important;
 }
 
 p,
-span,
 small {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 300;
+    font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+    font-weight: 400;
+}
+
+.timeline-item > i {
+    font-style: normal;
 }
 
 h1,
@@ -148,6 +184,44 @@ h5,
 h6 {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 500;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.timeline-item h1,
+.timeline-item h2,
+.timeline-item h3 {
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+    line-height: 1.25;
+}
+
+.timeline-item h1,
+.timeline-item h2 {
+    font-size: clamp(1.15rem, 0.7rem + 2.4vw, 2rem);
+}
+
+.timeline-item h3 {
+    font-size: clamp(1.05rem, 0.85rem + 1.1vw, 1.35rem);
+}
+
+.timeline-item h1 + p,
+.timeline-item h2 + p,
+.timeline-item h3 + p,
+.timeline-item h1 + ul,
+.timeline-item h2 + ul,
+.timeline-item h3 + ul,
+.timeline-item h1 + .chapter-hover-list,
+.timeline-item h2 + .chapter-hover-list,
+.timeline-item h3 + .chapter-hover-list,
+.timeline-item h1 + .deadline-list,
+.timeline-item h2 + .deadline-list,
+.timeline-item h3 + .deadline-list,
+.timeline-item h1 + table,
+.timeline-item h2 + table,
+.timeline-item h3 + table {
+    margin-top: 0;
 }
 
 .display-1,
@@ -170,7 +244,7 @@ h6 {
 .display-4 { font-size: clamp(1.55rem, 0.95rem + 2.6vw, 3.5rem); }
 
 .lead {
-    font-weight: 200;
+    font-weight: 400;
 }
 
 .text-gray {
@@ -292,40 +366,45 @@ button#downloadICS:hover {
 .effectLinks {
     overflow: hidden;
     position: relative;
-    display: inline-block;
+    display: block;
     text-decoration: none;
-    color: white;
+    color: #15171a;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
     font-style: normal;
-    background: rgba(150, 150, 151, 0.5);
-    padding: 10px 2.5rem 10px 10px;
+    background: transparent;
+    border: 1px solid rgba(21, 23, 26, 0.18);
+    border-left: 3px solid #3d4a7a;
+    padding: 0.72rem 2.4rem 0.72rem 0.9rem;
     width: 100%;
-    margin-bottom: 0.45rem;
+    margin: 1rem 0 0;
+    border-radius: 0;
+    transition:
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease;
 }
 
 .effectLinks::before {
-    content: "\f08e";
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    font-style: normal;
-    font-variant: normal;
-    text-rendering: auto;
-    -webkit-font-smoothing: antialiased;
+    content: "→";
+    font-family: inherit;
+    font-weight: 500;
     line-height: 1;
     position: absolute;
-    right: 14px;
+    right: 0.9rem;
     top: 50%;
     transform: translateY(-50%);
     z-index: 3;
-    font-size: 0.9em;
-    opacity: 0.7;
+    font-size: 1em;
+    opacity: 0.55;
     pointer-events: none;
     transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.22s ease;
 }
 
 .effectLinks:hover::before {
-    transform: translateY(-50%) translate(5px, -5px) scale(1.12);
+    transform: translateY(-50%) translateX(4px);
     opacity: 1;
 }
 
@@ -336,12 +415,12 @@ button#downloadICS:hover {
     top: 0;
     width: 100%;
     box-sizing: border-box;
-    padding: 10px 2.5rem 10px 10px;
+    padding: 0.72rem 2.4rem 0.72rem 0.9rem;
     transform-origin: 100% 50%;
     transform: translate3d(200%, 0, 0);
     transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.3s ease;
-    color: white;
-    background: rgba(21, 23, 26, 1);
+    color: #fff;
+    background: #15171a;
     opacity: 0;
     z-index: 1;
 }
@@ -352,8 +431,9 @@ button#downloadICS:hover {
 }
 
 .effectLinks:hover {
-    background: rgba(21, 23, 26, 1);
-    color: rgb(215, 215, 215);
+    background: #15171a;
+    border-color: #15171a;
+    color: #d7d7d7;
 }
 
 .effectLinks span {
@@ -363,6 +443,10 @@ button#downloadICS:hover {
 
 .effectLinks:hover span {
     transform: translate3d(-200%, 0, 0);
+}
+
+.timeline-item > p:has(> .effectLinks:only-child) {
+    margin-bottom: 0;
 }
 
 .effectLinksTable {
@@ -691,6 +775,121 @@ table {
     border-left-color: #3d4a7a;
 }
 
+.week-tree > li.week-fold {
+    cursor: pointer;
+}
+
+.timeline-item .week-tree > li::before {
+    top: 0.9rem;
+    margin-top: 0;
+}
+
+.week-row {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(8.4rem, auto) 1fr;
+    gap: 0.2rem 0.85rem;
+    align-items: baseline;
+}
+
+.week-row .week-code {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+.week-row .week-cal {
+    font-weight: 500;
+    white-space: nowrap;
+    font-size: 0.92rem;
+    color: #4a5168;
+}
+
+.week-row .week-topic {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding-bottom: 0.16rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    transition: color 0.22s ease;
+}
+
+.week-row .week-topic::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0.28);
+    transform-origin: left center;
+    opacity: 0.4;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        height 0.22s ease,
+        background-color 0.22s ease;
+}
+
+.timeline-item .week-tree > li:hover .week-cal,
+.timeline-item .week-tree > li.is-open .week-cal {
+    color: inherit;
+}
+
+.timeline-item .week-tree > li:hover .week-topic,
+.timeline-item .week-tree > li.is-open .week-topic {
+    color: #3d4a7a;
+}
+
+.timeline-item .week-tree > li:hover .week-topic::after,
+.timeline-item .week-tree > li.is-open .week-topic::after {
+    transform: scaleX(1);
+    opacity: 1;
+    height: 2px;
+    background: #3d4a7a;
+}
+
+.week-fold-body {
+    max-height: 0;
+    margin: 0 0 0 0.15rem;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.22s ease, margin 0.22s ease;
+}
+
+.week-tree > li.week-fold:hover > .week-fold-body,
+.week-tree > li.week-fold:focus-within > .week-fold-body,
+.week-tree > li.week-fold.is-open > .week-fold-body {
+    max-height: 18rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.15rem;
+    opacity: 1;
+}
+
+@media (max-width: 576px) {
+    .week-row {
+        grid-template-columns: 2.4rem 1fr;
+    }
+
+    .week-row .week-cal,
+    .week-row .week-topic {
+        grid-column: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .week-fold-body {
+        max-height: none;
+        opacity: 1;
+        overflow: visible;
+        margin-top: 0.15rem;
+        margin-bottom: 0.35rem;
+    }
+}
+
 .deadline-when {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 500;
@@ -711,11 +910,14 @@ table {
 }
 
 .link-stack {
-    margin: 0.1rem 0 0.85rem;
+    margin: 0.35rem 0 0;
+    display: grid;
+    gap: 0.45rem;
 }
 
 .link-stack .effectLinks {
     display: block;
+    margin: 0;
 }
 
 .link-stack .effectLinks:last-child {
@@ -765,7 +967,9 @@ table {
         opacity: 1;
     }
 
-    .effectLinks::before {
+    .effectLinks::before,
+    .effectLinks::after,
+    .effectLinks span {
         transition: none;
     }
 
@@ -791,4 +995,9 @@ ul.timeline:before {
 li.timeline-item {
     margin-bottom: 50px !important;
     min-height: 50px;
+}
+
+body .container {
+    position: relative;
+    z-index: 1;
 }

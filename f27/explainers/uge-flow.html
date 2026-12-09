@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semestrets flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { border-radius: 0 !important; box-sizing: border-box; }
+    :root {
+      --ink: #15171a;
+      --muted: #6a6a6a;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --shadow: 0 1px 1px rgba(21, 23, 26, .04), 0 18px 40px rgba(21, 23, 26, .07);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3.2rem 1.25rem 5rem;
+    }
+    h1 {
+      margin: 0 0 .45rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: -.04em;
+    }
+    .lead {
+      margin: 0 0 2.4rem;
+      max-width: 38rem;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #333;
+    }
+    .timeline { position: relative; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 1.05rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #f0f0f0;
+    }
+    .fill {
+      position: absolute;
+      left: 1.05rem;
+      top: 0;
+      width: 2px;
+      height: 0;
+      background: var(--ink);
+      z-index: 1;
+    }
+
+    .week {
+      position: relative;
+      margin: 0 0 1.35rem 2.6rem;
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.3rem 1.15rem;
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+    }
+    .week.in { opacity: 1; transform: none; }
+    .week::before {
+      content: "";
+      position: absolute;
+      left: -1.95rem;
+      top: 1.45rem;
+      width: .7rem;
+      height: .7rem;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(21, 23, 26, .12);
+      z-index: 2;
+    }
+    .week.in::before { background: var(--ink); }
+
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: .72rem;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin-bottom: .25rem;
+    }
+    .week h2 {
+      margin: 0 0 .15rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: -.03em;
+    }
+    .dates {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 2.7rem 1fr;
+      gap: .75rem;
+      align-items: start;
+      padding: .85rem .45rem;
+      margin: 0 -.45rem;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .row + .row { box-shadow: inset 0 1px 0 #f3f3f3; }
+    .row:hover {
+      transform: translateX(4px);
+      box-shadow: 0 12px 28px rgba(21, 23, 26, .07);
+      z-index: 1;
+    }
+    .row:hover h3,
+    .row:hover p,
+    .row:hover .when {
+      font-style: italic;
+    }
+    .row h3 {
+      margin: 0 0 .2rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+    .row p { margin: 0; line-height: 1.45; color: #2a2a2a; font-size: .98rem; }
+    .when {
+      display: block;
+      margin-top: .28rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .mark {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      box-shadow: 0 10px 22px rgba(21, 23, 26, .08);
+    }
+    .mark svg { width: 1.7rem; height: 1.7rem; display: block; overflow: visible; }
+
+    .mark-open .face { fill: none; stroke: #15171a; stroke-width: 1.6; }
+    .mark-open .hand { stroke: #15171a; stroke-width: 1.6; stroke-linecap: square; }
+    .mark-open .hour {
+      transform-box: view-box;
+      transform-origin: 16px 16px;
+      animation: to-eight 2.4s var(--ease) infinite;
+    }
+    .mark-open .dot { fill: #15171a; }
+    .mark-work .ln {
+      stroke-dasharray: 14;
+      stroke-dashoffset: 14;
+      animation: ink 2s ease-in-out infinite;
+    }
+    .mark-work .l2 { animation-delay: .28s; }
+    .mark-work .l3 { animation-delay: .56s; }
+    .mark-send .arrow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: send-in 1.5s ease-in-out infinite;
+    }
+
+    .ll {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      margin: .15rem 0 .15rem 3.45rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      padding: .45rem .45rem .45rem 0;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .ll:hover {
+      transform: translateX(4px);
+      box-shadow: 0 12px 28px rgba(21, 23, 26, .07);
+    }
+    .ll:hover,
+    .ll:hover small {
+      font-style: italic;
+    }
+    .ll small {
+      display: block;
+      font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+      font-weight: 400;
+      font-size: .88rem;
+      color: #333;
+      margin-top: .12rem;
+    }
+    .klik {
+      display: inline-flex;
+      align-items: center;
+      gap: .28rem;
+      margin-top: .35rem;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .klik svg {
+      width: .85rem;
+      height: .85rem;
+      transform-origin: 30% 20%;
+      animation: brick-tap 1.35s ease-in-out infinite;
+    }
+
+    .note {
+      margin: .7rem 0 0;
+      padding: .7rem .8rem;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(21, 23, 26, .06);
+      font-size: .92rem;
+    }
+
+    @keyframes to-eight {
+      0% { transform: rotate(-30deg); }
+      42%, 78% { transform: rotate(240deg); }
+      100% { transform: rotate(240deg); }
+    }
+    @keyframes ink {
+      0% { stroke-dashoffset: 14; opacity: .2; }
+      35% { opacity: 1; }
+      70%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes send-in {
+      0% { transform: translateY(-4px); opacity: 0; }
+      35% { opacity: 1; }
+      70% { transform: translateY(1px); opacity: 1; }
+      100% { transform: translateY(3px); opacity: 0; }
+    }
+    @keyframes brick-tap {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(1px, 2px) scale(.92); }
+      55% { transform: translate(0, 0) scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .week { opacity: 1; transform: none; transition: none; }
+      .mark-open .hour, .mark-work .ln, .mark-send .arrow, .klik svg { animation: none; }
+      .row:hover, .ll:hover { transform: none; }
+      .mark-work .ln { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @media (max-width: 560px) {
+      .week { margin-left: 2.1rem; padding: 1rem; }
+      .ll { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Semestrets flow</h1>
+    <p class="lead">15 undervisningsuger. Også introugen åbner torsdag kl. 08.00 ugen inden: introprogram, aktiviteter og temaprojekt. Aktiviteter afleveres torsdag kl. 08.00. Temaprojektet afleveres tirsdag kl. 08.00 ugen efter.</p>
+    <div class="timeline" id="timeline">
+      <div class="fill" id="fill"></div>
+    </div>
+  </div>
+  <script>
+    const months = ["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+    const start = new Date(2026, 7, 31);
+    const LL = "https://ll.tepedu.com/fin";
+    const weeks = [
+      { n: 36, code: "1.1", tema: "Tema 1 · intro", work: "Introprogrammet og de finansielle brancher. I lærer brancherne at kende og arbejder med pivottabeller. Teamet planlægger temaprojektet og læser kodeks for teamsamarbejde." },
+      { n: 37, code: "1.2", tema: "Tema 1", work: "Metode. I øver at fortolke data, så I kan besvare en problemformulering og de tilhørende analysespørgsmål." },
+      { n: 38, code: "1.3", tema: "Tema 1", work: "Data og beskrivende statistik. I lærer at beskrive et datasæt, før I går videre til test og sammenhænge." },
+      { n: 39, code: "1.4", tema: "Tema 1", work: "Spørgeskemaer, dataindsamling og hypotesetests. I ser på, hvordan I indsamler en stikprøve, og hvordan I tester en hypotese.", ola: "OLA-hæfte 1 afleveres tirsdag 6. oktober kl. 08.00." },
+      { n: 40, code: "2.1", tema: "Tema 2", work: "Korrelation, lineær regression og chi². I undersøger, om der er en sammenhæng i data, og hvor stærk den er." },
+      { n: 41, code: "2.2", tema: "Tema 2", work: "Renter og investering. I vurderer, om en investering er lønsom, med kapitalværdimetoden." },
+      { n: 42, code: "2.3", tema: "Tema 2", work: "Følsomhedsanalyse og annuitet. I vurderer investeringen ud fra flere parametre og ser på annuitetslån, hvor ydelsen er den samme hver termin.", note: "Uge 42 er undervisning, ikke ferie." },
+      { n: 43, code: "2.4", tema: "Tema 2", work: "Finansiering. I sammenligner serielån, stående lån, kassekredit, leverandørkredit og leasing." },
+      { n: 44, code: "2.5", tema: "Tema 2", work: "Mikroøkonomi. I ser på ressourcer, efterspørgsel og udbud, og hvordan prisen hænger sammen med dem." },
+      { n: 45, code: "2.6", tema: "Tema 2", work: "Mikroøkonomi fortsætter. I arbejder med markedsligevægt, markedsformer og mikropolitik, blandt andet på boligmarkedet." },
+      { n: 46, code: "2.7", tema: "Tema 2", work: "Erhvervsøkonomi. I regner på overskud, omkostninger, pris og elasticitet.", ola: "OLA-hæfte 2 afleveres tirsdag 24. november kl. 08.00." },
+      { n: 47, code: "3.1", tema: "Tema 3", work: "Optimering og markedsformer: fuldkommen konkurrence, monopol, monopolistisk konkurrence og oligopol." },
+      { n: 48, code: "3.2", tema: "Tema 3", work: "Markedsføringsbidrag og knap kapacitet. I optimerer, når ressourcerne ikke rækker til det hele." },
+      { n: 49, code: "3.3", tema: "Tema 3", work: "Bidragskalkulation, fordelingskalkulation og ABC. Sidste uge i tema 3. Uge 50 er repetition og indgår ikke i temaet.", ola: "OLA-hæfte 3 afleveres tirsdag 15. december kl. 08.00." },
+      { n: 50, code: "Repetition", tema: "Uge 50", rep: true, work: "Repetition til 1. interne. Quizzerne tager de svære emner: regression, investering og finansiering, og EØ-optimering. Ingen case og intet temaprojekt." }
+    ];
+
+    const OPEN = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle class="face" cx="16" cy="16" r="11"/>
+      <path class="hand" d="M16 16 V8"/>
+      <path class="hand hour" d="M16 16 V10.5"/>
+      <circle class="dot" cx="16" cy="16" r="1.3"/>
+    </svg>`;
+    const WORK = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 3.5h8.2L18 7.2V20.5H6z" stroke="#15171a" stroke-width="1.6" stroke-linejoin="round"/>
+      <path class="ln l1" d="M9 11h6" stroke="#15171a" stroke-width="1.5" stroke-linecap="square"/>
+      <path class="ln l2" d="M9 14h6" stroke="#15171a" stroke-width="1.5" stroke-linecap="square"/>
+      <path class="ln l3" d="M9 17h4" stroke="#15171a" stroke-width="1.5" stroke-linecap="square"/>
+    </svg>`;
+    const SEND = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 14.5h14V20H5z" stroke="#15171a" stroke-width="1.6"/><path class="arrow" d="M12 3.5v8M8.2 8.2 12 12l3.8-3.8" stroke="#15171a" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    const FINGER = `<span class="klik"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 3.5v9.2l-1.7-1.4a1.4 1.4 0 0 0-2 2l3.4 3.7a3 3 0 0 0 2.2.9H15a3 3 0 0 0 3-3V9.2a1.7 1.7 0 0 0-3.3-.5L13.5 10V3.5a1.5 1.5 0 0 0-3 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Klik her</span>`;
+
+    function addDays(base, n) {
+      const d = new Date(base);
+      d.setDate(d.getDate() + n);
+      return d;
+    }
+    function fmt(d) { return d.getDate() + ". " + months[d.getMonth()]; }
+
+    const root = document.getElementById("timeline");
+    weeks.forEach((w, i) => {
+      const mon = addDays(start, i * 7);
+      const sun = addDays(mon, 6);
+      const thu = addDays(mon, 3);
+      const openDay = addDays(mon, -4);
+      const themeTue = addDays(mon, 8);
+      const art = document.createElement("article");
+      art.className = "week";
+      const openBody = w.n === 36
+        ? "Introprogram, aktiviteter og temaprojekt frigives. Du kan se, hvad ugen går ud på, og hvornår der skal afleveres."
+        : "Aktiviteter og temaprojekt frigives. Du ser intro, quizzer og hvad der skal laves i ugen.";
+      const openWhen = "Torsdag " + fmt(openDay) + " kl. 08.00";
+
+      let beats = `
+        <div class="row">
+          <span class="mark mark-open">${OPEN}</span>
+          <div>
+            <h3>Ugen åbner</h3>
+            <p>${openBody}</p>
+            <span class="when">${openWhen}</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="mark mark-work">${WORK}</span>
+          <div>
+            <h3>Arbejde</h3>
+            <p>${w.work} Aktiviteterne er individuelle. ${w.rep ? "Der er intet temaprojekt." : "Temaprojektet laver I i teamet."}</p>
+          </div>
+        </div>
+        <a class="ll" href="${LL}" target="_blank" rel="noopener noreferrer">
+          <span>
+            LiveLearning
+            <small>Du kan møde dine undervisere flere gange gennem ugen og få vejledning.</small>
+            ${FINGER}
+          </span>
+        </a>`;
+
+      if (!w.rep) {
+        beats += `
+        <div class="row">
+          <span class="mark mark-send">${SEND}</span>
+          <div>
+            <h3>Aflever aktiviteter</h3>
+            <p>Upload i afleveringsmappen. Samtidig frigives næste uge.</p>
+            <span class="when">Torsdag ${fmt(thu)} kl. 08.00</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="mark mark-send">${SEND}</span>
+          <div>
+            <h3>Aflever temaprojekt</h3>
+            <p>Teamet uploader ugens del. Derefter feedback og cirka en times rettelse.</p>
+            <span class="when">Tirsdag ${fmt(themeTue)} kl. 08.00</span>
+          </div>
+        </div>`;
+      } else {
+        beats += `
+        <div class="row">
+          <span class="mark mark-send">${SEND}</span>
+          <div>
+            <h3>Ingen tema-aflevering</h3>
+            <p>Brug LiveLearning, hvis du har spørgsmål til de enkelte emner.</p>
+          </div>
+        </div>`;
+      }
+
+      if (w.note) beats += `<p class="note">${w.note}</p>`;
+      if (w.ola) beats += `<p class="note">${w.ola}</p>`;
+
+      art.innerHTML = `
+        <div class="kicker">${w.tema} · ${w.code}</div>
+        <h2>Uge ${w.n}</h2>
+        <p class="dates">${fmt(mon)} – ${fmt(sun)}</p>
+        ${beats}`;
+      root.appendChild(art);
+    });
+
+    const cards = [...document.querySelectorAll(".week")];
+    const fill = document.getElementById("fill");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce) {
+      cards.forEach((c) => c.classList.add("in"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); });
+      }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+      cards.forEach((c) => io.observe(c));
+    }
+
+    function paint() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+      const box = document.getElementById("timeline").getBoundingClientRect();
+      const total = document.getElementById("timeline").offsetHeight;
+      const seen = Math.min(total, Math.max(0, -box.top + innerHeight * 0.35));
+      fill.style.height = seen + "px";
+      requestAnimationFrame(paint);
+    }
+    if (!reduce) requestAnimationFrame(paint);
+    else fill.style.height = "100%";
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Frister og eksamensforudsætning</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        .q-card { background: #fff; padding: 1.4rem 1.5rem; box-shadow: 0 1px 1px rgba(21,23,26,.04), 0 18px 40px rgba(21,23,26,.07); }
+        .q-opt { display: block; width: 100%; text-align: left; margin: 0 0 .55rem; padding: .7rem .9rem; border: 1px solid #d9d3c5; background: #fff; cursor: pointer; }
+        .q-opt:hover { background: #fff6e6; }
+        .q-opt.ok { background: #e7f6ec; border-color: #1f7a3a; }
+        .q-opt.bad { background: #fdecea; border-color: #a32020; }
+        .q-why { margin-top: .8rem; }
+        #q-next { margin-top: 1rem; }
+    </style>
+</head>
+<body class="ek-bg" data-page-id="cbs2">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="q-card" id="quiz">
+                    <p id="q-count"></p>
+                    <h1 id="q-text"></h1>
+                    <div id="q-opts"></div>
+                    <p class="q-why" id="q-why" hidden></p>
+                    <button type="button" id="q-next" hidden>Næste</button>
+                </div>
+                <p class="mt-4"><a href="0_intro.html" class="effectLinks" data-replace="Tilbage til intro"><span>Tilbage til intro</span></a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const Q = [
+                        ["Hvor mange undervisningsuger er der på 1. semester?", 3, ["10", "12", "14", "15"], "Der er 15 undervisningsuger (14 uger med aktiviteter/temaprojekt og 15. uge med repetition)."],
+            ["Hvornår udleveres en uges opgaver normalt?", 1, ["Mandag kl. 08.00", "Fredag kl. 08.00, 14 dage før fristen", "Onsdag kl. 12.00", "Dagen før"], "Opgaverne udleveres fredag kl. 08.00, 14 dage før aflevering."],
+            ["Hvornår er den samlede afleveringsfrist for både individuelle aktiviteter og temaprojekt?", 2, ["Torsdag kl. 08.00", "Tirsdag kl. 08.00", "Fredag kl. 08.00", "Søndag kl. 23.59"], "Begge dele afleveres fredag kl. 08.00 i den pågældende uge."],
+            ["Hvad er eksamensforudsætningen for at kunne gå til 1. interne eksamen?", 0, ["Godkendte ugentlige aktiviteter og temaprojekter", "Kun at deltage i LiveLearning", "Kun at besvare spørgeskemaer", "Ingen krav"], "De ugentlige individuelle aktiviteter og teamets temaprojekter er eksamensforudsætning (Eksamensbekendtgørelsen § 4 og § 33)."],
+            ["Hvornår skal du senest svare på spørgeskemaet om studiegruppe?", 1, ["1. februar", "Onsdag 27. januar 2027", "5. februar", "17. februar"], "Fristen for valg af mødetider til studiegruppe er onsdag 27. januar 2027."],
+            ["Hvad sker der i påskeferien (22.–28. marts 2027)?", 1, ["Ekstra aflevering", "Undervisningsfri — ingen udlevering eller aflevering", "Mundtlig eksamen", "Studiestartsprøve"], "Påskeferien er helt fri, og opgaverne efter påske udleveres 3 uger før."],
+            ["Hvad består 15. uge (17.–23. maj) af?", 0, ["Repetition til 1. interne med svære quizzer — intet temaprojekt", "Et nyt temaprojekt", "Sommerferie", "Studiestartsprøve"], "15. uge er repetition uden case og temaprojekt."],
+            ["Hvor mange 5-ugers evalueringer er der på 1. semester?", 2, ["1", "2", "3", "5"], "Der er 3 5-ugers evalueringer — efter 5., 10. og 15. undervisningsuge."],
+            ["Hvem retter forsinkede afleveringer, og hvornår?", 3, ["Automatisk samme aften", "Kun studievejlederen", "Aldrig. De bliver slettet", "Underviseren, når underviseren har tid"], "Forsinkede afleveringer rettes, når underviseren har tid."]
+        ];
+        let i = 0, locked = false;
+        const text = document.getElementById("q-text");
+        const opts = document.getElementById("q-opts");
+        const why = document.getElementById("q-why");
+        const next = document.getElementById("q-next");
+        const count = document.getElementById("q-count");
+        function show() {
+            locked = false;
+            const q = Q[i];
+            count.textContent = "Spørgsmål " + (i + 1) + " af " + Q.length;
+            text.textContent = q[0];
+            why.hidden = true;
+            next.hidden = true;
+            opts.innerHTML = "";
+            q[2].forEach(function (label, n) {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "q-opt";
+                b.textContent = label;
+                b.addEventListener("click", function () { pick(n); });
+                opts.appendChild(b);
+            });
+        }
+        function pick(n) {
+            if (locked) return;
+            locked = true;
+            const q = Q[i];
+            Array.from(opts.children).forEach(function (b, idx) {
+                if (idx === q[1]) b.classList.add("ok");
+                else if (idx === n) b.classList.add("bad");
+            });
+            why.hidden = false;
+            why.textContent = q[3];
+            next.hidden = false;
+            next.textContent = i + 1 === Q.length ? "Start forfra" : "Næste";
+        }
+        next.addEventListener("click", function () {
+            i = i + 1 === Q.length ? 0 : i + 1;
+            show();
+        });
+        show();
+    </script>
+</body>
+</html>

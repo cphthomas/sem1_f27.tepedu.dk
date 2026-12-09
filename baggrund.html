@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Baggrund</title>
+<style>
+html, body {
+    margin: 0;
+    height: 100%;
+    background-color: #FFF8EE;
+    background-image: linear-gradient(90deg, #FFF8EE 0%, #F7EFD9 38%, #F0E4C4 50%, #F7EFD9 62%, #FFF8EE 100%);
+    background-size: 220% 100%;
+    animation: ek-tone 720s linear infinite;
+}
+body::before {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    width: 109.2vw;
+    height: 109.2vw;
+    right: -43.7vw;
+    bottom: -43.7vw;
+    background: url("vandmaerke.svg?v=9") center / 100% 100% no-repeat;
+    animation: ek-vandmaerke 60s linear forwards;
+}
+@keyframes ek-vandmaerke {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+@keyframes ek-tone {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+</style>
+</head>
+<body></body>
+</html>

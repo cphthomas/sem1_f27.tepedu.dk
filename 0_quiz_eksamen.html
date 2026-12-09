@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Studieforløb og eksamen</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        .q-card { background: #fff; padding: 1.4rem 1.5rem; box-shadow: 0 1px 1px rgba(21,23,26,.04), 0 18px 40px rgba(21,23,26,.07); }
+        .q-opt { display: block; width: 100%; text-align: left; margin: 0 0 .55rem; padding: .7rem .9rem; border: 1px solid #d9d3c5; background: #fff; cursor: pointer; }
+        .q-opt:hover { background: #fff6e6; }
+        .q-opt.ok { background: #e7f6ec; border-color: #1f7a3a; }
+        .q-opt.bad { background: #fdecea; border-color: #a32020; }
+        .q-why { margin-top: .8rem; }
+        #q-next { margin-top: 1rem; }
+    </style>
+</head>
+<body class="ek-bg" data-page-id="cbs2">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="q-card" id="quiz">
+                    <p id="q-count"></p>
+                    <h1 id="q-text"></h1>
+                    <div id="q-opts"></div>
+                    <p class="q-why" id="q-why" hidden></p>
+                    <button type="button" id="q-next" hidden>Næste</button>
+                </div>
+                <p class="mt-4"><a href="0_intro.html" class="effectLinks" data-replace="Tilbage til intro"><span>Tilbage til intro</span></a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const Q = [
+            ["Hvor mange semestre har finansøkonom-uddannelsen?", 0, ["Fire", "To", "Tre", "Fem"], "Fire semestre à 30 ECTS. I alt 120 ECTS."],
+            ["Hvad er fokus på 2. semester?", 1, ["Praktik", "Privatkunderådgivning", "Hovedopgaven", "Kun statistik"], "2. semester er privatkunderådgivning."],
+            ["Hvad er fokus på 3. semester?", 2, ["Kun metode", "12 ugers praktik", "Erhvervskunder, valgfag og brancheretning", "Kun 1. interne igen"], "3. semester er erhvervskunder, valgfag og brancheretning."],
+            ["Hvornår ligger praktikken?", 3, ["1. semester", "2. semester", "3. semester", "4. semester"], "12 ugers ulønnet praktik på 4. semester."],
+            ["Hvornår er det godt at begynde at søge praktik?", 0, ["I 3. semester, når I vælger brancheretning", "Først når 4. semester er startet", "Allerede i uge 5 på 1. semester", "Kun efter hovedopgaven"], "Begynd i 3. semester, så pladsen er klar til 4. semester."],
+            ["Hvad følger efter praktikken på 4. semester?", 1, ["En ny studiestartsprøve", "Praktikrapport og afsluttende hovedopgave (HOP)", "Kun sommerferie", "2. interne igen"], "Praktikrapport og HOP om praktikvirksomheden."],
+            ["Hvor lang er præsentationen til den mundtlige prøve?", 1, ["20 minutter", "5 minutter", "30 minutter", "10 minutter"], "5 minutter med nye elementer."],
+            ["Hvor lang tid taler I om opgaven bagefter?", 2, ["5 minutter", "18 minutter", "20 minutter", "En time"], "20 minutter om opgaven og læringsmål."],
+            ["Hvilke dage er den mundtlige prøve?", 0, ["21. og 22. juni, 23. juni er reserve", "Kun 22. juni", "14. og 16. juni", "29. juni"], "21. og 22. juni er prøvedage. 23. juni er reserve."],
+            ["I hvilken rækkefølge kommer I op til den mundtlige prøve?", 1, ["Efter efternavn", "Efter teamnummer. Lavt nummer først", "Tilfældig lodtrækning", "Efter karakter"], "Efter teamnummer. Ca. fire teams pr. dag de to første dage."],
+            ["Hvor mange er I typisk i et team?", 2, ["To", "Ti", "Fire", "En alene"], "Typisk fire studerende."],
+            ["Hvilken bog på 1. semester skal købes?", 2, ["Alle bøgerne", "Kun branchekendskab", "Statistikbogen med Freestat", "Ingen. Alt er gratis"], "Statistikbogen købes. De øvrige er gratis."],
+            ["Må du aflevere en tekst, AI har skrevet, som din egen?", 1, ["Ja, hvis den er god", "Nej. Niveau 4 og 5 godkendes ikke", "Ja, til aktiviteter, nej til eksamen", "Ja, hvis den er markeret som citat"], "Niveau 4 og 5 får hverken feedback eller godkendelse."],
+            ["Hvor mange timer er praktikken pr. uge?", 3, ["15 timer", "20 timer", "30 timer", "37 timer"], "37 timer pr. uge i 12 uger."]
+        ];
+        let i = 0, locked = false;
+        const text = document.getElementById("q-text");
+        const opts = document.getElementById("q-opts");
+        const why = document.getElementById("q-why");
+        const next = document.getElementById("q-next");
+        const count = document.getElementById("q-count");
+        function show() {
+            locked = false;
+            const q = Q[i];
+            count.textContent = "Spørgsmål " + (i + 1) + " af " + Q.length;
+            text.textContent = q[0];
+            why.hidden = true;
+            next.hidden = true;
+            opts.innerHTML = "";
+            q[2].forEach(function (label, n) {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "q-opt";
+                b.textContent = label;
+                b.addEventListener("click", function () { pick(n); });
+                opts.appendChild(b);
+            });
+        }
+        function pick(n) {
+            if (locked) return;
+            locked = true;
+            const q = Q[i];
+            Array.from(opts.children).forEach(function (b, idx) {
+                if (idx === q[1]) b.classList.add("ok");
+                else if (idx === n) b.classList.add("bad");
+            });
+            why.hidden = false;
+            why.textContent = q[3];
+            next.hidden = false;
+            next.textContent = i + 1 === Q.length ? "Start forfra" : "Næste";
+        }
+        next.addEventListener("click", function () {
+            i = i + 1 === Q.length ? 0 : i + 1;
+            show();
+        });
+        show();
+    </script>
+</body>
+</html>

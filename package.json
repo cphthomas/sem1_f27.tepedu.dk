@@ -1,0 +1,8 @@
+{
+  "name": "sem1-f27-tepedu",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.2"
+  }
+}

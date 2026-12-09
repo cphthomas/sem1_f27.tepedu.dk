@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forhåndsvisning — Nyt TrivselsBarometer på Moodle (F27)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+    body {
+      margin: 0;
+      background: #F4F5F7;
+      color: #1A1A1A;
+      font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+    }
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .demo-bar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .demo-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #0D4F5E;
+      padding: 4px 8px;
+    }
+    .demo-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .demo-select, .demo-btn {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 12px;
+      border: 1px solid #4B5563;
+      background: #2A2A2A;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .demo-btn:hover { background: #3D3D3D; }
+    .demo-btn-accent { background: #0D4F5E; border-color: #0D4F5E; font-weight: 500; }
+    .demo-btn-accent:hover { background: #0A3E4A; }
+
+    /* Simulated Moodle course page */
+    .moodle-shell {
+      max-width: 980px;
+      margin: 28px auto 120px;
+      background: #FFFFFF;
+      border: 1px solid #DDE1E6;
+      padding: 28px 32px 44px;
+    }
+    .moodle-crumb {
+      font-size: 12.5px;
+      color: #6B7280;
+      margin-bottom: 18px;
+    }
+    .hero {
+      background: linear-gradient(90deg, rgba(245,245,245,0.95) 0%, rgba(232,238,243,0.92) 55%, rgba(13,79,94,0.12) 100%);
+      border: 1px solid #E5E7EB;
+      border-left: 5px solid #0D4F5E;
+      padding: 34px 32px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow { font-size: 15px; color: #374151; margin: 0 0 12px; line-height: 1.45; }
+    .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+    .activity-list { display: flex; flex-direction: column; gap: 10px; }
+    .activity {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 1px solid #E5E7EB;
+      background: #FFFFFF;
+    }
+    .activity-left { display: flex; align-items: center; gap: 12px; }
+    .act-icon {
+      width: 32px;
+      height: 32px;
+      background: #EDF5F7;
+      color: #0D4F5E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .act-name { font-size: 15px; font-weight: 500; color: #1A1A1A; }
+    .act-type { font-size: 12px; color: #6B7280; }
+    .live-log {
+      margin-top: 24px;
+      padding: 14px 16px;
+      background: #FFF8EE;
+      border: 1px solid #E2D9C8;
+      font-size: 13px;
+      color: #4B5563;
+    }
+    .live-log strong { color: #1A1A1A; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-bar-left">
+      <span class="demo-tag">Lokal Demo</span>
+      <span>Sådan dukker det nye, frivillige TrivselsBarometer op på Moodle</span>
+    </div>
+    <div class="demo-controls">
+      <select id="week-picker" class="demo-select" aria-label="Vælg uge">
+        <option value="5">Uge 5 · Branchekendskab</option>
+        <option value="6" selected>Uge 6 · Metode</option>
+        <option value="7">Uge 7 · Data og statistik</option>
+        <option value="8">Uge 8 · Spørgeskemaer</option>
+        <option value="9">Uge 9 · Regression</option>
+      </select>
+      <button id="reopen-btn" class="demo-btn" type="button">Vis smiley-kort igen</button>
+      <a class="demo-btn demo-btn-accent" href="/trivsel-overblik.html?pin=f27ek">Åbn Underviser-overblik →</a>
+    </div>
+  </div>
+
+  <main class="moodle-shell">
+    <div class="moodle-crumb">Mine kurser / Finansøkonom (online) 1. semester F27 / <strong id="crumb-week">Uge 6</strong></div>
+
+    <section class="hero">
+      <p class="hero-eyebrow" id="hero-sub">Undervisningsuge 2 · Uge 6<br>8. feb. – 14. feb. 2027</p>
+      <h1 class="hero-title" id="hero-title">Metode</h1>
+    </section>
+
+    <div class="activity-list">
+      <div class="activity">
+        <div class="activity-left">
+          <div class="act-icon">URL</div>
+          <div><div class="act-name">Intro til ugen</div><div class="act-type">sem1-f27.tepedu.dk</div></div>
+        </div>
+        <span style="font-size:12px;color:#0D7A5F;font-weight:500;">Åben</span>
+      </div>
+      <div class="activity">
+        <div class="activity-left">
+          <div class="act-icon">URL</div>
+          <div><div class="act-name">Aktivitet 1 – Ugens centrale tema</div><div class="act-type">Læsning og øvelser</div></div>
+        </div>
+        <span style="font-size:12px;color:#6B7280;">Fortsæt</span>
+      </div>
+      <div class="activity">
+        <div class="activity-left">
+          <div class="act-icon">OPG</div>
+          <div><div class="act-name">Ugens aktiviteter · Deadline fredag kl. 08.00</div><div class="act-type">Opgave</div></div>
+        </div>
+        <span style="font-size:12px;color:#6B7280;">Aflevering</span>
+      </div>
+      <div class="activity">
+        <div class="activity-left">
+          <div class="act-icon">OPG</div>
+          <div><div class="act-name">Temaprojekt · Deadline fredag kl. 08.00</div><div class="act-type">Team-aflevering</div></div>
+        </div>
+        <span style="font-size:12px;color:#6B7280;">Team</span>
+      </div>
+    </div>
+
+    <div class="live-log" id="live-log">
+      <strong>Status:</strong> Kortet dukker roligt op nederst til højre om et øjeblik. Prøv at klikke på en smiley — stemmen gemmes med det samme (1 klik), og du kan enten lade kortet lukke sig selv eller skrive en kort anonym kommentar.
+    </div>
+  </main>
+
+  <script src="/trivsel.js"></script>
+  <script>
+    (function () {
+      var WEEKS = {
+        5: { uv: 1, title: "Branchekendskab", dato: "1. feb. – 7. feb. 2027" },
+        6: { uv: 2, title: "Metode", dato: "8. feb. – 14. feb. 2027" },
+        7: { uv: 3, title: "Data og statistik", dato: "15. feb. – 21. feb. 2027" },
+        8: { uv: 4, title: "Spørgeskemaer", dato: "22. feb. – 28. feb. 2027" },
+        9: { uv: 5, title: "Regression", dato: "1. mar. – 7. mar. 2027" }
+      };
+
+      var picker = document.getElementById("week-picker");
+      var logEl = document.getElementById("live-log");
+
+      function openForWeek(wn, delay) {
+        var w = WEEKS[wn] || WEEKS[6];
+        document.getElementById("crumb-week").textContent = "Uge " + wn;
+        document.getElementById("hero-sub").innerHTML = "Undervisningsuge " + w.uv + " · Uge " + wn + "<br>" + w.dato;
+        document.getElementById("hero-title").textContent = w.title;
+
+        window.TrivselBarometer.open({
+          course: "f27",
+          week: wn,
+          api: "/api/trivsel",
+          force: true,
+          delay: delay,
+          onEvent: function (ev) {
+            if (ev.type === "vote") {
+              var lbl = ev.score === 3 ? "God uge" : ev.score === 2 ? "Blandet" : "Dårlig uge";
+              logEl.innerHTML = '<strong>Gemt med 1 klik!</strong> Uge ' + ev.week + ' → <em>' + lbl + '</em>. Klik på <strong>Åbn Underviser-overblik →</strong> øverst til højre for at se dit svar i grafen med det samme.';
+            } else if (ev.type === "comment") {
+              logEl.innerHTML = '<strong>Anonym kommentar gemt!</strong> “' + ev.comment.replace(/</g, "&lt;") + '” — nu synlig under <strong>Underviser-overblik</strong>.';
+            } else if (ev.type === "dismiss") {
+              logEl.innerHTML = '<strong>Lukket uden svar</strong> (frivilligt). På Moodle vises kortet ikke igen for Uge ' + ev.week + ' i denne browser. Klik <em>Vis smiley-kort igen</em> for at prøve igen.';
+            }
+          }
+        });
+      }
+
+      picker.addEventListener("change", function () {
+        openForWeek(parseInt(picker.value, 10), 150);
+      });
+
+      document.getElementById("reopen-btn").addEventListener("click", function () {
+        var wn = parseInt(picker.value, 10);
+        window.TrivselBarometer.reset("f27", wn);
+        openForWeek(wn, 100);
+      });
+
+      openForWeek(6, 550);
+    })();
+  </script>
+</body>
+</html>

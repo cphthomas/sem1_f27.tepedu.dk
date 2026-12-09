@@ -40,8 +40,8 @@ To forsøg. Online multiple choice i WISEflow, kl. 09.00–10.00. 22 af 25 rigti
 
 | Dato | Hvad |
 |---|---|
-| tirsdag 18. maj 2027 kl. 08.00 | Udlevering af 1. interne eksamen på Moodle. |
-| mandag 14. juni 2027 | Eksamensbriefing-ugen åbner (uge 24). |
+| fredag 21. maj 2027 kl. 08.00 | Udlevering af 1. interne eksamen på Moodle. |
+| tirsdag 25. maj 2027 | Eksamensbriefing-ugen åbner (uge 24). |
 | onsdag 16. juni 2027 kl. 09.00 | Kick-off og eksamensbriefing i Thomas’ Zoom-rum. |
 | torsdag 17. juni 2027 kl. 09.00 | Ordinær eksamen: skriftlig aflevering på WISEflow. |
 | 21.–22. juni 2027 (23. reserve) | Mundtlig eksamen på Zoom. Det enkelte tidspunkt står i WISEflow. |

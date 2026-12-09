@@ -1,0 +1,187 @@
+VEJLEDNING TIL OPGAVESKRIVNING PÅ CPHBUSINESS
+Udgave 1.2 – 22/08/2023
+Indhold
+Formål2
+1. Krav til formalia3
+1.1 Forside3
+1.2 Anslag4
+1.3 Skrifttype4
+1.4 Brug af figur, tabel, graf og billede4
+1.5 Bilag4
+1.6 Gruppeafleveringer4
+2. Opgavestruktur5
+3. Informationssøgning5
+3.1 Kilder og søgeord5
+3.1.1 Kilder5
+3.1.2 Kildernes vidensniveauer6
+3.1.3 Søgeord/emneord7
+3.2 Søgemetoder/strategier7
+3.3 Søgeteknikker7
+3.4 Kildekritik8
+3.4.1 Online ressourcer9
+3.5 Afsluttende projekt9
+3. 6 Værktøjer9
+4. Referencehåndtering10
+4.1 Plagiat, AI og ophavsret10
+4.2 Referencepraksis11
+4.2.1 Referencer i opgaveteksten11
+4.2.2 Litteraturliste12
+4.3 Referenceværktøjer14
+4.4 Fodnoter14
+5. Læs mere15
+Formål
+Formålet med denne vejledning er at støtte dig som studerende, med små og større skriftlige opgaver. Vejledningen kan læses sammenhængende eller bruges som et opslagsværk til individuelle emner. Vejledningen indeholder ikke et beskrivende metodeafsnit, da metodedelen kan variere fra uddannelse til uddannelse.
+- Husk altid at læse din studieordning, og på nogle uddannelser eksamenskataloget, inden du påbegynder din opgave. Der finder du svar på mange spørgsmål. Og hvis du er i tvivl, kan du altid tale med din underviser.
+1. Krav til formalia
+1.1 Forside
+Hvilke oplysninger, der skal med på forsiden, afhænger af om det er en ren skriftlig eksamensopgave eller om det er en skriftlig opgave med efterfølgende mundtlig eksamen, og om du er på en af fuldtidsuddannelserne eller på eftervidereuddannelse (EVU). Gruppeafleveringer skal følge formatet for skriftlig eksamensopgave med mundtlig eksamen, da det skal være muligt at bedømme den enkelte studerendes bidrag til eksamensopgaven.
+Fuldtidsuddannelser (FTU)
+Skriftlig eksamensopgave uden mundtlig eksamenPå forsiden skal du oplyse navn på uddannelse, uddannelsessted, opgavetitel samt dato for aflevering. Du skal også oplyse antal anslag i din opgave inklusive mellemrum. Dit samlede antal anslag kopieres ind på forsiden som ”Word count” fra Microsoft Office Word.
+Skriftlig eksamensopgave med mundtlig eksamenPå forsiden skal du oplyse navn på uddannelse, uddannelsessted, opgavetitel, studie-ID, navn på opgaveskriver, holdbetegnelse, vejleder samt dato for aflevering. Du skal også oplyse antal anslag i din opgave inklusive mellemrum. Dit samlede antal anslag kopieres ind på forsiden som ”Word count” fra Microsoft Office Word.
+Eftervidereuddannelser (EVU)
+Skriftlig eksamensopgave uden mundtlig eksamenPå forsiden skal du oplyse navn på opgaveskriver, uddannelse, fag, holdnummer samt dato for aflevering. Du skal også oplyse antal anslag i din opgave inklusive mellemrum. Dit samlede antal anslag kopieres ind på forsiden som ”Word count” fra Microsoft Office Word. Ved gruppeafleveringer skal der afstemmes med underviser om, hvorvidt der skal skrives navne ud fra de forskellige afsnit.
+Skriftlig eksamensopgave med mundtlig eksamen På forsiden skal du oplyse navn på opgaveskriver, mobilnummer, uddannelse, fag, holdnummer, underviser samt dato for aflevering. Du skal også oplyse antal anslag i din opgave inklusive mellemrum. Dit samlede antal anslag kopieres ind på forsiden som ”Word count” fra Microsoft Office Word. Ved gruppeafleveringer skal der afstemmes med underviser om, hvorvidt der skal skrives navne ud fra de forskellige afsnit.
+1.2 Anslag
+Når du skriver opgave, kan der være et maksimum antal sider, der skal overholdes og på nogle uddannelser et antal anslag. Sidetal regnes ud i normalsider, og en normalside er lig med 2.400 anslag inklusive mellemrum. Hvis for eksempel maksimum antal sider er sat til 10, så må du skrive maksimum 10 * 2.400 = 24.000 anslag i alt. Figurer og tabeller tæller hver med 1 anslag.
+Forside, indholdsfortegnelse inklusive sidetal, litteraturliste, abstrakt (summary) og eventuelle bilag tæller ikke med som anslag.
+Eksaminator, censor og vejleder er kun påkrævet at læse det maksimale antal sider/anslag i eksamensopgaven.
+1.3 Skrifttype
+Du skal bruge en læsevenlig skrifttype og benytte skriftstørrelse 12 i brødteksten. Derudover, skal du bruge 1,50 linjeafstand.
+1.4 Brug af figur, tabel, graf og billede
+Figurer m.m. skal være nummererede og have en forklarende overskrift. Således at du nemt kan referere til en bestemt figur m.m. i teksten ved at skrive, eksempelvis (se figur 1). Derudover, skal figurer og data forklares med måleenheder (som DKK, procenter osv.) En figur m.m. skal altid have en kilde, der viser hvor figuren stammer fra. Hvis du selv har lavet figuren, skal du skrive:
+“Kilde: “Egen tilblivelse inspireret af xx (årstal).”
+Beregninger, figurer og andet, der er nødvendigt for forståelsen af pointer og konklusioner i eksamensopgaven skal inkluderes i opgaven selv. Hvis det ikke er nødvendigt, kan de afleveres som bilag.
+1.5 Bilag
+Bilag er dokumentation for og uddybning af vigtige dele af eksamensopgaven, bedømmerne er dog ikke påkrævet at læse dem. Under bilagsafsnittet samles de uddybende informationer, som er for store til at blive medtaget i selve teksten, såsom transskription af interview, spørgeskema, interview guide, udregninger, datasæt osv. Du skal henvise til bilagene i opgaveteksten ved at skrive (se bilag x), eksempelvis (se bilag 7). Bilagene skal nummereres, og fremgå i indholdsfortegnelsen.
+1.6 Gruppeafleveringer
+Når en eksamensopgave skrives som en gruppeopgave, skal det, i de fleste skriftlige eksamensopgaver, fremgå tydeligt, hvilke gruppemedlemmer, der er ansvarlige for hvilke afsnit. Dette er dog afhængigt af hvilken type eksamensform, der er tale om.
+Skriftlig aflevering uden mundtlig eksamen: her skal det tydeligt angives, hvilket gruppemedlem der (generelt) er ansvarligt for hvert afsnit. Således at det er muligt at give en individuel bedømmelse på baggrund af det personlige bidrag til den skriftlige aflevering.
+Skriftlig aflevering med mundtlig eksamen: - Hvis eksamen indgår med en selvstændig vægt i den samlede karakterHer skal det tydeligt angives, hvilket gruppemedlem der (generelt) er ansvarligt for hvert afsnit. Således at det er muligt at give en individuel bedømmelse på baggrund af det personlige bidrag til den skriftlige aflevering.- Ved helhedsbedømmelseHer er der ingen krav om angivelse af individuelle bidrag til den skriftlige aflevering, medmindre det fremgår som et krav i studieordningen og/eller i eksamenskataloget.
+Ansvaret for de enkelte afsnit kan angives i indholdsfortegnelsen eller i forbindelse med eksamensopgavens enkelte afsnit.
+2. Opgavestruktur
+Der findes mange gode hjælpeværktøjer, der kan hjælpe dig med din opgavestruktur, såsom Scribo. Du har adgang til Scribo under ‘værktøjer’ på bibliotekets moodleflow.
+Det er vigtigt at vide, hvilke krav din opgave skal opfylde, både formalia, praktiske krav og ift. læringsmålene. Husk altid at læse din studieordning og/eller eksamenskataloget for at undersøge, hvilke specifikke krav din opgave skal opfylde. Spørg din underviser om der er lokale krav til opgavestruktur og nummerering af afsnit.
+3. Informationssøgning
+Inden du går i gang med at søge efter informationer til din opgave, er det vigtigt at huske på, at god research tager tid. Informationssøgning er en iterativ proces, det vil sige en proces, der ændrer sig i takt med, at du opnår ny viden, bedre indsigt og dybere kendskab til dit emne. Dine første søgninger vil derfor ofte være brede og generelle og længere henne i processen vil dine søgninger blive mere præcise i takt med, at din viden og indsigt vokser.
+3.1 Kilder og søgeord
+Inden du påbegynder informationssøgningen, er det vigtigt at identificere, overveje og eventuelt lave en plan over, hvilke kilder du vil bruge, hvor du vil søge og hvilke søgeord, du vil bruge i din søgning.
+3.1.1 Kilder
+Brugen af ​​kilder er en vigtig faktor, når du skriver en eksamensopgave. Brugen af kilder er med til at sikre, at du fremstår professionel og viser, at du har sat dig ind i information og litteratur indenfor dit fagområde. Brug af kilder har også den fordel, at dit arbejde fremstår mere troværdigt og velbegrundet, samt er med til at sikre, at du ikke bliver anklaget for plagiat (læs mere i afsnit 4).
+Du kan finde informationer i forskellige typer kilder, såsom fagbøger, databaser, tidsskrifter eller på internettet. Det er vigtigt at søge og inkludere information fra forskellige kilder i din opgave for at sikre at du har afdækket emneområdet, så bredt og godt som muligt, og ikke begrænse din søgning til en enkelt database eller en webbrowser, som eksempelvis Google.
+Cphbusiness abonnerer på en række artikel- og statistikdatabaser samt tidsskrifter, hvortil du som studerende har gratis adgang. Databaserne og tidsskrifterne kan findes i bibliotekets Moodleflow og er inddelt efter alfabetisk orden eller emne. Hvis du skal bruge et login, kan det ses under de enkelte databaser i bibliotekets Moodleflow.  Bibliotekets databaser og online tidsskrifter har været igennem et kvalitetstjek, og derfor vil de informationer, du fremsøger derfra, som udgangspunkt være troværdige kilder.
+Du kan finde mange nyttige informationer online f.eks. på Google. Google kan være en god inspirationskilde i starten for at få et hurtigt overblik over dit emne. Det er vigtigt at være opmærksom på to problematikker i forbindelse med googlesøgninger: Google inkluderer ikke al viden inden for emnet, og vigtige informationer og artikler kan være gemt bag betalingsmure. Derudover, er din googlesøgnings algoritmer baseret på tidligere søgninger, og det kan skabe bias i dit søgeresultat. Her er det ekstra vigtigt at validere kilden, da alle (eksperter og ikke-eksperter) har lige mulighed for at publicere på Google (se afsnit om kildekritik, punkt 3.4). Google Scholar kan være et vigtigt værktøj, der til forskel fra Google, kun indeholder akademisk litteratur.
+Husk at biblioteket, din vejleder og andre undervisere, samt medstuderende kan give inspiration til gode kilder og informationer.
+3.1.2 Kildernes vidensniveauer
+Vidensniveauet i dine valgte kilder er med til at sikre, at din opgave opfylder det faglige niveau på din uddannelse. Viden kan overordnet inddeles i tre niveauer: videnskabelig, faglig og formidlende.
+Videnskabelig: Dette niveau dækker videnskabelige forskningsartikler. Artiklernes formål er at genere ny viden eller lave decideret grundforskning. Artiklerne indeholder lange metode- og teoriafsnit, og skal ofte bedømmes af andre eksperter indenfor fagområdet, inden artiklerne kan publiceres. Artiklerne kan f.eks findes i databaser, Researchgate, Google Scholar og videnskabelige tidsskrifter.
+Faglig: Her findes tekster skrevet af fagfolk til andre fagfolk eller studerende. Teksten forklarer sammenhænge og løsningsmodeller indenfor faget baseret på faglige erfaringer samt metode og teori. Eksempler er fagbøger, fagblade og fagtidsskrifter.
+Formidlende: Målet er at beskrive og formidle viden til en bred gruppe mennesker, ofte uden at inkludere baggrund eller sammenhænge. Eksempelvis: Avisartikler, blogs, produktkataloger og diverse hjemmesider.
+Love, bekendtgørelser, standarder, offentlige rapporter og analyser fra eksempelvis Euromonitor falder uden for vidensniveauerne, men er legitime kilder at inkludere i din opgave.
+Generelt er det vigtigt at inkludere informationer fra både videnskabelige og faglige kilder, men det vil fremgå af din undervisning og studieordning, hvilken type kilder og kildernes vidensniveau, din opgave skal indeholde.
+3.1.3 Søgeord/emneordInden du påbegynder informationssøgningen, er det vigtigt at identificere, hvilke søgeord du vil benytte. Du kan bl.a. kigge på din problemformulering, undersøge den brugte termologi inden for dit emne, og se hvilke begreber bliver benyttet i fagrelevante artikler og undervisningsbøger. Når du har identificeret essentielle søgeord, er det derefter vigtigt at overveje synonymer og oversættelse af søgeordene.
+3.2 Søgemetoder/strategier
+Der findes forskellige søgestrategier du kan benytte, når du udfører research til din opgave. Vi har valgt at inkludere de følgende teknikker: Quick’n’dirty, kædesøgning, bloksøgning eller systematisk søgning, der alle kan være relevante ift. forskellige faser af din opgaveskrivning.
+Quick’n’dirty: Her vælges hurtigt søgeord for at få en kort indsigt i eller overblik over emnet. Denne metode kan specielt være nyttig i starten af din opgaveskrivning, hvor du har begrænset viden og indsigt i emneområdet.
+Kædesøgning: Denne metode følger kildehenvisninger fra en artikel eller lærebog videre til andre kilder, og derfra videre til andre kilder. Denne metode er bedst, efter du har identificeret en artikel eller et kapitel i en fagbog, der er specielt vigtig for din opgave.Der er risiko for at få en ensidet tilgang til dit emne, hvis du kun bruger denne metode, derfor virker kædesøgning bedst i samspil med andre søgemetoder.
+Bloksøgning: I denne søgning sammensættes alle synonymer indenfor det samme søgeord og kombineres med dine andre søgeord. Dette gøres for at sikre at søgningen dækker alle artikler indenfor området på en gang og kan også bruges, hvis det er svært at finde informationer om emnet.
+Systematisk søgning: Denne tilgang bruges oftest i forbindelse med forskningsprojekter for at sikre at al litteratur indenfor emneområdet er blevet fundet og at identificere eventuelle uudforskede problemstillinger. Man henviser også af og til dette som et ‘litterature review’. Søgningen planlægges nøje på forhånd ved at identificere søgeord og udvælge relevante kilder. Denne metode kan også være nyttig i forbindelse med større opgaver, og det er altid godt at planlægge din søgning, inklusive søgeord og kilder, inden du påbegynder den endelige søgning.
+3.3 Søgeteknikker
+Du kan benytte forskellige teknikker til at forbedre, præcisere, begrænse eller udvide din søgning. Der vil være variationer i hvilke søgeteknikker du har adgang til, alt efter hvilken database eller browser, du benytter. De søgeteknikker, der oftest er tilgængelige er: Booelske operatorer, frase-søgning, trunkeringer samt diverse muligheder for at begrænse eller udvide dit søgningsresultat.
+Booelske operatorer: AND, OR og NOT. Disse skrives altid med stort. Bruges også på dansk OG, ELLER, IKKE.
+AND: Søgningen inkluderer dokumenter, der indeholder begge søgeord. Dette sker automatisk, som f.eks i Google. Eksempel: olympisk AND lege.
+OR: Søgeresultatet viser dokumenter, der indeholder begge, eller kun det ene søgeord. Dette kan bruges til at udvide din søgning, opnå flere søgeresultater eller inkludere to eller flere synonymer i din søgning.Eksempel: hus OR ejerlejlighed OR lejelejlighed OR rækkehus.
+NOT. Dette bruges, hvis der et bestemt søgeord, du ønsker at udelukke fra dit søgeresultat, fordi det ikke er relevant. Eksempelvis: mac NOT microsoft.
+Frase-søgning:  Denne operator præciserer din søgning ved at søge efter fraser i teksten, hvor søgeordene står ved siden af hinanden.Eksempel: “digital forretningsstrategi”
+Trunkering: Denne metode kan bruges hvis du er i tvivl om stavningen af et ord eller hvis du vil have alle variationer af søgeordet med. Eksempelvis organi*ation eller virksomhed?
+Begrænsninger: Databaser giver ofte mulighed for at begrænse dine søgeresultater til f.eks. publiceringsår, fuldtekst eller uddrag, sprog, peer review artikel, CVR -nummer, postnumre. Der er mange muligheder alt efter formålet med den pågældende database eller browser.
+De overstående søgeteknikker kan kombineres og sammensættes til en søgestreng. Eksempelvis ved at kombinere frasesøgning med OR operatoren: “digital forretningsstrategi” OR “ digital strategi”. Dette eksempel sikrer, at flere relevante kilder er inkluderet i søgeresultatet.
+3.4 Kildekritik
+Når du udvælger kilder til din opgave, er det vigtigt at være opmærksom på og at undersøge kvaliteten og troværdigheden af dine kilder. Dette kan du gøre ved at gennemgå de følgende punkter:
+Troværdighed: Hvem er forfatteren eller udgiveren af kilden? Er det en ekspert indenfor området? Er det et anerkendt forlag, tidsskrift, database, velkendt eller offentlig organisation. Inkluderer kilden referencer til andre kilder, eksempelvis andre undersøgelser, statistikker eller artikler?
+Objektivitet: Hvad er formålet med kilden? Er der nogle politiske eller ideologiske interessenter bag?
+Relevant: Er kilden relevant ift. problemstillingen i din opgave? Du kan finde den bedste og mest troværdige kilde, men det er ikke sikkert den er relevant for din opgave. Det er vigtigt at overveje vidensniveauet i kilden (se afsnit 2.1.2) og om dine valgte kilder indeholder den nyeste research og viden indenfor dit emneområde. Det er forskelligt fra emneområde til emneområde, hvor hurtigt viden bliver forældet og i nogle fag findes klassiske tekster, der bliver ved med at være relevante.
+Publiceringsdato: Hvornår er kilden publiceret? Er der tale om ny eller forældet viden?
+3.4.1 Online ressourcer
+Det er vigtigt at være yderligere påpasselig med kilder fundet på browsere i forhold til kilder fundet via bibliotekets databaser, da alle kan publicere på internettet uden kvalitetskontrol. Udover de ovenstående punkter under kildekritik, kan websidens layout være vigtige indikatorer: Ser siden professionel ud, hvordan er sproget, er der mange stavefejl, hvordan ser grafikken ud? Indeholder stedet reklamer?
+3.5 Afsluttende projekt
+Du kan få adgang til udvalgte hovedopgaver, bacheloropgaver og afsluttende projekter skrevet af tidligere studerende. De studerende har givet samtykke til at deres opgave må deles med andre Cphbusiness studerende, opgaverne har fået en samlet karakter på 10 eller 12 og er anonymiserede. Du finder dem ved at gå på bibliotekets Moodleflow.
+3. 6 Værktøjer
+Bibliotekets Moodleflow giver adgang til forskellige hjælpeværktøjer, der kan hjælpe dig i opgaveprocessen:
+Scribo kan hjælpe dig, specielt i starten, med at planlægge og præcisere din opgave. Du bliver ført gennem en række spørgsmål og samtidigt gives der understøttende forklaringer og tips, hvor bl.a. din opgaves problemformulering, formål, informationssøgning, valg af teori og metoder og disputations bliver gennemgået.
+SurveyXact hjælper med dig med at udføre en spørgeskemaundersøgelse. Der er mulighed for at vælge forskellige layout, spørgsmålstyper og distributionskanaler.
+Mendeley er et online referencehåndteringsværktøj, der kan hjælpe dig med at holde styr på din litteraturliste og kildehenvisninger (Mendeley bliver gennemgået nærmere i afsnit 4.3).
+Ordbøgerne, Ordnet (dansk ordbog) og Cambridge Dictionary (engelsk ordbog)
+4. Referencehåndtering
+Referencehåndtering er at organisere de kilder, du arbejder med, og at henvise, dvs. referere, korrekt til kilderne i dine opgaver.
+Når du skriver opgaver, er det vigtig, at du refererer til dine kilder og at kilderne bliver refereret korrekt.
+Ved at bruge korrekte referencer kan du:
+Dokumentere hvilke(n) teori(er), litteratur eller statistiske oplysninger, der ligger til grund for din opgave.
+Vise at din opgave er baseret og bygger videre på eksisterende viden.
+Undgå at plagiere andres værker.
+Korrekt referencehåndtering sikrer at din underviser, og eventuelt censor kan genfinde og verificere de teorier og litteratur, du har brugt i din opgave.
+4.1 Plagiat, AI og ophavsret
+Når du skal skrive din opgave, er det vigtigt, at du forholder dig til plagiering og ophavsret, da dette, sammen med korrekt referering, er med til at sikre, at du ikke får problemer med plagiat, dvs. mistanke om eksamenssnyd. Hvis din opgave indeholder tekstlighed med andre opgaver eller værker, hvor du altså ikke har refereret korrekt, kan det få alvorlige konsekvenser for dig. Der vil blive rejst en eksamenssnydsag, og hvis der træffes afgørelse om, at du har snydt til eksamen, vil du blive bortvist fra eksamen uden at din opgave bliver bedømt. Cphbusiness kan derudover idømme dig yderligere disciplinære sanktioner, såsom midlertidig eller i sjældne tilfælde, permanent bortvisning fra din uddannelse. Det er derfor meget vigtigt, at du bruger dit eget tidligere bedømte materiale og andres tekster korrekt.
+Tænk på det som, at alt du finder, læser, lytter til, ser, eller evt. får fortalt/bliver undervist i, er ’en andens ophav’ og det vil sige, at du skal kunne sætte en kilde eller reference på, så du ikke kommer til at udgive det som dit eget. Det gælder også tekstpassager fra eksamensopgaver, OLA’er, praktiskrapporter mm. du tidligere selv har skrevet. Sæt kilde på det, du henviser til i teksten. Hellere én kilde for meget, end en for lidt!
+Det gælder også for tekster genereret af AI, såsom chatbots og lignende.Hvis du direkte eller næsten direkte gengiver og indsætter AI genereret tekst, (herunder ChatGPT-svar) uden korrekt markering vil det blive betragtet som eksamenssnyd. Du kan undgå dette ved at anvende anførselstegn, kursivering, indrykning eller anden tydelig markering.
+Du kan læse mere om reglerne vedrørende plagiering og hvordan du undgår at plagiere andre personers arbejde/værker i Copyright bogen, som kan findes på bibliotekets moodleflow . Moodle-bogen inkluderer links til andre organisationer, bl.a ”Os der Elsker Viden” der arbejder med plagiering og ophavsret: Kig HER for mere information.
+4.2 Referencepraksis
+På Cphbusiness kræves det, at du anvender én bestemt referencepraksis; reference style APA (American Psychological Association) igennem hele din opgave.
+Hvis du anvender et referenceværktøj til din referencehåndtering, kan du optimere din tid. Et referenceværktøj kan hjælpe dig med at organisere og holde styr på store mængder litteratur. Det kan endvidere styre processen med at henvise til kilder i dine tekster, således at dine kilder automatisk bliver opstillet i forhold til fastlagte krav og standarder som APA. (se afsnit 4.3)
+Uanset om du håndterer dine kilder manuelt, eller du anvender et referenceværktøj, skal du vælge APA som metode eller standard for hvordan disse skal opstilles.
+4.2.1 Referencer i opgaveteksten
+APA er en af de mest bruge reference styles og grundprincippet er, at der henvises til din kilde direkte i opgavens tekst, dette kaldes in-text referencer.
+Det nemme ved APA er, at referencerne inde i selve teksten er korte. Her skriver du kun afsender (forfatterens efternavn eller forlaget) og årstal for udgivelsen samt evt. sidetal, hvis det er et direkte citat. Et eksempel uden citat (Andersen, 2020) og med citat (Andersen, 2020, side 105). Hvis eksaminator gerne vil vide mere om reference eller vil undersøge kilden nærmere, går de blot om i litteraturlisten, hvor al information vil stå.
+Eksempler
+Hvis du refererer til en kilde med 1 forfatter, ser det således ud (Andersen, 2020) og du skriver referencen ind i din opgave på denne måde:
+… Medarbejderne i organisationer er selv nødt til at ville forandringen for at det kan blive en realitet (Andersen, 2020). Dette er ikke tilfældet i Kiro’s arkitekvirksomhed, hvor der er stor modstand mod de iværksatte forandringer...
+Hvis der er 2 forfattere, skriver du begge efternavne med “&” imellem (Andersen & Brinkmann, 2008) og referencen skrives ind i din opgave på denne måde:
+...Medarbejderne i organisationer er selv nødt til at ville forandringen for at det kan blive en realitet (Andersen & Brinkmann, 2008). Dette er ikke tilfældet i Kiro’s arkitekvirksomhed, hvor der er stor modstand mod de iværksatte forandringer...
+Hvis du refererer til en bog/artikel med 3 eller flere forfattere, refereres til den første forfatter efterfulgt af “et al”. Så det ser sådan her ud (Andersen et al, 2009) og skriver du referencen ind i din opgave på denne måde:
+...Medarbejderne i organisationer er selv nødt til at ville forandringen for at det kan blive en realitet (Andersen et al, 2009). Dette er ikke tilfældet i Kiro’s arkitekvirksomhed, hvor der er stor modstand mod de iværksatte forandringer...
+To kilder med samme forfatter og årstalDu kan komme ud for at have to kilder, der har samme afsender og årstal, for eksempel to forskellige rapporter, som begge er fra Euromonitor og lavet i 2022. I dette tilfælde nummereres referencerne med a,b,c efter årstallet. I litteraturlisten står der titel på rapporterne og a, b, c efter årstallet. Inde i teksten vil en reference se sådan her ud (Euromonitor, 2022a) og en reference til den anden rapport (Euromonitor, 2022b).
+Kilde uden årstalI teksten henviser du til forfatteren/ophavet til hjemmesiden/artiklen efterfulgt af u.å., som betyder uden årstal. Det vil stå på følgende måde i teksten:En national undersøgelse om ondt i ryggen er under udarbejdelse (Sundhedsstyrelsen, u.å.).
+LovkildeReference bestå af lovgivningen populærtitel/kaldenavn eller fulde titel og årstal for vedtagning i Folketinget. For eksempel (Folkeskoleloven, 2020).
+Hvis der skal henvises til en bestemt paragraf eller et afsnit i lovgivningen skrives det sådan (Folkeskoleloven, 2020, §3, stk. 4).
+Citater:
+Hvis du i din opgave refererer til bestemte sider i et dokument eller et direkte citat, skal sidetal anføres. For eksempel: (Andersen, 2020, s. 160).
+Hvis citatet indeholder mindre end 40 ord, skal det inkorporeres direkte i teksten med anførselstegn.Eksempel:Begrebet "reliabilitet eller pålidelighed kan defineres som forholdet mellem den sande variation og den totale variation" (Beyer & Magnusson, 2003, s. 31).
+Ved længere citater på mere end 40 ord laves linjeskift og indrykning (fra venstre) i teksten. Anførselstegn skal ikke med ved lange citater. Eksempel:
+I dag handler det om at hurtigst muligt at reagere og svare, i en venlig tone og med overskud, hvis man vil undgå, at kritikken udvikler sig til en shitstorm. En shitstorm betyder, at en virksomheds eller persons konto på sociale medier bliver bestormet med negative indlæg (Haug, 2015).
+Hvis du udelader dele af en citeret sætning, skal det markeres med tre punktummer.
+Dette kan se sådan her ud:
+Andersen skriver: ”Hvis man ønsker at vurdere kvaliteten af konkrete summative evalueringsfor- mer ... kan man inddrage en række kriterier” (2020, s. 67).
+4.2.2 Litteraturliste
+Alle de referencer du skriver i teksten, skal stemme overens med litteraturlisten, hvor du skal skrive alle information vedrørende dine valgte kilder. Her har vi samlet eksempler på APA-referencer, version 7 (2020) for forskellige kildetyper:
+En e-bog Svendsen, S., & Løber, L. (2020). The big picture/Academic writing: The one-hour guide (3rd digital ed.). Hans Reitzel Forlag https://thebigpictureacademicwriting.digi.hansreitzel.dk/ (Ved manglende sidetal i e-bogen, henvises så præcist som muligt til fx kapitelnummer og i litteraturlisten skrives, at der ingen sidetal er)
+En bog:Skriver, H.J., Staunstrup, E. & Storm-Henningsen, P. (2017). Organisation (6th ed.). Trojka & Gads Forlag
+En tidsskriftsartikelCesarotti, V., Gubinelli, S., Introna, V. (2019). The evolution of Project Management (PM): How Agile, Lean and Six Sigma are changing PM. Journal of Modern Project Management, 7(3), 1-29
+En artikel fra en elektronisk avis, tidsskrift eller blog (en webside)Tornsberg, L. (2022, 12. maj). Miljøvurderingen af Lynetteholmen bygger ikke på en 40 år gammel forskningsartikel. FiskerForum. https://fiskerforum.dk/miljoevurderingen-af-lynetteholm-bygger-ikke-paa-en-40-aar-gammel-forskningsartikel/
+En rapport fra en database med forfatter: Lin, Y. et al. (2021). Happiness begets money: Emotion and engagement in live-streaming. American Marketing Association. Lokaliseret d. 17. Juni 2021 på http://web.b.ebscohost.com/ehost/resultsadvanced?vid=2&sid=b4c7b078-30cb-4464-a6d3-0bbf8d36f6f5%40sessionmgr101&bquery=money&bdata=JmRiPWJ0aCZjbGkwPUZUJmNsdjA9WSZ0eXBlPTEmc2VhcmNoTW9kZT1TdGFuZGFyZCZzaXRlPWVob3N0LWxpdmU%3d (eksempel fra Business Source Complete)
+En rapport fra en database uden forfatter:Euromonitor International (2021). Consumer Health: Quarterly Statement Q2. Lokaliseret d. 17. Juni 2021 på https://www.portal.euromonitor.com/portal/analysis/tab (Eksempel fra Euromonitor)
+Et interview (fx fra et praktiksted) Cotteril, H.S. (5. Maj 2021). Arbejdsglæde. (Aallmann, A.M., Interviewer) (Udfyld først den der bliver interviewet, hvilken dato og titel på interview, derefter intervieweren.)
+Observationer, feltarbejde mm.(Når du fx er ude i praktik, kan du vælge at lave noter under en observation eller transskribere en lydoptagelse og derefter vedlægge noterne/transskriptionen som bilag i din opgave. På den måde kan du referere til dit bilag ved at skrive: (Se Bilag A). Hvis du ikke har noter eller optagelser fra dine observationer, kan du ikke referere til dem, da eksaminator ikke kan gå tilbage og se, hvad der refereres til.)
+Et TV-programTøstesen, K. (Programansvarlig/instruktør). (2022). Den nye reklamebranche [TV-program afsnit]. I Christensen, S.K. (Producer). Stories for millioner. DR P3
+En podcastIngrisch, A. (Vært). (2022). At kæmpe mod vindmøller [Podcast afsnit]. I Fabricius, L. (Redaktør). Genstart. DR LYD
+En selvreference til praktikrapportNavnesen, N (2020). Praktikrapport: EDC – Farum. Cphbusiness
+En selvreference til tidligere eksamensopgaveNavnesen, N (2021) Titel på opgaven. Uddannelsens navn. Cphbusiness
+Dansk lovgivning:Folkeskoleloven. (2020). Bekendtgørelse af lov om folkeskolen. Børne- og Undervisningsministeriet. http://retsinformation.dk/eli/lta/2020/1396  (Ved referencer til lovgivning, skal du være opmærksom på det følgende: love har ofte populær/kaldenavn F.eks. folkeskoleloven, som i juridisk sprog hedder: ”Bekendtgørelse af lov om folkeskolen”. Udgivelsesåret er det år, som lovgivningen er vedtaget i Folketinget. Udgiver: Hvis lovgivningen er i trykt form, så skrives det forlag som har udgivet materialet. Hvis lovgivningen er fundet online, så skrives det udgivende ministerie)
+4.3 Referenceværktøjer
+Et referenceværktøj kan være et meget nyttigt redskab, når du skal holde styr på og udforme dine referencer. Du kan eksempelvis bruge Mendeley eller Words eget referencehåndteringssystem.
+Mendeley er et referencehåndteringsprogram og et akademisk socialt netværk, der kan hjælpe dig med at organisere din research, og hvor du kan samarbejde med andre online.Mendeley kan generere litteraturlister og citationer i Word og andre tekstbehandlingsprogrammer. Du kan også tilføje noter i dine dokumenter og søge i dem alle på en gang. Med Mendeley kan du få adgang til dine kilder på din smartphone eller tablet.
+I et referencehåndteringsprogram kan du:
+Opbygge en database over dine kilder både ved at importere fra databaser og ved at indtaste manuelt.
+Udforme din litteraturliste efter den referencestandard, som din uddannelse kræver.
+Words referencesystem
+Word har sit eget værktøj til at indsætte kilder i teksten og oprette din litteraturliste. Værktøjet kan findes i Words topbjælke under ‘referencer’, hvor du kan indsætte alle dine kilder manuelt. Kilder bliver gemt i dokumentet og du kan efterfølgende indsætte in-text citationer meget enkelt. Værktøjet kan desuden automatisk generere en litteraturliste til slut med alle de informationer, du har tastet ind.
+Cphbusiness Bibliotek supporterer og udbyder kurser og vejledning i referencehåndteringsværktøjet Mendeley og Words referencesystem.
+4.4 Fodnoter
+Måske er du vant til at bruge fodnoter i dine opgaver fra tidligere uddannelser, og kun fodnoter.  På Cphbusiness anvender vi APA (se afsnit 4.2 om reference style), som ikke normalt inkluderer fodnoter. Dette skal du forholde dig til og anvende ovenstående praksis.  Men har du undersøgelser, rapporter, uddybende forklaringer eller lignende med i din opgave som du gerne vil henlede opmærksomhed på, forklare et begreb/ord eller en forkortelse kan dette gøres i en fodnote. Men fodnoterne skal aldrig direkte henvise til litteratur eller dine kilder, det skal i stedet refereres i teksten efter APA style.
+5. Læs mere
+American Psychological Association: APA style referencer, APA style In-text citations
+Cphbusiness bibliotek: Reference håndtering
+Cphbusiness bibliotek: Biblioteks moodleflow
+Cphbusiness: Copyright moodleflow, Undgå plagiat
+KEA’s Studieviden: Research
+KEA’s Studieviden: Kildekritik
+Mendeley: reference værktøj
+Scribo: hjælpeprogram til opgaveskrivning

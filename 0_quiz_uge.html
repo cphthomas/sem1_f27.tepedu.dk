@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Ugen og online-studiet</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        .q-card { background: #fff; padding: 1.4rem 1.5rem; box-shadow: 0 1px 1px rgba(21,23,26,.04), 0 18px 40px rgba(21,23,26,.07); }
+        .q-opt { display: block; width: 100%; text-align: left; margin: 0 0 .55rem; padding: .7rem .9rem; border: 1px solid #d9d3c5; background: #fff; cursor: pointer; }
+        .q-opt:hover { background: #fff6e6; }
+        .q-opt.ok { background: #e7f6ec; border-color: #1f7a3a; }
+        .q-opt.bad { background: #fdecea; border-color: #a32020; }
+        .q-why { margin-top: .8rem; }
+        #q-next { margin-top: 1rem; }
+    </style>
+</head>
+<body class="ek-bg" data-page-id="cbs2">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="q-card" id="quiz">
+                    <p id="q-count"></p>
+                    <h1 id="q-text"></h1>
+                    <div id="q-opts"></div>
+                    <p class="q-why" id="q-why" hidden></p>
+                    <button type="button" id="q-next" hidden>Næste</button>
+                </div>
+                <p class="mt-4"><a href="0_intro.html" class="effectLinks" data-replace="Tilbage til intro"><span>Tilbage til intro</span></a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const Q = [
+            ["Hvornår starter undervisningen?", 0, ["Mandag 1. februar 2027", "Onsdag 20. januar 2027", "Mandag 8. februar 2027", "Tirsdag 9. marts 2027"], "Undervisningen starter mandag 1. februar. Introprogrammet åbner allerede 20. januar."],
+            ["Hvornår åbner introprogrammet?", 1, ["Mandag 1. februar", "Onsdag 20. januar 2027", "Torsdag 28. januar", "Fredag 28. maj"], "Introprogrammet og spørgeskemaet om mødetider åbner onsdag 20. januar."],
+            ["Hvornår afleveres ugens aktiviteter og temaprojekt?", 2, ["Tirsdag kl. 08.00", "Mandag kl. 12.00", "Fredag kl. 08.00", "Søndag kl. 23.59"], "Både individuelle aktiviteter og temaprojekt har samlet frist fredag kl. 08.00."],
+            ["Hvornår udleveres en uges opgaver normalt?", 0, ["Fredag kl. 08.00, 14 dage før fristen", "Mandag kl. 08.00 i samme uge", "Onsdag kl. 12.00", "Dagen før aflevering"], "Opgaverne udleveres fredag kl. 08.00, 14 dage før afleveringsfristen (3 uger før omkring påske)."],
+            ["Hvor stor en del af ugens opgaver løses individuelt?", 0, ["Ca. 65 %", "Ca. 35 %", "100 %", "50 %"], "Ca. 65 % er individuelle. Ca. 35 % løses i teamet."],
+            ["Hvad sker der, hvis du afleverer aktiviteten for sent?", 2, ["Den slettes", "Du får feedback med det samme", "Den vurderes ikke samtidig med de andre. Den rettes, når underviseren har tid", "Du må ikke gå til eksamen"], "Forsinkede aktiviteter samles og rettes, når underviseren har tid."],
+            ["Hvad sker der, hvis temaprojektet afleveres for sent?", 0, ["Teamet får ikke feedback på det", "I får ekstra tid til feedback", "Det tæller dobbelt", "Det bliver automatisk godkendt"], "Kun rettidige temaprojekter får feedback."],
+            ["Hvad gør underviserne med aktivitetsniveauet?", 2, ["Ingenting. Alle teams er tilfældige", "De sænker kravene til alle", "De tilpasser teams efter, hvem der løser aktiviteter", "De lukker Moodle for dem"], "Underviserne tilpasser teams efter aktivitetsniveau."],
+            ["Hvorfor er det vigtigt at lave de individuelle aktiviteter?", 1, ["De tæller som karakter på eksamen", "Så I kan deltage aktivt i temaprojektet og hjælpe teamet", "Kun fordi Moodle kræver et klik", "De er frivillige"], "Aktiviteterne øver det, temaprojektet bruger."],
+            ["Hvilket skriveprogram anbefaler vi kraftigt til dine besvarelser?", 0, ["Word (skolen har en gratis version af Office 365)", "Kun PDF", "Notesblok", "Kun Excel"], "Vi anbefaler kraftigt Word via skolens gratis Office 365. Excel kan ligge med som bilag."],
+            ["Hvornår får I feedback på en rettidig aflevering?", 2, ["Samme dag", "Inden for 7 uger", "Inden for 5 hverdage", "Der er ikke feedback"], "Feedbacken kommer inden for 5 hverdage ved rettidig aflevering."],
+            ["Er der traditionel tavleundervisning?", 1, ["Ja, hver mandag", "Nej. Uddannelsen er 100 % online uden tavleundervisning", "Kun i uge 20", "Kun til eksamen"], "I får online vejledning. Der er faste ugentlige forpligtelser."],
+            ["Hvor skal temaprojektet gemmes, mens I skriver?", 1, ["På én persons OneDrive", "På SharePoint i teamets mappe", "Kun lokalt på USB", "Som PDF i mail"], "Temaprojekterne ligger på SharePoint, så hele teamet beholder adgangen."]
+        ];
+        let i = 0, locked = false;
+        const text = document.getElementById("q-text");
+        const opts = document.getElementById("q-opts");
+        const why = document.getElementById("q-why");
+        const next = document.getElementById("q-next");
+        const count = document.getElementById("q-count");
+        function show() {
+            locked = false;
+            const q = Q[i];
+            count.textContent = "Spørgsmål " + (i + 1) + " af " + Q.length;
+            text.textContent = q[0];
+            why.hidden = true;
+            next.hidden = true;
+            opts.innerHTML = "";
+            q[2].forEach(function (label, n) {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "q-opt";
+                b.textContent = label;
+                b.addEventListener("click", function () { pick(n); });
+                opts.appendChild(b);
+            });
+        }
+        function pick(n) {
+            if (locked) return;
+            locked = true;
+            const q = Q[i];
+            Array.from(opts.children).forEach(function (b, idx) {
+                if (idx === q[1]) b.classList.add("ok");
+                else if (idx === n) b.classList.add("bad");
+            });
+            why.hidden = false;
+            why.textContent = q[3];
+            next.hidden = false;
+            next.textContent = i + 1 === Q.length ? "Start forfra" : "Næste";
+        }
+        next.addEventListener("click", function () {
+            i = i + 1 === Q.length ? 0 : i + 1;
+            show();
+        });
+        show();
+    </script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrivselsBarometer — Underviser-overblik (F27)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+    :root {
+      --bg: #FFF8EE;
+      --surface: #FFFFFF;
+      --ink: #1A1A1A;
+      --muted: #5C6268;
+      --border: #D8D1C5;
+      --border-strong: #1A1A1A;
+      --teal: #0D4F5E;
+      --good: #0D7A5F;
+      --good-bg: #EDF7F4;
+      --mid: #B87314;
+      --mid-bg: #FDF6EA;
+      --hard: #B8332A;
+      --hard-bg: #FDF0EF;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-strong);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--teal);
+      margin: 0 0 6px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+    }
+    .btn:hover { background: var(--ink); color: #FFFFFF; }
+    .btn-primary { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+    .btn-primary:hover { background: #093B46; border-color: #093B46; color: #FFFFFF; }
+
+    /* Login card */
+    .login-box {
+      max-width: 420px;
+      margin: 72px auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--teal);
+      box-shadow: 8px 8px 0 rgba(13, 79, 94, 0.12);
+      padding: 28px 26px;
+    }
+    .login-box h2 { margin: 0 0 8px; font-size: 20px; }
+    .login-box p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .login-row { display: flex; gap: 8px; }
+    .input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFDF9;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .input:focus { outline: none; border-color: var(--teal); background: #FFFFFF; }
+    .error-msg { color: var(--hard); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    /* KPI row */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 11px; height: 11px; display: inline-block; }
+
+    /* Week chart */
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(52px, 1fr));
+      gap: 6px;
+      align-items: end;
+      padding-top: 8px;
+      overflow-x: auto;
+    }
+    .w-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      padding: 8px 2px;
+      border: 1px solid transparent;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .w-col:hover { background: #FAF6EE; border-color: var(--border); }
+    .w-col.active { background: #EDF5F7; border-color: var(--teal); }
+    .w-avg {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .w-bar {
+      width: 28px;
+      height: 132px;
+      background: #F2EEE6;
+      border: 1px solid #E2DCD0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .w-seg { width: 100%; transition: height 0.25s ease; }
+    .w-seg.good { background: var(--good); }
+    .w-seg.mid { background: var(--mid); }
+    .w-seg.hard { background: var(--hard); }
+    .w-lbl { font-size: 12px; font-weight: 600; margin-top: 8px; }
+    .w-cnt { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+
+    /* Week detail strip */
+    .week-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 18px; }
+    .week-table th, .week-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #ECE6DB;
+    }
+    .week-table th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #FAF8F3;
+    }
+    .week-table tr.selected td { background: #EDF5F7; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill.good { color: var(--good); background: var(--good-bg); border-color: var(--good); }
+    .pill.mid { color: var(--mid); background: var(--mid-bg); border-color: var(--mid); }
+    .pill.hard { color: var(--hard); background: var(--hard-bg); border-color: var(--hard); }
+
+    /* Comments */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .select {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .comment-list { display: flex; flex-direction: column; gap: 10px; }
+    .comment-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      padding: 13px 16px;
+      background: #FFFDF9;
+    }
+    .comment-item.s3 { border-left-color: var(--good); }
+    .comment-item.s2 { border-left-color: var(--mid); }
+    .comment-item.s1 { border-left-color: var(--hard); }
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .comment-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .comment-body { margin: 0; font-size: 14.5px; color: var(--ink); white-space: pre-wrap; }
+    .del-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #9CA3AF;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .del-btn:hover { color: var(--hard); background: var(--hard-bg); }
+    .empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--border); font-size: 14px; }
+
+    @media (max-width: 780px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div id="login-view" class="login-box" style="display:none">
+      <p class="eyebrow">FIN Online · F27</p>
+      <h2>TrivselsBarometer — Underviser-overblik</h2>
+      <p>Indtast underviser-koden for at se ugeoversigten og de anonyme kommentarer.</p>
+      <form id="login-form" class="login-row">
+        <input id="pin-input" class="input" type="password" placeholder="Adgangskode" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Åbn</button>
+      </form>
+      <div id="login-error" class="error-msg"></div>
+    </div>
+
+    <div id="app-view" style="display:none">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Finansøkonom (online) · 1. semester F27 · Anonyme data</p>
+          <h1>TrivselsBarometer — Overblik</h1>
+        </div>
+        <div class="top-actions">
+          <a id="demo-link" class="btn" href="trivsel-demo.html" style="display:none">← Tilbage til demo</a>
+          <button id="refresh-btn" class="btn" type="button">Opdatér</button>
+          <button id="csv-btn" class="btn btn-primary" type="button">Hent CSV</button>
+        </div>
+      </header>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Trivsel uge for uge</h2>
+          <div class="legend">
+            <span class="leg-item"><span class="swatch" style="background:var(--good)"></span>God uge (3)</span>
+            <span class="leg-item"><span class="swatch" style="background:var(--mid)"></span>Blandet (2)</span>
+            <span class="leg-item"><span class="swatch" style="background:var(--hard)"></span>Dårlig uge (1)</span>
+          </div>
+        </div>
+        <div class="weeks-grid" id="weeks-grid"></div>
+        <table class="week-table" id="week-table">
+          <thead>
+            <tr>
+              <th>Uge</th>
+              <th>Svar</th>
+              <th>God uge</th>
+              <th>Blandet</th>
+              <th>Dårlig uge</th>
+              <th>Snit (1–3)</th>
+              <th>Kommentarer</th>
+            </tr>
+          </thead>
+          <tbody id="week-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="comments-heading">Anonyme kommentarer</h2>
+          <div class="filters">
+            <select id="filter-week" class="select">
+              <option value="all">Alle uger</option>
+            </select>
+            <select id="filter-score" class="select">
+              <option value="all">Alle stemninger</option>
+              <option value="3">Kun God uge</option>
+              <option value="2">Kun Blandet</option>
+              <option value="1">Kun Dårlig uge</option>
+            </select>
+          </div>
+        </div>
+        <div class="comment-list" id="comment-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var F27_WEEKS = [5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20];
+      var WEEK_TITLES = {
+        5: "Branchekendskab", 6: "Metode", 7: "Data og statistik", 8: "Spørgeskemaer",
+        9: "Regression", 10: "Renter og investering", 11: "Annuitet", 13: "Finansiering",
+        14: "Mikro", 15: "Markedsligevægt", 16: "Omkostninger", 17: "Optimering",
+        18: "Knap kapacitet", 19: "Kalkulation", 20: "Repetition"
+      };
+      var SCORE_META = {
+        3: { label: "God uge", cls: "good" },
+        2: { label: "Blandet", cls: "mid" },
+        1: { label: "Dårlig uge", cls: "hard" }
+      };
+
+      var params = new URLSearchParams(location.search);
+      var COURSE = params.get("course") || "f27";
+      var API = params.get("api") || "/api/trivsel";
+      var isLocal = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+      if (isLocal) {
+        document.getElementById("demo-link").style.display = "inline-flex";
+      }
+
+      var currentPin = params.get("pin") || sessionStorage.getItem("trivsel_pin") || "";
+      var lastData = null;
+      var selectedWeek = "all";
+
+      var loginView = document.getElementById("login-view");
+      var appView = document.getElementById("app-view");
+      var loginError = document.getElementById("login-error");
+      var pinInput = document.getElementById("pin-input");
+      var filterWeek = document.getElementById("filter-week");
+      var filterScore = document.getElementById("filter-score");
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "";
+        try {
+          return new Date(iso).toLocaleString("da-DK", {
+            day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+          });
+        } catch (e) { return iso; }
+      }
+
+      async function loadData(pin) {
+        loginError.textContent = "";
+        try {
+          var res = await fetch(API + "?course=" + encodeURIComponent(COURSE), {
+            headers: { "X-Trivsel-Pin": pin }
+          });
+          if (res.status === 401) {
+            sessionStorage.removeItem("trivsel_pin");
+            currentPin = "";
+            appView.style.display = "none";
+            loginView.style.display = "block";
+            loginError.textContent = "Forkert adgangskode — prøv igen.";
+            return;
+          }
+          var data = await res.json();
+          if (!data.ok) throw new Error(data.error || "Fejl ved hentning");
+          currentPin = pin;
+          sessionStorage.setItem("trivsel_pin", pin);
+          lastData = data;
+          loginView.style.display = "none";
+          appView.style.display = "block";
+          render(data);
+        } catch (err) {
+          loginView.style.display = "block";
+          loginError.textContent = "Kunne ikke hente data: " + err.message;
+        }
+      }
+
+      function render(data) {
+        var t = data.totals || { responses: 0, good: 0, mid: 0, hard: 0, avg: 0, comments: 0 };
+        var goodPct = t.responses ? Math.round((t.good / t.responses) * 100) : 0;
+        var hardPct = t.responses ? Math.round((t.hard / t.responses) * 100) : 0;
+
+        document.getElementById("kpis").innerHTML =
+          '<div class="kpi"><div class="kpi-label">Svar i alt</div><div class="kpi-val">' + t.responses + '</div><div class="kpi-sub">Anonyme klik i semestret</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Gennemsnit</div><div class="kpi-val">' + (t.responses ? t.avg.toFixed(2).replace(".", ",") : "–") + '</div><div class="kpi-sub">Skala 1,0 (dårlig) – 3,0 (god)</div></div>' +
+          '<div class="kpi" style="border-top-color:var(--good)"><div class="kpi-label">God uge</div><div class="kpi-val">' + goodPct + ' %</div><div class="kpi-sub">' + t.good + ' god · ' + t.mid + ' blandet · ' + t.hard + ' dårlig (' + hardPct + ' %)</div></div>' +
+          '<div class="kpi" style="border-top-color:#1A1A1A"><div class="kpi-label">Kommentarer</div><div class="kpi-val">' + t.comments + '</div><div class="kpi-sub">Frivillige beskeder fra holdet</div></div>';
+
+        var weekById = {};
+        (data.weeks || []).forEach(function (w) { weekById[w.week] = w; });
+
+        var allWeeks = F27_WEEKS.slice();
+        (data.weeks || []).forEach(function (w) {
+          if (allWeeks.indexOf(w.week) === -1) allWeeks.push(w.week);
+        });
+        allWeeks.sort(function (a, b) { return a - b; });
+
+        // Bar chart
+        document.getElementById("weeks-grid").innerHTML = allWeeks.map(function (wn) {
+          var w = weekById[wn] || { week: wn, total: 0, good: 0, mid: 0, hard: 0, avg: 0, commentCount: 0 };
+          var gH = w.total ? (w.good / w.total) * 100 : 0;
+          var mH = w.total ? (w.mid / w.total) * 100 : 0;
+          var hH = w.total ? (w.hard / w.total) * 100 : 0;
+          var isAct = String(selectedWeek) === String(wn);
+          return (
+            '<div class="w-col' + (isAct ? " active" : "") + '" data-week="' + wn + '" title="Uge ' + wn + (WEEK_TITLES[wn] ? " · " + WEEK_TITLES[wn] : "") + ' — klik for at filtrere">' +
+              '<div class="w-avg">' + (w.total ? w.avg.toFixed(1).replace(".", ",") : "–") + '</div>' +
+              '<div class="w-bar">' +
+                '<div class="w-seg hard" style="height:' + hH + '%"></div>' +
+                '<div class="w-seg mid" style="height:' + mH + '%"></div>' +
+                '<div class="w-seg good" style="height:' + gH + '%"></div>' +
+              '</div>' +
+              '<div class="w-lbl">Uge ' + wn + '</div>' +
+              '<div class="w-cnt">' + w.total + ' svar</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        document.querySelectorAll(".w-col").forEach(function (col) {
+          col.addEventListener("click", function () {
+            var wn = col.getAttribute("data-week");
+            selectedWeek = String(selectedWeek) === wn ? "all" : wn;
+            filterWeek.value = selectedWeek;
+            render(lastData);
+          });
+        });
+
+        // Table (only weeks with responses)
+        var activeWeeks = (data.weeks || []).slice().sort(function (a, b) { return b.week - a.week; });
+        document.getElementById("week-tbody").innerHTML = activeWeeks.length
+          ? activeWeeks.map(function (w) {
+              var isSel = String(selectedWeek) === String(w.week);
+              return (
+                '<tr class="' + (isSel ? "selected" : "") + '">' +
+                  '<td><strong>Uge ' + w.week + '</strong>' + (WEEK_TITLES[w.week] ? ' <span style="color:var(--muted)">· ' + esc(WEEK_TITLES[w.week]) + '</span>' : '') + '</td>' +
+                  '<td>' + w.total + '</td>' +
+                  '<td><span class="pill good">' + w.good + '</span></td>' +
+                  '<td><span class="pill mid">' + w.mid + '</span></td>' +
+                  '<td><span class="pill hard">' + w.hard + '</span></td>' +
+                  '<td><strong>' + w.avg.toFixed(2).replace(".", ",") + '</strong></td>' +
+                  '<td>' + w.commentCount + '</td>' +
+                '</tr>'
+              );
+            }).join("")
+          : '<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:18px;">Ingen svar endnu.</td></tr>';
+
+        // Week filter dropdown
+        var prevVal = selectedWeek;
+        filterWeek.innerHTML = '<option value="all">Alle uger</option>' +
+          allWeeks.map(function (wn) {
+            return '<option value="' + wn + '">Uge ' + wn + (WEEK_TITLES[wn] ? ' — ' + WEEK_TITLES[wn] : '') + '</option>';
+          }).join("");
+        filterWeek.value = prevVal;
+
+        renderComments(data.comments || []);
+      }
+
+      function renderComments(comments) {
+        var scoreF = filterScore.value;
+        var list = comments.filter(function (c) {
+          if (selectedWeek !== "all" && String(c.week) !== String(selectedWeek)) return false;
+          if (scoreF !== "all" && String(c.score) !== String(scoreF)) return false;
+          return true;
+        });
+
+        document.getElementById("comments-heading").textContent =
+          "Anonyme kommentarer (" + list.length + ")" +
+          (selectedWeek !== "all" ? " · Uge " + selectedWeek : "");
+
+        var el = document.getElementById("comment-list");
+        if (!list.length) {
+          el.innerHTML = '<div class="empty">Ingen kommentarer matcher det valgte filter.</div>';
+          return;
+        }
+
+        el.innerHTML = list.map(function (c) {
+          var sm = SCORE_META[c.score] || SCORE_META[2];
+          return (
+            '<article class="comment-item s' + c.score + '">' +
+              '<div class="comment-meta">' +
+                '<div class="comment-meta-left">' +
+                  '<span class="pill ' + sm.cls + '">' + sm.label + '</span>' +
+                  '<strong>Uge ' + c.week + '</strong>' +
+                  '<span>· ' + esc(formatDate(c.createdAt)) + '</span>' +
+                '</div>' +
+                '<button class="del-btn" data-key="' + esc(c.key) + '" title="Slet denne besvarelse">Slet</button>' +
+              '</div>' +
+              '<p class="comment-body">' + esc(c.comment) + '</p>' +
+            '</article>'
+          );
+        }).join("");
+
+        el.querySelectorAll(".del-btn").forEach(function (btn) {
+          btn.addEventListener("click", async function () {
+            var key = btn.getAttribute("data-key");
+            if (!key || !confirm("Slet denne besvarelse permanent?")) return;
+            await fetch(API + "?key=" + encodeURIComponent(key), {
+              method: "DELETE",
+              headers: { "X-Trivsel-Pin": currentPin }
+            });
+            loadData(currentPin);
+          });
+        });
+      }
+
+      document.getElementById("login-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        loadData(pinInput.value.trim());
+      });
+
+      document.getElementById("refresh-btn").addEventListener("click", function () {
+        if (currentPin) loadData(currentPin);
+      });
+
+      filterWeek.addEventListener("change", function () {
+        selectedWeek = filterWeek.value;
+        if (lastData) render(lastData);
+      });
+
+      filterScore.addEventListener("change", function () {
+        if (lastData) renderComments(lastData.comments || []);
+      });
+
+      document.getElementById("csv-btn").addEventListener("click", function () {
+        if (!lastData) return;
+        var rows = [["Uge", "Svar", "God uge", "Blandet", "Dårlig uge", "Gennemsnit", "Kommentarer"]];
+        (lastData.weeks || []).forEach(function (w) {
+          rows.push([w.week, w.total, w.good, w.mid, w.hard, w.avg, w.commentCount]);
+        });
+        rows.push([]);
+        rows.push(["Uge", "Stemning", "Tidspunkt", "Anonym kommentar"]);
+        (lastData.comments || []).forEach(function (c) {
+          rows.push([c.week, (SCORE_META[c.score] || {}).label || c.score, c.createdAt, c.comment]);
+        });
+        var csv = "\uFEFF" + rows.map(function (r) {
+          return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(";");
+        }).join("\r\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "trivselsbarometer-" + COURSE + ".csv";
+        a.click();
+      });
+
+      if (currentPin) {
+        loadData(currentPin);
+      } else {
+        loginView.style.display = "block";
+        pinInput.focus();
+      }
+    })();
+  </script>
+</body>
+</html>

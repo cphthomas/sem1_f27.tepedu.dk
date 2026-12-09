@@ -1,3 +1,7 @@
 [build]
-  command = "mkdir -p .publish && rsync -a --exclude '.git' --exclude '.publish' --exclude '.netlify' --exclude 'images' --exclude 'moodle' --exclude '.DS_Store' ./ .publish/"
+  command = "mkdir -p .publish && rsync -a --exclude '.git' --exclude '.publish' --exclude '.netlify' --exclude 'netlify' --exclude 'node_modules' --exclude 'package.json' --exclude 'package-lock.json' --exclude 'images' --exclude 'moodle' --exclude 'trivsel-demo.html' --exclude '.DS_Store' ./ .publish/"
   publish = ".publish"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

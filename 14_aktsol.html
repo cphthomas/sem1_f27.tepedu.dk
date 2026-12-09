@@ -11,27 +11,197 @@
 <body data-page-id="cbs2">
     <div class="container py-5">
         <div class="row">
-            <div class="col-lg-7 mx-auto">
+            <div class="col-lg-10 mx-auto">
                 <ul class="timeline">
                     <li class="timeline-item bg-white ml-3 p-4 shadow">
                         <div class="timeline-arrow"></div>
                         <h2>Aktivitet – Kalkulation og ABC<br>LØSNINGSFORSLAG</h2>
+                        <p>NovaTech, produktet Nova. VE er 40 kr. Faste omkostninger er 120.000 kr. pr. måned ved en forventet afsætning på 3.000 stk. ABC-tallene gælder en periode med 9.000 maskintimer, 200 ordrer og 6.000 stk.</p>
                     </li>
+
                     <li class="timeline-item bg-white ml-3 p-4 shadow">
                         <div class="timeline-arrow"></div>
-                        <ol type="A">
-                            <li>Pris = 40 + 25 = <b>65 kr.</b></li>
-                            <hr>
-                            <li>FE = 120.000 / 3.000 = <b>40 kr.</b> TE = 40 + 40 = <b>80 kr.</b></li>
-                            <hr>
-                            <li>Pris = 80 · 1,20 = <b>96 kr.</b></li>
-                            <hr>
-                            <li>Maskiner: 180.000 / 9.000 = <b>20 kr./time</b>. Ordre: 40.000 / 200 = <b>200 kr./ordre</b>. Pakning: 30.000 / 6.000 = <b>5 kr./stk.</b></li>
-                            <hr>
-                            <li>ABC-tillæg = 0,5·20 + 0,1·200 + 5 = 10 + 20 + 5 = <b>35 kr.</b> Kostpris = 40 + 35 = <b>75 kr.</b></li>
-                            <hr>
-                            <li>ABC fordeler omkostninger efter faktisk ressourcetræk (timer, ordrer, pakning). Den er bedre, når ordrer er små, og maskinforbruget varierer. Bidragskalkulation er bedst til kortsigtede ordrebeslutninger. Fordelingskalkulation er grov, fordi FO fordeles jævnt pr. stk.</li>
-                        </ol>
+                        <h3>A. Bidragskalkulation</h3>
+                        <p>Prisen sættes som de variable enhedsomkostninger plus det dækningsbidrag, ledelsen vil have pr. stk. De faste omkostninger indgår ikke.</p>
+                        <p>40 + 25 = <b style="color:#006400;">65 kr.</b></p>
+                    </li>
+
+                    <li class="timeline-item bg-white ml-3 p-4 shadow">
+                        <div class="timeline-arrow"></div>
+                        <h3>B. FE og TE ved 3.000 stk.</h3>
+                        <p>FE = faste omkostninger / forventet afsætning = 120.000 / 3.000 = <b>40 kr.</b></p>
+                        <p>TE = VE + FE = 40 + 40 = <b style="color:#006400;">80 kr.</b></p>
+                        <p>De 40 kr. i FE gælder kun, hvis der faktisk afsættes 3.000 stk. Ved en anden mængde er FE en anden, fordi de samme 120.000 kr. fordeles på færre eller flere stk.</p>
+                    </li>
+
+                    <li class="timeline-item bg-white ml-3 p-4 shadow">
+                        <div class="timeline-arrow"></div>
+                        <h3>C. Fordelingskalkulation</h3>
+                        <p>Full cost tager TE og lægger det ønskede overskudstillæg på. Tillægget er 20 % af TE.</p>
+                        <p>80 · 1,20 = <b style="color:#006400;">96 kr.</b></p>
+                        <p>De 16 kr. i tillæg er 20 % af 80. Prisen dækker både de variable 40 kr., de fordelte faste 40 kr. og et overskud på 16 kr., hvis afsætningen bliver 3.000 stk.</p>
+                    </li>
+
+                    <li class="timeline-item bg-white ml-3 p-4 shadow">
+                        <div class="timeline-arrow"></div>
+                        <h3>D. Sats pr. cost driver</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered table-hover">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Aktivitet</th>
+                                        <th class="text-right">Omkostning</th>
+                                        <th class="text-right">Mængde</th>
+                                        <th class="text-right">Sats</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Maskiner</td>
+                                        <td class="text-right">180.000</td>
+                                        <td class="text-right">9.000 timer</td>
+                                        <td class="text-right">180.000 / 9.000 = <b>20 kr./time</b></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ordrehåndtering</td>
+                                        <td class="text-right">40.000</td>
+                                        <td class="text-right">200 ordrer</td>
+                                        <td class="text-right">40.000 / 200 = <b>200 kr./ordre</b></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pakning</td>
+                                        <td class="text-right">30.000</td>
+                                        <td class="text-right">6.000 stk.</td>
+                                        <td class="text-right">30.000 / 6.000 = <b>5 kr./stk.</b></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item bg-white ml-3 p-4 shadow">
+                        <div class="timeline-arrow"></div>
+                        <h3>E. ABC-tillæg og kostpris ved ordrer à 10 stk.</h3>
+                        <p>Nova trækker 0,5 maskintime, 0,1 ordre (én ordre pr. 10 stk.) og 1 pakning.</p>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered table-hover">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Aktivitet</th>
+                                        <th class="text-right">Træk pr. stk.</th>
+                                        <th class="text-right">Sats</th>
+                                        <th class="text-right">Kr. pr. stk.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Maskiner</td>
+                                        <td class="text-right">0,5 time</td>
+                                        <td class="text-right">20</td>
+                                        <td class="text-right">10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ordrehåndtering</td>
+                                        <td class="text-right">0,1 ordre</td>
+                                        <td class="text-right">200</td>
+                                        <td class="text-right">20</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pakning</td>
+                                        <td class="text-right">1 stk.</td>
+                                        <td class="text-right">5</td>
+                                        <td class="text-right">5</td>
+                                    </tr>
+                                    <tr class="font-weight-bold" style="background:#d9ead3;">
+                                        <td>ABC-tillæg</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-right" style="color:#006400;">35</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Kostpris = VE + ABC-tillæg = 40 + 35 = <b style="color:#006400;">75 kr.</b></p>
+                    </li>
+
+                    <li class="timeline-item bg-white ml-3 p-4 shadow">
+                        <div class="timeline-arrow"></div>
+                        <h3>F. De tre tal ved siden af hinanden</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered table-hover">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Metode</th>
+                                        <th class="text-right">Kr. pr. stk.</th>
+                                        <th>Hvad tallet er</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Bidragskalkulation</td>
+                                        <td class="text-right">65</td>
+                                        <td>En pris: VE 40 + ønsket DB 25. De faste omkostninger er ikke med.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fordelingskalkulation</td>
+                                        <td class="text-right">96</td>
+                                        <td>En pris: TE 80 + 20 %. De faste omkostninger er fordelt med det samme beløb pr. stk.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ABC-kostpris</td>
+                                        <td class="text-right">75</td>
+                                        <td>En kostpris, ikke en salgspris: VE 40 + det træk, netop Nova lægger på timer, ordrer og pakning.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Bidragskalkulationen er den, der dur til en kortsigtet ordre: dækker prisen de variable omkostninger og giver et bidrag. Fordelingskalkulationen lægger de faste omkostninger fladt ud pr. stk. Den kan ikke se, at en lille ordre trækker lige så hårdt på ordrehåndteringen som en stor, eller at to produkter kan bruge forskelligt antal maskintimer.</p>
+                        <p>ABC fordeler efter det træk, produktet faktisk lægger. Den er det bedre grundlag, når ordrerne er små og maskinforbruget varierer, fordi de to ting netop er cost drivers i tabellen. Den siger ikke, hvad salgsprisen skal være. Den siger, hvad stykket trækker af omkostninger.</p>
+                    </li>
+
+                    <li class="timeline-item bg-white ml-3 p-4 shadow">
+                        <div class="timeline-arrow"></div>
+                        <h3>G. Ordrer à 2 stk. i stedet for 10</h3>
+                        <p>Maskintid og pakning er de samme. Ordretrækket bliver 1 / 2 = 0,5 ordre pr. stk.</p>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered table-hover">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th></th>
+                                        <th class="text-right">Ordrer à 10</th>
+                                        <th class="text-right">Ordrer à 2</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Maskiner</td>
+                                        <td class="text-right">0,5 · 20 = 10</td>
+                                        <td class="text-right">0,5 · 20 = 10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ordrehåndtering</td>
+                                        <td class="text-right">0,1 · 200 = 20</td>
+                                        <td class="text-right">0,5 · 200 = 100</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pakning</td>
+                                        <td class="text-right">5</td>
+                                        <td class="text-right">5</td>
+                                    </tr>
+                                    <tr class="font-weight-bold">
+                                        <td>ABC-tillæg</td>
+                                        <td class="text-right">35</td>
+                                        <td class="text-right">115</td>
+                                    </tr>
+                                    <tr class="font-weight-bold" style="background:#d9ead3;">
+                                        <td>ABC-kostpris (VE 40 + tillæg)</td>
+                                        <td class="text-right">75</td>
+                                        <td class="text-right" style="color:#006400;">155</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Forskellen er 80 kr. pr. stk., og den ligger kun i ordrehåndteringen: (0,5 − 0,1) · 200 = 80. Fordelingskalkulationen bliver ved 80 kr. i TE og 96 kr. i pris, fordi den ikke kan se ordrens størrelse. Bidragskalkulationen bliver ved 65 kr. ABC-kostprisen går fra 75 til 155 kr., når den samme vare sælges i små ordrer.</p>
                     </li>
                 </ul>
             </div>

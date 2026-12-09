@@ -3,3 +3,6 @@
 .publish/
 images/
 moodle/
+pdfs/
+
+node_modules/
