@@ -28,7 +28,7 @@
       file: 'intro-forloeb.html',
       short: '4 semestre',
       title: '3. De 4 semestre, uge-rytme & eksamen',
-      desc: 'Fag, fast uge-rytme, OLA, valgfag, praktik og hvordan eksamen fungerer.'
+      desc: 'Fag, 14-dages fredag→fredag uge-rytme, valgfag, praktik og hvordan eksamen fungerer.'
     },
     {
       num: 4,
@@ -58,8 +58,8 @@
     {
       id: 'quiz1',
       badge: 'QUIZ 1',
-      title: '1. semester — uge-rytme, filnavne, OLA & eksamen',
-      desc: 'Test dig selv på ugens faste rytme, filnavne og OLA.',
+      title: '1. semester — uge-rytme, filnavne, afleveringer & eksamen',
+      desc: 'Test dig selv på ugens faste rytme, filnavne og eksamenskrav.',
       url: 'https://online.cphbusiness.dk/mod/quiz/view.php?id=12255'
     },
     {
@@ -86,8 +86,8 @@
     {
       id: 'survey',
       badge: 'SPØRGESKEMA',
-      title: 'Spørgeskema om tider til teamsamarbejde',
-      desc: 'Vælg hvornår du bedst kan mødes, så vi kan danne dit team.',
+      title: 'Spørgeskema om tider til teamsamarbejde (frist 27. jan.)',
+      desc: 'Svar senest onsdag 27. januar 2027, så dit team er på plads inden uge 5.',
       url: 'https://online.cphbusiness.dk/mod/questionnaire/view.php?id=12053',
       wide: true
     }

@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a2540'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23facc15' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23facc15'%3EEK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -41,7 +41,7 @@
       height: 100%;
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -211,7 +211,7 @@
       border: 1px solid #e5e7eb;
       background: #ffffff;
       color: #444444;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
@@ -765,7 +765,7 @@
         <span class="ek-badge">EK</span>
         <div class="title-group">
           <h1 class="main-title">Semesterkalender <mark>2027</mark></h1>
-          <span class="meta-inline">Finansøkonom (online) · 1. sem. · 15 uger · 3 OLA · Påske uge 12 · Mundtlig 21.–22. jun</span>
+          <span class="meta-inline">Finansøkonom (online) · 1. sem. · 15 uger (fre→fre) · Påske uge 12 · Mundtlig 21.–22. jun</span>
         </div>
       </div>
       <div class="top-actions">
@@ -786,9 +786,9 @@
     <nav class="legend-bar" aria-label="Filtrér kalender">
       <div class="legend-filters">
         <button class="filter-btn is-active" data-filter="all" type="button">Alle</button>
-        <button class="filter-btn" data-filter="thu" type="button"><span class="swatch sw-thu"></span>Torsdag 08.00 (Aktiviteter + ny tile)</button>
-        <button class="filter-btn" data-filter="tue" type="button"><span class="swatch sw-tue"></span>Tirsdag 08.00 (Temaprojekt)</button>
-        <button class="filter-btn" data-filter="ola" type="button"><span class="swatch sw-ola"></span>OLA-hæfter</button>
+        <button class="filter-btn" data-filter="thu" type="button"><span class="swatch sw-thu"></span>Fredag 08.00 (Aflevering: Akt. + Tema)</button>
+        <button class="filter-btn" data-filter="tue" type="button"><span class="swatch sw-tue"></span>Udlevering (14 dage før)</button>
+        <button class="filter-btn" data-filter="ola" type="button"><span class="swatch sw-ola"></span>Studiegruppe &amp; Intro</button>
         <button class="filter-btn" data-filter="exam" type="button"><span class="swatch sw-exam"></span>Eksamen &amp; WISEflow</button>
         <button class="filter-btn" data-filter="hol" type="button"><span class="swatch sw-hol"></span>Opstart, Påske &amp; helligdage</button>
       </div>
@@ -827,109 +827,86 @@
         { cat: 'hol', tag: 'Nytår', title: 'Nytårsdag', time: 'Helligdag', allDay: true, desc: 'Offentlig helligdag.' }
       ],
       '2027-01-20': [
-        { cat: 'hol', tag: 'INTRO', title: 'Introprogrammet åbner på Moodle', time: 'Uge 3', allDay: true, topic: 'Opstart & studieteknik', desc: 'Introprogrammet og spørgeskemaet om mødetider åbner.' }
+        { cat: 'ola', tag: 'INTRO', title: 'Introprogrammet åbner på Moodle', time: 'Uge 3', allDay: true, topic: 'Opstart & studieteknik', desc: 'Introprogrammet og spørgeskemaet om mødetider åbner på Moodle.' }
+      ],
+      '2027-01-22': [
+        { cat: 'tue', tag: 'ÅBNER U5', title: 'Uge 5 udleveres (14 dage før)', time: 'kl. 08.00', hour: 8, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Aktiviteter og temaprojekt for uge 5 udleveres kl. 08.00 (frist fre 5. feb kl. 08.00).' }
+      ],
+      '2027-01-27': [
+        { cat: 'ola', tag: '★ TEAMS', title: 'Frist: Valg af studiegruppe (mødetider)', time: 'Senest 27/1', allDay: true, topic: 'Spørgeskema i Moodle', desc: 'Besvar spørgeskemaet om tider til teamsamarbejde i Moodle senest onsdag 27. januar, så studiegrupperne er klar til uge 5.' }
+      ],
+      '2027-01-29': [
+        { cat: 'tue', tag: 'ÅBNER U6', title: 'Uge 6 udleveres (14 dage før)', time: 'kl. 08.00', hour: 8, studyWeek: 2, topic: STUDY_WEEKS[6].topic, desc: 'Aktiviteter og temaprojekt for uge 6 udleveres kl. 08.00 (frist fre 12. feb kl. 08.00).' }
       ],
       '2027-02-01': [
-        { cat: 'hol', tag: 'START', title: 'Undervisningen starter (Uge 5)', time: 'Mandag', allDay: true, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Studieuge 1 af 15 starter på Moodle.' }
+        { cat: 'hol', tag: 'START', title: 'Undervisningen starter (Uge 5)', time: 'Mandag', allDay: true, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Studieuge 1 af 15 starter. Uge 5 har været åben siden 22. januar.' }
       ],
-      '2027-02-04': [
-        { cat: 'thu', tag: 'TOR U5', title: 'Aktiviteter uge 5 + Uge 6 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Individuel aflevering for uge 5. Næste uges tile (uge 6) frigives samtidig.' }
+      '2027-02-05': [
+        { cat: 'thu', tag: 'FRE U5', title: 'Aflevering uge 5 (Akt. + Tema) · Uge 7 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Både individuelle aktiviteter og temaprojekt for uge 5 afleveres kl. 08.00. Samtidig udleveres uge 7 (14 dage før).' }
       ],
-      '2027-02-09': [
-        { cat: 'tue', tag: 'TP U5', title: 'Temaprojekt uge 5 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Teamaflevering af temaprojekt fra uge 5 + TrivselsBarometer.' }
+      '2027-02-12': [
+        { cat: 'thu', tag: 'FRE U6', title: 'Aflevering uge 6 (Akt. + Tema) · Uge 8 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 2, topic: STUDY_WEEKS[6].topic, desc: 'Aktiviteter og temaprojekt for uge 6 afleveres kl. 08.00. Samtidig udleveres uge 8 (14 dage før).' }
       ],
-      '2027-02-11': [
-        { cat: 'thu', tag: 'TOR U6', title: 'Aktiviteter uge 6 + Uge 7 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 2, topic: STUDY_WEEKS[6].topic, desc: 'Individuel aflevering for uge 6. Uge 7-tilen åbner samtidig.' }
+      '2027-02-17': [
+        { cat: 'exam', tag: 'SSP 1', title: 'Studiestartsprøve, 1. forsøg', time: 'kl. 09.00–10.00', hour: 9, studyWeek: 3, topic: 'Branchekendskab og metode', desc: 'Online multiple choice i WISEflow. Pensum er uge 5 og 6. 22 af 25 rigtige for at bestå.' }
       ],
-      '2027-02-16': [
-        { cat: 'tue', tag: 'TP U6', title: 'Temaprojekt uge 6 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 2, topic: STUDY_WEEKS[6].topic, desc: 'Teamaflevering af temaprojekt fra uge 6 + TrivselsBarometer.' }
-      ],
-      '2027-02-18': [
-        { cat: 'thu', tag: 'TOR U7', title: 'Aktiviteter uge 7 + Uge 8 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 3, topic: STUDY_WEEKS[7].topic, desc: 'Individuel aflevering for uge 7. Uge 8-tilen åbner samtidig.' }
+      '2027-02-19': [
+        { cat: 'thu', tag: 'FRE U7', title: 'Aflevering uge 7 (Akt. + Tema) · Uge 9 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 3, topic: STUDY_WEEKS[7].topic, desc: 'Aktiviteter og temaprojekt for uge 7 afleveres kl. 08.00. Samtidig udleveres uge 9 (14 dage før).' }
       ],
       '2027-02-23': [
-        { cat: 'tue', tag: 'TP U7', title: 'Temaprojekt uge 7 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 3, topic: STUDY_WEEKS[7].topic, desc: 'Teamaflevering af temaprojekt fra uge 7 + TrivselsBarometer.' }
+        { cat: 'exam', tag: 'SSP 2', title: 'Studiestartsprøve, 2. forsøg', time: 'kl. 09.00–10.00', hour: 9, studyWeek: 4, topic: 'Branchekendskab, metode og statistik', desc: 'Andet forsøg i WISEflow. Pensum er uge 5, 6 og 7. Kun for dem, der ikke bestod første forsøg.' }
       ],
-      '2027-02-25': [
-        { cat: 'thu', tag: 'TOR U8', title: 'Aktiviteter uge 8 + Uge 9 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 4, topic: STUDY_WEEKS[8].topic, desc: 'Individuel aflevering for uge 8. Uge 9-tilen åbner samtidig.' }
+      '2027-02-26': [
+        { cat: 'thu', tag: 'FRE U8', title: 'Aflevering uge 8 (Akt. + Tema) · Uge 10 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 4, topic: STUDY_WEEKS[8].topic, desc: 'Aktiviteter og temaprojekt for uge 8 afleveres kl. 08.00. Samtidig udleveres uge 10 (14 dage før).' }
       ],
-      '2027-03-02': [
-        { cat: 'tue', tag: 'TP U8', title: 'Temaprojekt uge 8 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 4, topic: STUDY_WEEKS[8].topic, desc: 'Teamaflevering af temaprojekt fra uge 8 + TrivselsBarometer.' }
+      '2027-03-05': [
+        { cat: 'thu', tag: 'FRE U9', title: 'Aflevering uge 9 (Akt. + Tema) · Uge 11 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 5, topic: STUDY_WEEKS[9].topic, desc: 'Aktiviteter og temaprojekt for uge 9 afleveres kl. 08.00. Samtidig udleveres uge 11 (14 dage før).' }
       ],
-      '2027-03-04': [
-        { cat: 'thu', tag: 'TOR U9', title: 'Aktiviteter uge 9 + Uge 10 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 5, topic: STUDY_WEEKS[9].topic, desc: 'Individuel aflevering for uge 9. Uge 10-tilen åbner samtidig.' }
+      '2027-03-12': [
+        { cat: 'thu', tag: 'FRE U10', title: 'Aflevering uge 10 (Akt. + Tema)', time: 'kl. 08.00', hour: 8, studyWeek: 6, topic: STUDY_WEEKS[10].topic, desc: 'Aktiviteter og temaprojekt for uge 10 afleveres kl. 08.00.' }
       ],
-      '2027-03-09': [
-        { cat: 'ola', tag: '★ OLA 1', title: 'OLA-hæfte 1 (Uge 5–8)', time: 'kl. 08.00', hour: 8, studyWeek: 5, topic: 'Obligatorisk milepæl · Studieuge 1–4', desc: 'Samling af rettede temaprojekter fra uge 5–8 (Finanssektoren, metode, statistik og hypotesetest).' },
-        { cat: 'tue', tag: 'TP U9', title: 'Temaprojekt uge 9 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 5, topic: STUDY_WEEKS[9].topic, desc: 'Teamaflevering af temaprojekt fra uge 9 + TrivselsBarometer.' }
-      ],
-      '2027-03-11': [
-        { cat: 'thu', tag: 'TOR U10', title: 'Aktiviteter uge 10 + Uge 11 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 6, topic: STUDY_WEEKS[10].topic, desc: 'Individuel aflevering for uge 10. Uge 11-tilen åbner samtidig.' }
-      ],
-      '2027-03-16': [
-        { cat: 'tue', tag: 'TP U10', title: 'Temaprojekt uge 10 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 6, topic: STUDY_WEEKS[10].topic, desc: 'Teamaflevering af temaprojekt fra uge 10 + TrivselsBarometer.' }
-      ],
-      '2027-03-18': [
-        { cat: 'thu', tag: 'TOR U11', title: 'Aktiviteter uge 11 + Uge 13 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 7, topic: STUDY_WEEKS[11].topic, desc: 'Individuel aflevering for uge 11. Materialet til uge 13 (efter påske) frigives samtidig.' }
+      '2027-03-19': [
+        { cat: 'thu', tag: 'FRE U11', title: 'Aflevering uge 11 (Akt. + Tema) · Uge 13 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 7, topic: STUDY_WEEKS[11].topic, desc: 'Aktiviteter og temaprojekt for uge 11 afleveres kl. 08.00. Samtidig udleveres uge 13 (efter påske).' }
       ],
       '2027-03-22': [
-        { cat: 'hol', tag: 'PÅSKE', title: 'Påskeferie — Uge 12 (22.–28. marts)', time: 'Fri uge', allDay: true, endDate: '2027-03-29', topic: 'Tæller ikke med i de 15 uger', desc: 'Fri hele uge 12. Temaprojekt for uge 11 er rykket til tirsdag 30. marts kl. 08.00.' }
+        { cat: 'hol', tag: 'PÅSKE', title: 'Påskeferie — Uge 12 (22.–28. marts)', time: 'Fri uge', allDay: true, endDate: '2027-03-29', topic: 'Tæller ikke med i de 15 uger', desc: 'Fri hele uge 12. Ingen aflevering i påskeugen.' }
       ],
       '2027-03-25': [
         { cat: 'hol', tag: 'Skærtor.', title: 'Skærtorsdag (Påskeferie)', time: 'Helligdag', skipIcs: true, desc: 'Del af påskeferien i uge 12.' }
       ],
       '2027-03-26': [
-        { cat: 'hol', tag: 'Langfre.', title: 'Langfredag (Påskeferie)', time: 'Helligdag', skipIcs: true, desc: 'Del af påskeferien i uge 12.' }
+        { cat: 'hol', tag: 'Langfre.', title: 'Langfredag (Påskeferie)', time: 'Helligdag', skipIcs: true, desc: 'Del af påskeferien i uge 12.' },
+        { cat: 'tue', tag: 'ÅBNER U14', title: 'Uge 14 udleveres (14 dage før)', time: 'kl. 08.00', hour: 8, studyWeek: 9, topic: STUDY_WEEKS[14].topic, desc: 'Aktiviteter og temaprojekt for uge 14 åbner automatisk kl. 08.00 (frist fre 9. april).' }
       ],
       '2027-03-28': [
         { cat: 'hol', tag: 'Påske', title: 'Påskedag (Påskeferie)', time: 'Helligdag', skipIcs: true, desc: 'Sidste dag i påskeferien uge 12.' }
       ],
       '2027-03-29': [
-        { cat: 'hol', tag: '2. påske', title: '2. påskedag · Uge 13 starter', time: 'Helligdag', skipIcs: true, studyWeek: 8, topic: STUDY_WEEKS[13].topic, desc: 'Studieuge 8 af 15 starter — materialet har været åbent siden 18. marts.' }
+        { cat: 'hol', tag: '2. påske', title: '2. påskedag · Uge 13 starter', time: 'Helligdag', skipIcs: true, studyWeek: 8, topic: STUDY_WEEKS[13].topic, desc: 'Studieuge 8 af 15 starter — materialet har været åbent siden 19. marts.' }
       ],
-      '2027-03-30': [
-        { cat: 'tue', tag: 'TP U11', title: 'Temaprojekt uge 11 (Rykket)', time: 'kl. 08.00', hour: 8, studyWeek: 7, topic: STUDY_WEEKS[11].topic, desc: 'Temaprojekt for uge 11, rykket til tirsdag efter påske + TrivselsBarometer.' }
+      '2027-04-02': [
+        { cat: 'thu', tag: 'FRE U13', title: 'Aflevering uge 13 (Akt. + Tema) · Uge 15 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 8, topic: STUDY_WEEKS[13].topic, desc: 'Aktiviteter og temaprojekt for uge 13 afleveres kl. 08.00. Samtidig udleveres uge 15 (14 dage før).' }
       ],
-      '2027-04-01': [
-        { cat: 'thu', tag: 'TOR U13', title: 'Aktiviteter uge 13 + Uge 14 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 8, topic: STUDY_WEEKS[13].topic, desc: 'Individuel aflevering for uge 13. Uge 14-tilen åbner samtidig.' }
+      '2027-04-09': [
+        { cat: 'thu', tag: 'FRE U14', title: 'Aflevering uge 14 (Akt. + Tema) · Uge 16 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 9, topic: STUDY_WEEKS[14].topic, desc: 'Aktiviteter og temaprojekt for uge 14 afleveres kl. 08.00. Samtidig udleveres uge 16 (14 dage før).' }
       ],
-      '2027-04-06': [
-        { cat: 'tue', tag: 'TP U13', title: 'Temaprojekt uge 13 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 8, topic: STUDY_WEEKS[13].topic, desc: 'Teamaflevering af temaprojekt fra uge 13 + TrivselsBarometer.' }
+      '2027-04-16': [
+        { cat: 'thu', tag: 'FRE U15', title: 'Aflevering uge 15 (Akt. + Tema) · Uge 17 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 10, topic: STUDY_WEEKS[15].topic, desc: 'Aktiviteter og temaprojekt for uge 15 afleveres kl. 08.00. Samtidig udleveres uge 17 (14 dage før).' }
       ],
-      '2027-04-08': [
-        { cat: 'thu', tag: 'TOR U14', title: 'Aktiviteter uge 14 + Uge 15 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 9, topic: STUDY_WEEKS[14].topic, desc: 'Individuel aflevering for uge 14. Uge 15-tilen åbner samtidig.' }
+      '2027-04-23': [
+        { cat: 'thu', tag: 'FRE U16', title: 'Aflevering uge 16 (Akt. + Tema) · Uge 18 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 11, topic: STUDY_WEEKS[16].topic, desc: 'Aktiviteter og temaprojekt for uge 16 afleveres kl. 08.00. Samtidig udleveres uge 18 (14 dage før).' }
       ],
-      '2027-04-13': [
-        { cat: 'tue', tag: 'TP U14', title: 'Temaprojekt uge 14 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 9, topic: STUDY_WEEKS[14].topic, desc: 'Teamaflevering af temaprojekt fra uge 14 + TrivselsBarometer.' }
-      ],
-      '2027-04-15': [
-        { cat: 'thu', tag: 'TOR U15', title: 'Aktiviteter uge 15 + Uge 16 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 10, topic: STUDY_WEEKS[15].topic, desc: 'Individuel aflevering for uge 15. Uge 16-tilen åbner samtidig.' }
-      ],
-      '2027-04-20': [
-        { cat: 'tue', tag: 'TP U15', title: 'Temaprojekt uge 15 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 10, topic: STUDY_WEEKS[15].topic, desc: 'Teamaflevering af temaprojekt fra uge 15 + TrivselsBarometer.' }
-      ],
-      '2027-04-22': [
-        { cat: 'thu', tag: 'TOR U16', title: 'Aktiviteter uge 16 + Uge 17 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 11, topic: STUDY_WEEKS[16].topic, desc: 'Individuel aflevering for uge 16. Uge 17-tilen åbner samtidig.' }
-      ],
-      '2027-04-27': [
-        { cat: 'tue', tag: 'TP U16', title: 'Temaprojekt uge 16 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 11, topic: STUDY_WEEKS[16].topic, desc: 'Teamaflevering af temaprojekt fra uge 16 + TrivselsBarometer.' }
-      ],
-      '2027-04-29': [
-        { cat: 'thu', tag: 'TOR U17', title: 'Aktiviteter uge 17 + Uge 18 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 12, topic: STUDY_WEEKS[17].topic, desc: 'Individuel aflevering for uge 17. Uge 18-tilen åbner samtidig.' }
-      ],
-      '2027-05-04': [
-        { cat: 'ola', tag: '★ OLA 2', title: 'OLA-hæfte 2 (Uge 9–11 & 13–16)', time: 'kl. 08.00', hour: 8, studyWeek: 12, topic: 'Obligatorisk milepæl · Studieuge 5–11', desc: 'Samling af rettede temaprojekter for de syv uger 9–11 og 13–16.' },
-        { cat: 'tue', tag: 'TP U17', title: 'Temaprojekt uge 17 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 12, topic: STUDY_WEEKS[17].topic, desc: 'Teamaflevering af temaprojekt fra uge 17 + TrivselsBarometer.' }
+      '2027-04-30': [
+        { cat: 'thu', tag: 'FRE U17', title: 'Aflevering uge 17 (Akt. + Tema) · Uge 19 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 12, topic: STUDY_WEEKS[17].topic, desc: 'Aktiviteter og temaprojekt for uge 17 afleveres kl. 08.00. Samtidig udleveres uge 19 (14 dage før).' }
       ],
       '2027-05-06': [
-        { cat: 'thu', tag: 'TOR U18', title: 'Aktiviteter uge 18 + Uge 19 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 13, topic: STUDY_WEEKS[18].topic, desc: 'Individuel aflevering for uge 18. Bemærk: Kristi Himmelfartsdag — aflevér gerne onsdag.' },
         { cat: 'hol', tag: 'Kr. Him.', title: 'Kristi Himmelfartsdag', time: 'Helligdag', skipIcs: true, desc: 'Offentlig helligdag.' }
       ],
-      '2027-05-11': [
-        { cat: 'tue', tag: 'TP U18', title: 'Temaprojekt uge 18 (Team)', time: 'kl. 08.00', hour: 8, studyWeek: 13, topic: STUDY_WEEKS[18].topic, desc: 'Teamaflevering af temaprojekt fra uge 18 + TrivselsBarometer.' }
+      '2027-05-07': [
+        { cat: 'thu', tag: 'FRE U18', title: 'Aflevering uge 18 (Akt. + Tema) · Uge 20 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 13, topic: STUDY_WEEKS[18].topic, desc: 'Aktiviteter og temaprojekt for uge 18 afleveres kl. 08.00. Samtidig udleveres uge 20 (Repetition).' }
       ],
-      '2027-05-13': [
-        { cat: 'thu', tag: 'TOR U19', title: 'Aktiviteter uge 19 + Uge 20 åbner', time: 'kl. 08.00', hour: 8, studyWeek: 14, topic: STUDY_WEEKS[19].topic, desc: 'Individuel aflevering for uge 19. Uge 20 (Repetition) åbner samtidig.' }
+      '2027-05-14': [
+        { cat: 'thu', tag: 'FRE U19', title: 'Aflevering uge 19 (Akt. + Tema)', time: 'kl. 08.00', hour: 8, studyWeek: 14, topic: STUDY_WEEKS[19].topic, desc: 'Aktiviteter og temaprojekt for uge 19 afleveres kl. 08.00.' }
       ],
       '2027-05-16': [
         { cat: 'hol', tag: 'Pinse', title: 'Pinsedag', time: 'Helligdag', skipIcs: true, desc: 'Offentlig helligdag.' }
@@ -938,17 +915,10 @@
         { cat: 'hol', tag: '2. pinse', title: '2. pinsedag', time: 'Helligdag', skipIcs: true, desc: 'Offentlig helligdag.' }
       ],
       '2027-05-18': [
-        { cat: 'exam', tag: 'UDLEVERING', title: 'Udlevering af eksamensopgaven', time: 'kl. 08.00', hour: 8, studyWeek: 15, topic: '1. interne eksamen', desc: 'Eksamensopgaven til 1. interne eksamen udleveres kl. 08.00.' },
-        { cat: 'tue', tag: 'TP U19', title: 'Sidste Temaprojekt — uge 19', time: 'kl. 08.00', hour: 8, studyWeek: 14, topic: STUDY_WEEKS[19].topic, desc: 'Sidste team-temaprojekt. Der er ingen tema-aflevering for uge 20.' }
+        { cat: 'exam', tag: 'UDLEVERING', title: 'Udlevering af eksamensopgaven', time: 'kl. 08.00', hour: 8, studyWeek: 15, topic: '1. interne eksamen', desc: 'Eksamensopgaven til 1. interne eksamen udleveres kl. 08.00.' }
       ],
-      '2027-05-20': [
-        { cat: 'thu', tag: 'TOR U20', title: 'Repetitionscase (Uge 20)', time: 'kl. 08.00', hour: 8, studyWeek: 15, topic: STUDY_WEEKS[20].topic, desc: 'Sidste af de 15 undervisningsuger (ingen tema-aflevering i uge 20).' }
-      ],
-      '2027-05-25': [
-        { cat: 'ola', tag: '★ OLA 3', title: 'OLA-hæfte 3 (Uge 17–19)', time: 'kl. 08.00', hour: 8, topic: 'Obligatorisk milepæl · Studieuge 12–14', desc: 'Samling af rettede temaprojekter fra de tre uger 17–19.' }
-      ],
-      '2027-05-28': [
-        { cat: 'ola', tag: 'OLA-OPS', title: 'OLA-opsamling til ordinær eksamen', time: 'kl. 08.00', hour: 8, topic: 'Sidste OLA-frist', desc: 'Sidste frist for eventuel OLA-opsamling inden den ordinære eksamen.' }
+      '2027-05-21': [
+        { cat: 'thu', tag: 'FRE U20', title: 'Aflevering uge 20 (Repetition)', time: 'kl. 08.00', hour: 8, studyWeek: 15, topic: STUDY_WEEKS[20].topic, desc: 'Sidste af de 15 undervisningsuger (aflevering kl. 08.00).' }
       ],
       '2027-06-05': [
         { cat: 'hol', tag: 'Grundl.', title: 'Grundlovsdag', time: 'Lørdag', skipIcs: true, desc: 'Projektskrivning i uge 21–23 frem mod WISEflow.' }
@@ -977,22 +947,25 @@
     };
 
     const MONTHS = [
-      { m: 0, name: 'Januar', focus: 'Intro åbner 20/1' },
-      { m: 1, name: 'Februar', focus: 'Uge 1–4/15 · Sektor, Metode & Statistik' },
-      { m: 2, name: 'Marts', focus: 'OLA 1 (9/3) · Påske uge 12' },
+      { m: 0, name: 'Januar', focus: 'Intro 20/1 · Uge 5 åbner 22/1 · Teams 27/1' },
+      { m: 1, name: 'Februar', focus: 'Studiestartsprøve 17/2 og 23/2 · Uge 1–4/15' },
+      { m: 2, name: 'Marts', focus: 'Uge 5–7/15 · Påskeferie uge 12' },
       { m: 3, name: 'April', focus: 'Uge 8–12/15 · Finans. & Mikroøkonomi' },
-      { m: 4, name: 'Maj', focus: 'OLA 2 (4/5) · Udlevering 18/5 · OLA 3 (25/5)' },
+      { m: 4, name: 'Maj', focus: 'Udlevering 18/5 · Sidste ugeaflev. 21/5' },
       { m: 5, name: 'Juni', focus: 'WISEflow 17/6 · Mundtlig 21–22/6' }
     ];
 
     const RIBBON = [
-      { date: '2027-01-20', d: '20. jan', t: 'Intro åbner', cat: 'hol' },
+      { date: '2027-01-20', d: '20. jan', t: 'Intro åbner', cat: 'ola' },
+      { date: '2027-01-22', d: '22. jan · 08', t: 'Uge 5 udleveres', cat: 'tue' },
+      { date: '2027-01-27', d: '27. jan', t: '★ Frist: Studiegrupper', cat: 'ola' },
       { date: '2027-02-01', d: '1. feb', t: 'Studiestart (1/15)', cat: 'hol' },
-      { date: '2027-03-09', d: '9. mar · 08', t: '★ OLA-hæfte 1', cat: 'ola' },
+      { date: '2027-02-05', d: '5. feb · 08', t: 'Første aflevering', cat: 'thu' },
+      { date: '2027-02-17', d: '17. feb · 09', t: 'Studiestartsprøve', cat: 'exam' },
+      { date: '2027-02-23', d: '23. feb · 09', t: 'SSP, 2. forsøg', cat: 'exam' },
       { date: '2027-03-22', d: 'Uge 12', t: 'Påskeferie (fri)', cat: 'hol' },
-      { date: '2027-05-04', d: '4. maj · 08', t: '★ OLA-hæfte 2', cat: 'ola' },
-      { date: '2027-05-18', d: '18. maj · 08', t: 'Udlevering', cat: 'exam' },
-      { date: '2027-05-25', d: '25. maj · 08', t: '★ OLA 3 (+28/5)', cat: 'ola' },
+      { date: '2027-05-18', d: '18. maj · 08', t: 'Udlevering eksamen', cat: 'exam' },
+      { date: '2027-05-21', d: '21. maj · 08', t: 'Sidste ugeaflev.', cat: 'thu' },
       { date: '2027-06-17', d: '17. jun · 09', t: 'WISEflow-aflev.', cat: 'exam' },
       { date: '2027-06-21', d: '21–22. jun', t: 'Mundtlig eksamen', cat: 'exam' }
     ];
@@ -1058,7 +1031,7 @@
         title: 'Påskeferie (fri uge)',
         time: '22.–28. marts',
         topic: 'Tæller ikke med i de 15 uger',
-        desc: 'Uge 12 er fri. Temaprojektet for uge 11 er rykket til tirsdag 30. marts kl. 08.00.'
+        desc: 'Uge 12 er påskeferie (fri uge). Uge 13 åbner fredag 19. marts kl. 08.00.'
       }] : []);
 
       if (!evs.length) return;
