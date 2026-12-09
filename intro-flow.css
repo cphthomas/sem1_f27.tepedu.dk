@@ -1388,3 +1388,14 @@ body.ekf-enter-fade {
   .ekf-dock-card { padding: 22px 18px; }
   .ekf-next-text strong { font-size: 17px; }
 }
+
+/* video-shadow-f27 */
+.ekf-video-frame,
+.video-wrap,
+.player-shell,
+.meet-person video,
+iframe[src*="player.vimeo.com"] {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
