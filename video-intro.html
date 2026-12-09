@@ -460,7 +460,7 @@
      * (fx "https://player.vimeo.com/video/1252370136?h=e7d825f306&title=0&byline=0&portrait=0"),
      * så skifter siden automatisk fra lokal MP4 til Vimeo-iframe.
      */
-    const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1253970638?h=1a17f55c34&title=0&byline=0&portrait=0&badge=0';
+    const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1253980413?h=5fd101c13d&title=0&byline=0&portrait=0&badge=0';
 
     const mount = document.getElementById('video-mount');
     const buttons = Array.from(document.querySelectorAll('.chapter-btn'));
@@ -545,5 +545,29 @@
       });
     }
   </script>
+<script id="vimeo-no-black-end">
+(function(){
+  function bindVimeo(){
+    if (!window.Vimeo || !window.Vimeo.Player) return;
+    document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function(ifr){
+      if (ifr.dataset.endBound) return;
+      ifr.dataset.endBound = '1';
+      try {
+        var pl = new window.Vimeo.Player(ifr);
+        pl.on('ended', function(){ pl.unload().catch(function(){}); });
+      } catch(e){}
+    });
+  }
+  if (!document.querySelector('script[src*="player.vimeo.com/api/player.js"]')) {
+    var sc = document.createElement('script');
+    sc.src = 'https://player.vimeo.com/api/player.js';
+    sc.onload = bindVimeo;
+    document.head.appendChild(sc);
+  } else {
+    window.addEventListener('load', bindVimeo);
+    setTimeout(bindVimeo, 800);
+  }
+})();
+</script>
 </body>
 </html>
