@@ -499,6 +499,51 @@
       </div>
     </section>
 
+    <section class="ekf-explainer-card" aria-label="Explainer om hvordan en uge fungerer på Moodle">
+      <div class="ekf-explainer-head">
+        <div>
+          <div class="ekf-explainer-kicker">EXPLAINER · SÅDAN FUNGERER EN UGE PÅ MOODLE</div>
+          <h2 class="ekf-explainer-title">Se præcis hvordan en undervisningsuge er bygget op på Moodle</h2>
+        </div>
+      </div>
+      <p class="ekf-explainer-desc">
+        Følg med direkte i Moodle i studentervisning: åbne uger, venstrefanen, individuelle quizzer og case, afleveringsmappe (14 dage), temaprojekt i teamet, løsningsforslag og Karakterer i toppen.
+      </p>
+      <div class="ekf-explainer-stage">
+        <iframe
+          src="https://player.vimeo.com/video/1254223655?h=41f7f16738&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0"
+          title="EK F27 — Sådan fungerer en uge på Moodle"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
   </div>
+<script id="vimeo-no-black-end">
+(function(){
+  function bindVimeo(){
+    if (!window.Vimeo || !window.Vimeo.Player) return;
+    document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function(ifr){
+      if (ifr.dataset.endBound) return;
+      ifr.dataset.endBound = '1';
+      try {
+        var pl = new window.Vimeo.Player(ifr);
+        pl.on('ended', function(){ pl.unload().catch(function(){}); });
+      } catch(e){}
+    });
+  }
+  if (!document.querySelector('script[src*="player.vimeo.com/api/player.js"]')) {
+    var sc = document.createElement('script');
+    sc.src = 'https://player.vimeo.com/api/player.js';
+    sc.onload = bindVimeo;
+    document.head.appendChild(sc);
+  } else {
+    window.addEventListener('load', bindVimeo);
+    setTimeout(bindVimeo, 800);
+  }
+})();
+</script>
 </body>
 </html>
