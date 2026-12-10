@@ -769,6 +769,8 @@
       font-weight: 700 !important;
       border-left: 3px solid #facc15 !important;
     }
+    body.filter-thu .ev-pill:not(.cat-thu) { display: none; }
+    body.filter-exam .ev-pill:not(.cat-exam) { display: none; }
   </style>
 </head>
 <body>
@@ -800,10 +802,8 @@
       <div class="legend-filters">
         <button class="filter-btn is-active" data-filter="all" type="button">Alle</button>
         <button class="filter-btn" data-filter="thu" type="button"><span class="swatch sw-thu"></span>Fredag 08.00 (Aflevering: Akt. + Tema)</button>
-        <button class="filter-btn" data-filter="tue" type="button"><span class="swatch sw-tue"></span>Udlevering (14 dage før)</button>
         <button class="filter-btn" data-filter="ola" type="button"><span class="swatch sw-ola"></span>Studiegruppe &amp; Intro</button>
         <button class="filter-btn" data-filter="exam" type="button"><span class="swatch sw-exam"></span>Eksamen &amp; WISEflow</button>
-        <button class="filter-btn" data-filter="hol" type="button"><span class="swatch sw-hol"></span>Opstart, Påske &amp; helligdage</button>
       </div>
       <span class="hover-hint">Hold musen over en dato for emne &amp; studieuge (1–15)</span>
     </nav>
@@ -1042,7 +1042,7 @@
         title: 'Påskeferie (fri uge)',
         time: '22.–28. marts',
         topic: 'Tæller ikke med i de 15 uger',
-        desc: 'Uge 12 er påskeferie (fri uge). Uge 13 åbner fredag 19. marts kl. 08.00.'
+        desc: 'Uge 12 er påskeferie (fri uge). 8. uge åbnede 12. marts og 9. uge åbnede 19. marts (3 uger før), så hele påskeugen er helt fri.'
       }] : []);
 
       if (!evs.length) return;
@@ -1185,7 +1185,7 @@
                 tags.className = 'day-tags';
                 evs.forEach((ev) => {
                   const p = document.createElement('span');
-                  p.className = `ev-pill cat-${ev.cat}`;
+                  p.className = `ev-pill cat-${ev.cat}${ev.onlyOnFilter ? ' only-on-filter' : ''}`;
                   p.textContent = ev.tag;
                   tags.appendChild(p);
                 });
@@ -1213,6 +1213,8 @@
     }
 
     function applyFilter(filter) {
+      document.body.classList.remove('filter-tue', 'filter-thu', 'filter-ola', 'filter-exam', 'filter-hol');
+      if (filter !== 'all') document.body.classList.add(`filter-${filter}`);
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.filter === filter);
       });
