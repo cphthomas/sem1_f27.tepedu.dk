@@ -840,19 +840,19 @@
         { cat: 'hol', tag: 'Nytår', title: 'Nytårsdag', time: 'Helligdag', allDay: true, desc: 'Offentlig helligdag.' }
       ],
       '2027-01-20': [
-        { cat: 'ola', tag: '★ INTRO', title: 'Introprogrammet åbner på Moodle', time: 'Onsdag', allDay: true, topic: 'Opstart & studieteknik', desc: 'Introprogrammet og spørgeskemaet om mødetider åbner på Moodle.' }
+        { cat: 'ola', tag: '★ INTRO', title: 'Introprogrammet åbner på Moodle', time: 'kl. 08.00', hour: 8, topic: 'Opstart & studieteknik', desc: 'Introprogrammet og spørgeskemaet om mødetider åbner på Moodle kl. 08.00.' }
       ],
       '2027-01-22': [
         { cat: 'tue', tag: 'ÅBNER 1', title: '1. uge åbner (14 dage før)', time: 'kl. 08.00', hour: 8, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Aktiviteter og temaprojekt for 1. uge (1.–7. feb.) udleveres kl. 08.00 — 14 dage før aflevering fre 5. feb. kl. 08.00.' }
       ],
       '2027-01-27': [
-        { cat: 'ola', tag: '★ STUDIEGRUPPE', title: 'VIGTIG FRIST: Valg af studiegruppe (mødetider)', time: 'Senest 27/1', allDay: true, topic: 'Spørgeskema i Moodle', desc: 'VIGTIGT: Besvar spørgeskemaet om mødetider i Moodle senest onsdag 27. januar, så studiegrupperne er klar til 1. uge.' }
+        { cat: 'ola', tag: '★ STUDIEGRUPPE', title: 'VIGTIG FRIST: Valg af studiegruppe (mødetider)', time: 'kl. 23.55', hour: 23, minute: 0, endHour: 23, endMinute: 55, topic: 'Spørgeskema i Moodle', desc: 'VIGTIGT: Besvar spørgeskemaet om mødetider i Moodle senest onsdag 27. januar kl. 23.55, så studiegrupperne er klar til 1. uge.' }
       ],
       '2027-01-29': [
         { cat: 'tue', tag: 'ÅBNER 2', title: '2. uge åbner (14 dage før)', time: 'kl. 08.00', hour: 8, studyWeek: 2, topic: STUDY_WEEKS[6].topic, desc: 'Aktiviteter og temaprojekt for 2. uge (8.–14. feb.) udleveres kl. 08.00 — 14 dage før aflevering fre 12. feb. kl. 08.00.' }
       ],
       '2027-02-01': [
-        { cat: 'hol', tag: 'START', title: 'Undervisningen starter (1. uge af 15)', time: 'Mandag', allDay: true, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: '1. undervisningsuge af 15 starter (1.–7. feb.). Materialet har været åbent siden 22. januar (14 dage før).' }
+        { cat: 'hol', tag: 'START', title: 'Undervisningen starter (1. uge af 15)', time: 'kl. 08.00', hour: 8, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: '1. undervisningsuge af 15 starter (1.–7. feb.). Materialet har været åbent siden 22. januar (14 dage før).' }
       ],
       '2027-02-05': [
         { cat: 'thu', tag: 'FRE · 1', title: 'Aflevering 1. uge · 3. uge åbner (14 dage før)', time: 'kl. 08.00', hour: 8, studyWeek: 1, topic: STUDY_WEEKS[5].topic, desc: 'Samlet frist for individuelle aktiviteter og temaprojekt for 1. uge kl. 08.00. Samtidig åbner 3. uge (14 dage før).' }
@@ -1300,6 +1300,43 @@
         'END:VTIMEZONE'
       ];
 
+      const CANCELLED_UIDS = [
+        ['ek-f27-20270204-0@tepedu.dk', '2027-02-04'],
+        ['ek-f27-20270209-0@tepedu.dk', '2027-02-09'],
+        ['ek-f27-20270211-0@tepedu.dk', '2027-02-11'],
+        ['ek-f27-20270216-0@tepedu.dk', '2027-02-16'],
+        ['ek-f27-20270218-0@tepedu.dk', '2027-02-18'],
+        ['ek-f27-20270225-0@tepedu.dk', '2027-02-25'],
+        ['ek-f27-20270302-0@tepedu.dk', '2027-03-02'],
+        ['ek-f27-20270304-0@tepedu.dk', '2027-03-04'],
+        ['ek-f27-20270309-0@tepedu.dk', '2027-03-09'],
+        ['ek-f27-20270309-1@tepedu.dk', '2027-03-09'],
+        ['ek-f27-20270311-0@tepedu.dk', '2027-03-11'],
+        ['ek-f27-20270316-0@tepedu.dk', '2027-03-16'],
+        ['ek-f27-20270318-0@tepedu.dk', '2027-03-18'],
+        ['ek-f27-20270326-1@tepedu.dk', '2027-03-26'],
+        ['ek-f27-20270330-0@tepedu.dk', '2027-03-30'],
+        ['ek-f27-20270401-0@tepedu.dk', '2027-04-01'],
+        ['ek-f27-20270406-0@tepedu.dk', '2027-04-06'],
+        ['ek-f27-20270408-0@tepedu.dk', '2027-04-08'],
+        ['ek-f27-20270413-0@tepedu.dk', '2027-04-13'],
+        ['ek-f27-20270415-0@tepedu.dk', '2027-04-15'],
+        ['ek-f27-20270420-0@tepedu.dk', '2027-04-20'],
+        ['ek-f27-20270422-0@tepedu.dk', '2027-04-22'],
+        ['ek-f27-20270427-0@tepedu.dk', '2027-04-27'],
+        ['ek-f27-20270429-0@tepedu.dk', '2027-04-29'],
+        ['ek-f27-20270504-0@tepedu.dk', '2027-05-04'],
+        ['ek-f27-20270504-1@tepedu.dk', '2027-05-04'],
+        ['ek-f27-20270506-0@tepedu.dk', '2027-05-06'],
+        ['ek-f27-20270511-0@tepedu.dk', '2027-05-11'],
+        ['ek-f27-20270513-0@tepedu.dk', '2027-05-13'],
+        ['ek-f27-20270518-0@tepedu.dk', '2027-05-18'],
+        ['ek-f27-20270518-1@tepedu.dk', '2027-05-18'],
+        ['ek-f27-20270520-0@tepedu.dk', '2027-05-20'],
+        ['ek-f27-20270528-0@tepedu.dk', '2027-05-28'],
+        ['ek-f27-20270614-0@tepedu.dk', '2027-06-14']
+      ];
+
       let count = 0;
       Object.keys(EVENTS).sort().forEach((dateKey) => {
         EVENTS[dateKey].forEach((ev, idx) => {
@@ -1314,16 +1351,21 @@
 
           lines.push('BEGIN:VEVENT');
           lines.push(`UID:ek-f27-${compact}-${idx}@tepedu.dk`);
+          lines.push('SEQUENCE:3');
+          lines.push('STATUS:CONFIRMED');
           lines.push(`DTSTAMP:${nowStamp}`);
+          lines.push(`LAST-MODIFIED:${nowStamp}`);
           if (ev.allDay || ev.hour == null) {
             const endCompact = ev.endDate ? ev.endDate.replace(/-/g, '') : nextDayCompact(dateKey);
             lines.push(`DTSTART;VALUE=DATE:${compact}`);
             lines.push(`DTEND;VALUE=DATE:${endCompact}`);
           } else {
             const hh = String(ev.hour).padStart(2, '0');
-            const hhEnd = String(ev.hour + 1).padStart(2, '0');
-            lines.push(`DTSTART;TZID=Europe/Copenhagen:${compact}T${hh}0000`);
-            lines.push(`DTEND;TZID=Europe/Copenhagen:${compact}T${hhEnd}0000`);
+            const mm = String(ev.minute || 0).padStart(2, '0');
+            const eh = String(ev.endHour != null ? ev.endHour : ev.hour + 1).padStart(2, '0');
+            const em = String(ev.endMinute != null ? ev.endMinute : (ev.minute || 0)).padStart(2, '0');
+            lines.push(`DTSTART;TZID=Europe/Copenhagen:${compact}T${hh}${mm}00`);
+            lines.push(`DTEND;TZID=Europe/Copenhagen:${compact}T${eh}${em}00`);
           }
           lines.push(`SUMMARY:${escapeIcs(swPrefix + summary)}`);
           lines.push(`DESCRIPTION:${escapeIcs(descParts.join('\\n'))}`);
@@ -1337,6 +1379,21 @@
           lines.push('END:VEVENT');
           count++;
         });
+      });
+
+      // Fjern/aflys tidligere flyttede eller fjernede UID'er ved genimport i Outlook/Google/Apple Kalender
+      CANCELLED_UIDS.forEach(([uid, dStr]) => {
+        const compact = dStr.replace(/-/g, '');
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${uid}`);
+        lines.push('SEQUENCE:3');
+        lines.push('STATUS:CANCELLED');
+        lines.push(`DTSTAMP:${nowStamp}`);
+        lines.push(`LAST-MODIFIED:${nowStamp}`);
+        lines.push(`DTSTART;VALUE=DATE:${compact}`);
+        lines.push(`DTEND;VALUE=DATE:${nextDayCompact(dStr)}`);
+        lines.push('SUMMARY:EK F27 (flyttet eller fjernet)');
+        lines.push('END:VEVENT');
       });
 
       lines.push('END:VCALENDAR');
