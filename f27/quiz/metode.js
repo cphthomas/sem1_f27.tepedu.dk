@@ -14,6 +14,7 @@
   var finishTries = 0;
   var timer = 0;
   var focusIndex = -1;
+  var checking = false;
   var attemptDoc = null;
   var picks = {};
 
@@ -26,11 +27,18 @@
     "body#page-mod-quiz-view.cmid-" + cmid + " #region-main{max-width:none!important;width:100%}",
     "body#page-mod-quiz-view.cmid-" + cmid + " .activity-details,body#page-mod-quiz-view.cmid-" + cmid + " .activity-description{background:transparent!important;background-color:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}",
     "body#page-mod-quiz-view.cmid-" + cmid + " .activity-details{margin:22px 0 18px!important;border-top:1px solid #222!important}",
-    "body#page-mod-quiz-view.cmid-" + cmid + " .quizstartbuttondiv .btn,body.path-mod-quiz.cmid-" + cmid + " .btn{background:#fff!important;color:#888!important;border:none!important;border-radius:0!important;font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:400!important;font-size:16px!important;padding:14px 22px!important;box-shadow:0 2px 8px rgba(0,0,0,.1)!important}",
-    "body#page-mod-quiz-view.cmid-" + cmid + " .quizstartbuttondiv .btn:hover,body.path-mod-quiz.cmid-" + cmid + " .btn:hover{color:#222!important;background:#fff!important;transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.2)!important}",
+    "@keyframes f27q-breathe{0%,100%{box-shadow:0 4px 16px rgba(22,163,74,.22),0 0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 6px 26px rgba(22,163,74,.46),0 0 22px 4px rgba(34,197,94,.36)}}",
+    "body.path-mod-quiz.cmid-" + cmid + " .btn{background:#1A1A1A!important;color:#fff!important;border:1px solid #1A1A1A!important;border-radius:0!important;font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:500!important;font-size:16px!important;padding:15px 26px!important;box-shadow:0 2px 8px rgba(0,0,0,.12)!important;cursor:pointer!important}",
+    "body.path-mod-quiz.cmid-" + cmid + " .btn:hover{color:#fff!important;background:#0D4F5E!important;border-color:#0D4F5E!important;transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.2)!important}",
+    "body#page-mod-quiz-view.cmid-" + cmid + " #region-main .quizstartbuttondiv .btn{background:#16A34A!important;background-color:#16A34A!important;color:#FFFFFF!important;border:1px solid #16A34A!important;border-radius:0!important;min-height:54px!important;font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:500!important;font-size:16px!important;padding:15px 28px!important;box-shadow:0 6px 20px rgba(22,163,74,.26)!important;animation:f27q-breathe 3.2s ease-in-out infinite!important;cursor:pointer!important}",
+    "body#page-mod-quiz-view.cmid-" + cmid + " #region-main .quizstartbuttondiv .btn:hover,body#page-mod-quiz-view.cmid-" + cmid + " #region-main .quizstartbuttondiv .btn:focus-visible{animation:none!important;color:#FFFFFF!important;background:#15803D!important;background-color:#15803D!important;border-color:#15803D!important;transform:translateY(-2px)!important;box-shadow:0 12px 30px rgba(21,128,61,.36)!important}",
+    "@media(prefers-reduced-motion:reduce){body#page-mod-quiz-view.cmid-" + cmid + " #region-main .quizstartbuttondiv .btn{animation:none!important}}",
     "body.f27q-live .quizstartbuttondiv{display:none!important}",
-    "body.path-mod-quiz.cmid-" + cmid + " .activity-navigation a,body.path-mod-quiz.cmid-" + cmid + " a.navigation-previous,body.path-mod-quiz.cmid-" + cmid + " a.navigation-next,body.path-mod-quiz.cmid-" + cmid + " a.f27q-nav,body.path-mod-quiz.cmid-" + cmid + " button.f27q-nav{display:inline-block!important;background:#fff!important;color:#888!important;border:none!important;border-radius:0!important;font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:400!important;font-size:16px!important;line-height:1.3!important;padding:14px 22px!important;box-shadow:0 2px 8px rgba(0,0,0,.1)!important;text-decoration:none!important}",
-    "body.path-mod-quiz.cmid-" + cmid + " .activity-navigation a:hover,body.path-mod-quiz.cmid-" + cmid + " a.navigation-previous:hover,body.path-mod-quiz.cmid-" + cmid + " a.navigation-next:hover,body.path-mod-quiz.cmid-" + cmid + " a.f27q-nav:hover,body.path-mod-quiz.cmid-" + cmid + " button.f27q-nav:hover{color:#222!important;background:#fff!important;transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.2)!important}",
+    "body.path-mod-quiz.cmid-" + cmid + " .activity-navigation a,body.path-mod-quiz.cmid-" + cmid + " a.navigation-previous,body.path-mod-quiz.cmid-" + cmid + " a.navigation-next,body.path-mod-quiz.cmid-" + cmid + " a.f27q-nav,body.path-mod-quiz.cmid-" + cmid + " button.f27q-nav{display:inline-block!important;background:#fff!important;color:#1A1A1A!important;border:1px solid #D4DAE2!important;border-radius:0!important;font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:500!important;font-size:16px!important;line-height:1.3!important;padding:15px 24px!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important;text-decoration:none!important}",
+    "body.path-mod-quiz.cmid-" + cmid + " .activity-navigation a:hover,body.path-mod-quiz.cmid-" + cmid + " a.navigation-previous:hover,body.path-mod-quiz.cmid-" + cmid + " a.navigation-next:hover,body.path-mod-quiz.cmid-" + cmid + " a.f27q-nav:hover,body.path-mod-quiz.cmid-" + cmid + " button.f27q-nav:hover{color:#1A1A1A!important;background:#F8FAFC!important;border-color:#1A1A1A!important;transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.16)!important}",
+    "body.path-mod-quiz.cmid-" + cmid + " button#f27q-next{background:#1A1A1A!important;color:#fff!important;border-color:#1A1A1A!important}",
+    "body.path-mod-quiz.cmid-" + cmid + " button#f27q-next:hover{background:#0D4F5E!important;border-color:#0D4F5E!important;color:#fff!important}",
+    "body.path-mod-quiz.cmid-" + cmid + " button#f27q-next:disabled{opacity:.38!important;cursor:default!important;transform:none!important;box-shadow:none!important}",
     "body.path-mod-quiz.cmid-" + cmid + " select#jump-to-activity{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}",
     "body.path-mod-quiz.cmid-" + cmid + " .activity-navigation,body.path-mod-quiz.cmid-" + cmid + " .urlselect{overflow:visible!important}",
     "body.path-mod-quiz.cmid-" + cmid + " .urlselect{position:relative;flex:1 1 280px}",
@@ -68,20 +76,23 @@
     "#f27q-host .f27q-row p{font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:1.5;color:#555;margin:0 0 8px}",
     "#f27q-host h2{margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1.15;color:#222;min-height:1.2em}",
     "#f27q-host .f27q-opt,#f27q-host .f27q-go{transition:transform .3s ease,box-shadow .3s ease,color .3s ease,border-color .3s ease}",
-    "#f27q-host .f27q-opts{display:grid;gap:10px;margin-top:18px}",
-    "#f27q-host .f27q-opt{appearance:none;width:100%;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:400;line-height:1.5;color:#888;background:#fff;border:none;padding:14px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1)}",
-    "#f27q-host .f27q-opt:hover:not(:disabled){transform:translateY(-2px);color:#222;box-shadow:0 8px 25px rgba(0,0,0,.2)}",
-    "#f27q-host .f27q-opt.is-picked{color:#222;box-shadow:0 8px 25px rgba(0,0,0,.2)}",
+    "#f27q-host .f27q-opts{display:grid;gap:12px;margin-top:20px}",
+    "#f27q-host .f27q-opt{appearance:none;width:100%;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:400;line-height:1.5;color:#1A1A1A;background:#fff;border:1px solid #D4DAE2;border-left:4px solid #D4DAE2;padding:16px 20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}",
+    "#f27q-host .f27q-opt:hover:not(:disabled){transform:translateY(-2px);color:#1A1A1A;background:#F8FAFC;border-color:#1A1A1A;border-left-color:#0D4F5E;box-shadow:0 8px 22px rgba(0,0,0,.14)}",
+    "#f27q-host .f27q-opt.is-picked{background:#1A1A1A;color:#fff;border-color:#1A1A1A;border-left-color:#16A34A;font-weight:500;box-shadow:0 8px 22px rgba(0,0,0,.2)}",
     "#f27q-host .f27q-navrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;width:100%}",
     "#f27q-host .f27q-navrow.f27q-nav-one{grid-template-columns:1fr}",
     "#f27q-host .f27q-nav{appearance:none;width:100%;text-align:center;cursor:pointer}",
     "#f27q-host .f27q-opt:disabled{cursor:default}",
-    "#f27q-host .is-right{background:#fff;border-color:#1F7A45;color:#1F7A45}",
-    "#f27q-host .is-wrong{background:#fff;border-color:#A33B32;color:#A33B32}",
-    "#f27q-host .f27q-why{margin-top:16px;padding-top:14px;border-top:1px solid #eee;font-family:'IBM Plex Mono',monospace;color:#555}",
-    "#f27q-host .f27q-verdict{font-weight:500;margin:0 0 6px}",
-    "#f27q-host .is-ok{color:#1F7A45}",
-    "#f27q-host .is-bad{color:#A33B32}",
+    "#f27q-host .f27q-opt.is-right{background:#ECFDF3;border-color:#16A34A;border-left:4px solid #16A34A;color:#14532D;font-weight:500}",
+    "#f27q-host .f27q-opt.is-wrong{background:#FEF2F2;border-color:#DC2626;border-left:4px solid #DC2626;color:#7F1D1D;font-weight:500}",
+    "#f27q-host .f27q-why{margin-top:18px;padding:16px 20px;border:1px solid #E2E8F0;border-left:4px solid #1E293B;background:#F8FAFC;font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:1.55;color:#334155}",
+    "#f27q-host .f27q-why.is-ok-box{border-left-color:#16A34A;background:#ECFDF3}",
+    "#f27q-host .f27q-why.is-bad-box{border-left-color:#DC2626;background:#FEF2F2}",
+    "#f27q-host .f27q-verdict{font-weight:600;margin:0 0 6px;font-size:15px}",
+    "#f27q-host .is-ok{color:#15803D}",
+    "#f27q-host .is-bad{color:#B91C1C}",
+    "#f27q-host .f27q-checking{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#475569}",
     "#f27q-host .f27q-wait{height:2px;background:#eee;margin-top:14px}",
     "#f27q-host .f27q-wait span{display:block;height:2px;width:0;background:#222;animation:f27q-grow 2.8s linear forwards}",
     "@keyframes f27q-grow{to{width:100%}}",
@@ -110,7 +121,12 @@
     if (document.body.id === "page-mod-quiz-view") {
       bindView();
       typeHeading(document.querySelector(".f27q h3"), 42);
-    } else if (document.body.id === "page-mod-quiz-attempt") takeAttempt(document);
+    } else if (document.body.id === "page-mod-quiz-attempt") {
+      takeAttempt(document);
+    } else if (document.body.id === "page-mod-quiz-summary") {
+      document.body.classList.add("f27q-live");
+      sendFinish(document);
+    }
   }
 
   function styleJump() {
@@ -254,16 +270,23 @@
 
   function post(action, fd) {
     hops += 1;
-    if (hops > 80) return Promise.reject(new Error("For mange trin"));
+    if (hops > 200) return Promise.reject(new Error("For mange trin"));
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var abortTimer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 15000) : 0;
     return fetch(absUrl(action), {
       method: "POST",
       body: fd,
       credentials: "same-origin",
-      redirect: "follow"
+      redirect: "follow",
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (response) {
+      if (abortTimer) window.clearTimeout(abortTimer);
       return response.text().then(function (html) {
         return { url: response.url, html: html, doc: parse(html) };
       });
+    }, function (err) {
+      if (abortTimer) window.clearTimeout(abortTimer);
+      throw err;
     });
   }
 
@@ -387,31 +410,59 @@
 
   function paintQuestion(question) {
     var que = question.que;
+    var isGraded = graded(que);
     var picked = picks[question.index];
+    var inputs = que.querySelectorAll(".answer input[type=radio], .answer input[type=checkbox]");
+    if (picked == null) {
+      inputs.forEach(function (inp, idx) { if (inp.checked) picked = idx; });
+    }
     var buttons = question.options.map(function (text, index) {
-      var cls = "f27q-opt" + (picked === index ? " is-picked" : "");
-      return '<button type="button" class="' + cls + '" data-n="' + index + '">' + escapeHtml(text) + "</button>";
+      var cls = "f27q-opt";
+      if (isGraded) {
+        var t = tone(question.states[index]);
+        if (t) cls += t;
+        else if (picked === index) cls += que.classList.contains("incorrect") ? " is-wrong" : " is-right";
+      } else if (picked === index) {
+        cls += " is-picked";
+      }
+      var dis = isGraded ? " disabled" : "";
+      return '<button type="button" class="' + cls + '" data-n="' + index + '"' + dis + '>' + escapeHtml(text) + "</button>";
     }).join("");
+    var feedbackHtml = "";
+    if (isGraded) {
+      var ok = que.classList.contains("correct") || que.classList.contains("partiallycorrect");
+      var why = feedbackText(que);
+      feedbackHtml =
+        '<div class="f27q-why ' + (ok ? "is-ok-box" : "is-bad-box") + '">' +
+          '<p class="f27q-verdict ' + (ok ? "is-ok" : "is-bad") + '">' + (ok ? "Rigtigt" : "Ikke rigtigt") + "</p>" +
+          (why ? "<p style=\"margin:0\">" + escapeHtml(why) + "</p>" : "") +
+        "</div>";
+    }
     var last = question.index >= question.total - 1;
     var prev = question.index > 0
       ? '<button type="button" class="f27q-nav" id="f27q-prev">Forrige spørgsmål</button>'
       : "";
     var navClass = prev ? "f27q-navrow" : "f27q-navrow f27q-nav-one";
     var kicker = "Spørgsmål " + (question.index + 1) + " af " + question.total;
+    var canAdvance = isGraded || (!question.check && picked != null);
     host().innerHTML =
       '<article class="f27q-sheet">' +
         '<p class="f27q-kicker">' + escapeHtml(kicker) + "</p>" +
         "<h2>" + escapeHtml(plain(que.querySelector(".qtext"))) + "</h2>" +
         '<div class="f27q-opts">' + buttons + "</div>" +
+        feedbackHtml +
+        '<div id="f27q-status"></div>' +
         '<div class="' + navClass + '">' + prev +
-          '<button type="button" class="f27q-nav" id="f27q-next">' + (last ? "Se resultatet" : "Næste spørgsmål") + "</button>" +
+          '<button type="button" class="f27q-nav" id="f27q-next"' + (canAdvance ? '' : ' disabled') + '>' + (last ? "Afslut & gem" : "Næste spørgsmål") + "</button>" +
         "</div>" +
       "</article>";
-    host().querySelectorAll(".f27q-opt").forEach(function (button) {
-      button.addEventListener("click", function () {
-        choose(question, Number(button.getAttribute("data-n")));
+    if (!isGraded) {
+      host().querySelectorAll(".f27q-opt").forEach(function (button) {
+        button.addEventListener("click", function () {
+          choose(question, Number(button.getAttribute("data-n")));
+        });
       });
-    });
+    }
     var nextButton = document.getElementById("f27q-next");
     if (nextButton) nextButton.addEventListener("click", function () { goNext(question); });
     var prevButton = document.getElementById("f27q-prev");
@@ -419,6 +470,7 @@
   }
 
   function choose(question, index) {
+    if (checking || graded(question.que)) return;
     var inputs = question.que.querySelectorAll(".answer input[type=radio], .answer input[type=checkbox]");
     var input = inputs[index];
     if (!input) return;
@@ -427,6 +479,31 @@
     host().querySelectorAll(".f27q-opt").forEach(function (button) {
       button.classList.toggle("is-picked", Number(button.getAttribute("data-n")) === index);
     });
+    if (!question.check) {
+      var nextBtn = document.getElementById("f27q-next");
+      if (nextBtn) nextBtn.disabled = false;
+      return;
+    }
+    checking = true;
+    host().querySelectorAll(".f27q-opt, #f27q-next, #f27q-prev").forEach(function (btn) { btn.disabled = true; });
+    var status = document.getElementById("f27q-status");
+    if (status) status.innerHTML = '<p class="f27q-checking">Tjekker svar…</p>';
+    var fd = new FormData(question.form);
+    fd.append(question.check.name, question.check.value);
+    post(question.form.getAttribute("action"), fd).then(function (res) {
+      checking = false;
+      attemptDoc = res.doc;
+      var page = kind(res.doc);
+      if (page === "review") return showSummary(res.doc);
+      if (page === "summary") return sendFinish(res.doc);
+      var updated = readAll(res.doc)[question.index];
+      if (updated) paintQuestion(updated);
+      else render(res.doc);
+    }).catch(function () {
+      checking = false;
+      host().querySelectorAll(".f27q-opt, #f27q-prev").forEach(function (btn) { btn.disabled = false; });
+      if (status) status.innerHTML = '<p class="f27q-checking" style="color:#B91C1C">Forbindelsen svarede ikke — klik dit svar igen.</p>';
+    });
   }
 
   function questionList() {
@@ -434,7 +511,8 @@
   }
 
   function goNext(question) {
-    if (picks[question.index] == null) return;
+    if (checking) return;
+    if (!graded(question.que) && picks[question.index] == null) return;
     var list = questionList();
     var next = list[question.index + 1];
     if (!next) return submitAll(attemptDoc);
@@ -442,6 +520,7 @@
   }
 
   function goPrev(question) {
+    if (checking) return;
     var list = questionList();
     var prev = list[question.index - 1];
     if (prev) paintQuestion(prev);
@@ -450,21 +529,22 @@
   function submitAll(doc) {
     paintWaiting("Gemmer svarene");
     var list = readAll(doc);
-    var pending = null;
+    if (!list.length) return showSummary(doc);
+    var form = list[0].form;
     for (var i = 0; i < list.length; i++) {
-      if (!graded(list[i].que)) { pending = list[i]; break; }
+      var pick = picks[list[i].index];
+      var inputs = list[i].que.querySelectorAll(".answer input[type=radio], .answer input[type=checkbox]");
+      if (pick != null && inputs[pick] && !inputs[pick].disabled) inputs[pick].checked = true;
     }
-    if (!pending) return postNext(list[0].form);
-    var pick = picks[pending.index];
-    var inputs = pending.que.querySelectorAll(".answer input[type=radio], .answer input[type=checkbox]");
-    if (pick != null && inputs[pick]) inputs[pick].checked = true;
-    if (!pending.check) return postNext(pending.form);
-    var fd = new FormData(pending.form);
-    fd.append(pending.check.name, pending.check.value);
-    post(pending.form.getAttribute("action"), fd).then(function (res) {
+    var fd = new FormData(form);
+    fd.set("finishattempt", "1");
+    fd.set("next", "1");
+    post(form.getAttribute("action"), fd).then(function (res) {
       attemptDoc = res.doc;
-      if (kind(res.doc) !== "attempt") return render(res.doc);
-      submitAll(res.doc);
+      var page = kind(res.doc);
+      if (page === "review") return showSummary(res.doc);
+      if (page === "summary") return sendFinish(res.doc);
+      render(res.doc);
     }).catch(fail);
   }
 

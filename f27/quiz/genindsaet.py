@@ -39,7 +39,7 @@ INTRO = """<div class="f27q"><p class="f27q-kicker">Uge 6 · Aktivitet {n}</p>
 <p>Quizzen handler om, hvordan du skriver et projekt, så forside, problem, metode og kilder hænger sammen.</p>
 <ol class="f27q-program">
 <li><span>1</span>Læs <a href="https://s.tepedu.com/kapitel/32" target="_blank" rel="noopener">statistikbogen kapitel 32</a>.</li>
-<li><span>2</span>Besvar spørgsmålene. De gemmes samlet til sidst.</li>
+<li><span>2</span>Besvar spørgsmålene — du får svar og forklaring med det samme.</li>
 <li><span>3</span>Til sidst ser du dit svar, om det var rigtigt, og forklaringen.</li>
 </ol></div>
 <!-- f27-quiz-style -->
