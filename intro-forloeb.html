@@ -7,6 +7,8 @@
   <link rel="icon" type="image/png" href="/ek-favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://player.vimeo.com" />
+  <link rel="preconnect" href="https://i.vimeocdn.com" />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="intro-flow.css?v=7" />
   <script src="intro-flow.js?v=6" defer></script>
@@ -603,12 +605,23 @@
       </p>
       <div class="ekf-explainer-stage">
         <iframe
-          src="https://player.vimeo.com/video/1254947910?h=dab4bc5b1b&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0"
+          id="exp3-vimeo"
+          src="https://player.vimeo.com/video/1255415591?h=d1e97e717d&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0"
           title="EK F27 — OLA, Formalia &amp; Eksamen"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen
-          loading="lazy"
         ></iframe>
+      </div>
+      <div class="ekf-chapters" data-vimeo-target="exp3-vimeo" aria-label="Kapitler i videoen">
+        <div class="ekf-chapters-head"><span>Kapitler · 02:22</span><span>Klik for at hoppe</span></div>
+        <ul class="ekf-chapters-grid">
+          <li><button type="button" class="ekf-ch-btn active" data-time="0"><span class="ekf-ch-time">00:00</span><span class="ekf-ch-txt"><span class="ekf-ch-title">01 · Fra studiestart til eksamen</span><span class="ekf-ch-sub">Overblik over hele forløbet fra februar til juni</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="17"><span class="ekf-ch-time">00:17</span><span class="ekf-ch-txt"><span class="ekf-ch-title">02 · Tidsforbrug &amp; Studiestartsprøve</span><span class="ekf-ch-sub">37 t/uge fuldtidsnorm, evalueringer &amp; WISEflow</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="49"><span class="ekf-ch-time">00:49</span><span class="ekf-ch-txt"><span class="ekf-ch-title">03 · Eksamensforudsætning &amp; rytme</span><span class="ekf-ch-sub">Rettidig aflevering &amp; godkendelse af alle opgaver</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="73"><span class="ekf-ch-time">01:13</span><span class="ekf-ch-txt"><span class="ekf-ch-title">04 · Klog brug af AI</span><span class="ekf-ch-sub">Sparringspartner — du forsvarer selv tallene til eksamen</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="87"><span class="ekf-ch-time">01:27</span><span class="ekf-ch-txt"><span class="ekf-ch-title">05 · De 5 vigtige eksamensdatoer</span><span class="ekf-ch-sub">Udlevering, Zoom kick-off &amp; briefing, WISEflow &amp; mundtlig</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="122"><span class="ekf-ch-time">02:02</span><span class="ekf-ch-txt"><span class="ekf-ch-title">06 · Klar til studiestart</span><span class="ekf-ch-sub">Semesterkalender (.ics), forum, quizzer &amp; mødetider</span></span></button></li>
+        </ul>
       </div>
     </section>
 
@@ -968,6 +981,24 @@
       try {
         var pl = new window.Vimeo.Player(ifr);
         pl.on('ended', function(){ pl.unload().catch(function(){}); });
+        var chWrap = ifr.id ? document.querySelector('.ekf-chapters[data-vimeo-target="' + ifr.id + '"]') : null;
+        if (chWrap) {
+          var btns = Array.prototype.slice.call(chWrap.querySelectorAll('.ekf-ch-btn'));
+          btns.forEach(function(btn){
+            btn.addEventListener('click', function(){
+              var t = Number(btn.dataset.time) || 0;
+              btns.forEach(function(b){ b.classList.remove('active'); });
+              btn.classList.add('active');
+              pl.setCurrentTime(t).then(function(){ pl.play().catch(function(){}); }).catch(function(){});
+            });
+          });
+          pl.on('timeupdate', function(data){
+            var cur = data.seconds || 0;
+            var activeIdx = 0;
+            btns.forEach(function(b, i){ if (cur >= (Number(b.dataset.time) || 0) - 0.15) activeIdx = i; });
+            btns.forEach(function(b, i){ b.classList.toggle('active', i === activeIdx); });
+          });
+        }
       } catch(e){}
     });
   }

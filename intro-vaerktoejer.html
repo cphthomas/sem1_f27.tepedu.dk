@@ -7,6 +7,8 @@
   <link rel="icon" type="image/png" href="/ek-favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://player.vimeo.com" />
+  <link rel="preconnect" href="https://i.vimeocdn.com" />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="intro-flow.css?v=7" />
   <script src="intro-flow.js?v=6" defer></script>
@@ -431,12 +433,23 @@
       </p>
       <div class="ekf-explainer-stage">
         <iframe
-          src="https://player.vimeo.com/video/1254947789?h=54bce760c1&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0"
+          id="exp4-vimeo"
+          src="https://player.vimeo.com/video/1255415619?h=e9f7824731&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0"
           title="EK F27 — LiveLearning &amp; Teamsamarbejde"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen
-          loading="lazy"
         ></iframe>
+      </div>
+      <div class="ekf-chapters" data-vimeo-target="exp4-vimeo" aria-label="Kapitler i videoen">
+        <div class="ekf-chapters-head"><span>Kapitler · 01:54</span><span>Klik for at hoppe</span></div>
+        <ul class="ekf-chapters-grid">
+          <li><button type="button" class="ekf-ch-btn active" data-time="0"><span class="ekf-ch-time">00:00</span><span class="ekf-ch-txt"><span class="ekf-ch-title">01 · Online — men ikke alene</span><span class="ekf-ch-sub">Tæt sparring med undervisere &amp; fast studieteam</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="12"><span class="ekf-ch-time">00:12</span><span class="ekf-ch-txt"><span class="ekf-ch-title">02 · LiveLearning i EK Zoom</span><span class="ekf-ch-sub">7 timer/uge i Zoom, ugeplan i Moodle &amp; tændt kamera</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="35"><span class="ekf-ch-time">00:35</span><span class="ekf-ch-txt"><span class="ekf-ch-title">03 · Dine undervisere</span><span class="ekf-ch-sub">Thomas &amp; Theis, team-feedback &amp; praktiske mails</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="51"><span class="ekf-ch-time">00:51</span><span class="ekf-ch-txt"><span class="ekf-ch-title">04 · Dit faste studieteam</span><span class="ekf-ch-sub">Teams på ca. 4, teamleder på skift &amp; 65 % / 35 %</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="72"><span class="ekf-ch-time">01:12</span><span class="ekf-ch-txt"><span class="ekf-ch-title">05 · Sådan skaber vi de stærkeste teams</span><span class="ekf-ch-sub">Faste møder, forberedelse, profilbillede, Teams &amp; SharePoint</span></span></button></li>
+          <li><button type="button" class="ekf-ch-btn" data-time="91"><span class="ekf-ch-time">01:31</span><span class="ekf-ch-txt"><span class="ekf-ch-title">06 · Evaluering, støtte &amp; kontakt</span><span class="ekf-ch-sub">Charlotte Hald Pratt, servicedesk@ek.dk &amp; mødetider</span></span></button></li>
+        </ul>
       </div>
     </section>
 
@@ -623,6 +636,24 @@
       try {
         var pl = new window.Vimeo.Player(ifr);
         pl.on('ended', function(){ pl.unload().catch(function(){}); });
+        var chWrap = ifr.id ? document.querySelector('.ekf-chapters[data-vimeo-target="' + ifr.id + '"]') : null;
+        if (chWrap) {
+          var btns = Array.prototype.slice.call(chWrap.querySelectorAll('.ekf-ch-btn'));
+          btns.forEach(function(btn){
+            btn.addEventListener('click', function(){
+              var t = Number(btn.dataset.time) || 0;
+              btns.forEach(function(b){ b.classList.remove('active'); });
+              btn.classList.add('active');
+              pl.setCurrentTime(t).then(function(){ pl.play().catch(function(){}); }).catch(function(){});
+            });
+          });
+          pl.on('timeupdate', function(data){
+            var cur = data.seconds || 0;
+            var activeIdx = 0;
+            btns.forEach(function(b, i){ if (cur >= (Number(b.dataset.time) || 0) - 0.15) activeIdx = i; });
+            btns.forEach(function(b, i){ b.classList.toggle('active', i === activeIdx); });
+          });
+        }
       } catch(e){}
     });
   }

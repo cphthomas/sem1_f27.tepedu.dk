@@ -22,6 +22,8 @@
   <link rel="icon" type="image/png" href="/ek-favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://player.vimeo.com" />
+  <link rel="preconnect" href="https://i.vimeocdn.com" />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="intro-flow.css?v=7" />
   <script src="intro-flow.js?v=6" defer></script>
@@ -184,7 +186,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #0b1417 url("./netflix/poster-ek.jpg") center / cover no-repeat;
+      background: #f5f7f6;
       overflow: hidden;
     }
 
@@ -426,7 +428,7 @@
         </p>
       </div>
       <div class="meta-strip">
-        <span id="meta-dur">VARIGHED · 02:24</span>
+        <span id="meta-dur">VARIGHED · 01:40</span>
         <span>7 KAPITLER</span>
       </div>
     </section>
@@ -434,20 +436,13 @@
     <section class="cinema-layout">
       <div class="video-shell">
         <div class="video-ratio" id="video-mount">
-          <!-- Skifter automatisk til Vimeo-iframe når VIMEO_EMBED_URL udfyldes nedenfor -->
-          <video
-            id="intro-video"
-            controls
-            preload="none"
-            playsinline
-            poster="./netflix/poster-ek.jpg"
-          >
-            <source src="./netflix/ek-intro-explainer.mp4?v=ek" type="video/mp4" />
-            Din browser understøtter ikke HTML5-video.
-          </video>
-          <button type="button" class="still-play" id="still-play" aria-label="Afspil introfilmen">
-            <img src="./netflix/poster-ek.jpg" alt="EK Søerne">
-          </button>
+          <iframe
+            id="vimeo-iframe"
+            src="https://player.vimeo.com/video/1255415446?h=24cb59050b&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            title="EK F27 Intro 1 — Velkommen til Finansøkonom (online)"
+          ></iframe>
         </div>
       </div>
 
@@ -457,13 +452,13 @@
           <span>Klik for at hoppe</span>
         </div>
         <ul class="chapter-list" id="chapter-list">
-          <li><button class="chapter-btn active" data-time="0"><span class="ch-time">00:00</span><span><span class="ch-title">Prolog · Forår 2027</span><span class="ch-sub">Hvor finder man egentlig alle tingene?</span></span></button></li>
-          <li><button class="chapter-btn" data-time="15"><span class="ch-time">00:15</span><span><span class="ch-title">01 · Kommandocenteret</span><span class="ch-sub">Information om semester &amp; Introprogram</span></span></button></li>
-          <li><button class="chapter-btn" data-time="31"><span class="ch-time">00:31</span><span><span class="ch-title">02 · Den faste ugerytme</span><span class="ch-sub">Udlevering &amp; aflevering fredag kl. 08.00 (14 dage)</span></span></button></li>
-          <li><button class="chapter-btn" data-time="49"><span class="ch-time">00:49</span><span><span class="ch-title">03 · De seks fagområder</span><span class="ch-sub">Branchekendskab, Statistik, Finansiering, Mikro, Drift &amp; Metode</span></span></button></li>
-          <li><button class="chapter-btn" data-time="65"><span class="ch-time">01:05</span><span><span class="ch-title">04 · Værktøjskassen</span><span class="ch-sub">LiveLearning på Zoom, M365, Teams &amp; SharePoint</span></span></button></li>
-          <li><button class="chapter-btn" data-time="82"><span class="ch-time">01:22</span><span><span class="ch-title">05 · Afleveringer &amp; Eksamen</span><span class="ch-sub">Godkendte afleveringer, WISEflow &amp; mundtlig prøve</span></span></button></li>
-          <li><button class="chapter-btn" data-time="105"><span class="ch-time">01:45</span><span><span class="ch-title">06 · Kontakt &amp; Start</span><span class="ch-sub">Undervisere, studievejledning &amp; EK IT-support</span></span></button></li>
+          <li><button class="chapter-btn active" data-time="0"><span class="ch-time">00:00</span><span><span class="ch-title">Prolog · Forår 2027</span><span class="ch-sub">Velkommen til Finansøkonom (online)</span></span></button></li>
+          <li><button class="chapter-btn" data-time="9"><span class="ch-time">00:09</span><span><span class="ch-title">01 · Kommandocenteret</span><span class="ch-sub">Moodle, Information om semester &amp; Introprogram</span></span></button></li>
+          <li><button class="chapter-btn" data-time="19"><span class="ch-time">00:19</span><span><span class="ch-title">02 · Den faste ugerytme</span><span class="ch-sub">Udlevering 14 dage før &amp; frist fredag kl. 08.00</span></span></button></li>
+          <li><button class="chapter-btn" data-time="36"><span class="ch-time">00:36</span><span><span class="ch-title">03 · De seks fagområder</span><span class="ch-sub">Branchekendskab, Metode, Statistik, Finansiering, Mikro &amp; Drift</span></span></button></li>
+          <li><button class="chapter-btn" data-time="54"><span class="ch-time">00:54</span><span><span class="ch-title">04 · Værktøjskassen</span><span class="ch-sub">LiveLearning på Zoom, Office 365, Teams &amp; SharePoint</span></span></button></li>
+          <li><button class="chapter-btn" data-time="72"><span class="ch-time">01:12</span><span><span class="ch-title">05 · Afleveringer &amp; Eksamen</span><span class="ch-sub">Godkendte afleveringer, WISEflow, mundtlig prøve &amp; 37 t/uge</span></span></button></li>
+          <li><button class="chapter-btn" data-time="85"><span class="ch-time">01:25</span><span><span class="ch-title">06 · Kontakt &amp; Start</span><span class="ch-sub">Thomas, Theis, Charlotte &amp; servicedesk@ek.dk</span></span></button></li>
         </ul>
       </aside>
     </section>
@@ -475,7 +470,7 @@
      * (fx "https://player.vimeo.com/video/1252370136?h=e7d825f306&title=0&byline=0&portrait=0"),
      * så skifter siden automatisk fra lokal MP4 til Vimeo-iframe.
      */
-    const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1254947939?h=90987d85b5&title=0&byline=0&portrait=0&badge=0';
+    const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1255415446?h=24cb59050b&title=0&byline=0&portrait=0&badge=0';
 
     const mount = document.getElementById('video-mount');
     const buttons = Array.from(document.querySelectorAll('.chapter-btn'));
@@ -487,8 +482,11 @@
     }
 
     if (VIMEO_EMBED_URL) {
-      mount.innerHTML = `<iframe id="vimeo-iframe" src="${VIMEO_EMBED_URL}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="EK Introvideo"></iframe>`;
-      const iframe = document.getElementById('vimeo-iframe');
+      let iframe = document.getElementById('vimeo-iframe');
+      if (!iframe) {
+        mount.innerHTML = `<iframe id="vimeo-iframe" src="${VIMEO_EMBED_URL}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="EK Introvideo"></iframe>`;
+        iframe = document.getElementById('vimeo-iframe');
+      }
 
       function initVimeoChapters() {
         if (!window.Vimeo || !window.Vimeo.Player) return;
